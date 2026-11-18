@@ -6,12 +6,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-µTest++ is a lightweight, header-mostly C++20 testing framework for embedded
-and general C++ projects, part of the µOS++ project family
-(<https://micro-os-plus.github.io/>). Its API is significantly inspired by
-Boost UT (BDD-style `"..."_test`, `expect`, `that`, operators), adapted for
-constrained embedded targets (bare-metal Cortex-M/A, RISC-V) as well as
-native Linux/macOS/Windows builds. Requires C++20.
+µTest++ is a macro-free C++20 testing framework with a small memory
+footprint, primarily intended for unit tests on embedded platforms, but
+also usable in general C++ projects. It is part of the µOS++ project family
+(<https://micro-os-plus.github.io/>). Its model (suites, nested test cases,
+`t.test()` and `t.expect()`, and TAP results) follows node-tap, and its
+function comparators (`eq()`, `lt()`, ...) were inspired by Boost UT; the
+Boost UT style literals and operators are kept only as deprecated features.
+It runs on constrained embedded targets (bare-metal Cortex-M/A, RISC-V) as
+well as on native Linux/macOS/Windows builds. Requires C++20.
 
 This is a source **library** xpm package, not an application: the top-level
 folder builds the library and exposes it via CMake/meson/xPack (xcdl)
