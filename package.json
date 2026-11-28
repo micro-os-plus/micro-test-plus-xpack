@@ -32,6 +32,7 @@
     "json5": "https://www.npmjs.com/package/json5",
     "jsonc-parser": "https://www.npmjs.com/package/jsonc-parser"
   },
+  "dependencies": {},
   "devDependencies": {
     "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "del-cli": "^8.0.1",
@@ -42,7 +43,6 @@
     "liquidjs": "^10.30.1",
     "prettier": "^3.9.10"
   },
-  "dependencies": {},
   "scripts": {
     "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
     "npm-install": "npm install",

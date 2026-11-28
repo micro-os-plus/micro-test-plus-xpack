@@ -1,6 +1,6 @@
 {
   // DO NOT EDIT!  Automatically generated from template file:
-  // build-helper/templates/common/_micro-os-plus/tests/xcdl/toolchains/riscv-none-elf-gcc-liquid.jsonc
+  // build-helper/templates/common/tests/_micro-os-plus/xcdl/toolchains/riscv-none-elf-gcc-liquid.jsonc
   "osPlatforms": {
     "linux": {
       "c": "riscv-none-elf-gcc",

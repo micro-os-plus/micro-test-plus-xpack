@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # DO NOT EDIT! Automatically generated from template file:
-# build-helper/templates/common/_micro-os-plus/tests/meson/common-options-library/meson-liquid.build
+# build-helper/templates/common/tests/_micro-os-plus/meson/common-options-library/meson-liquid.build
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
 # Copyright (c) 2022-2026 Liviu Ionescu. All rights reserved.

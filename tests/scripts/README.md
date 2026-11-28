@@ -1,7 +1,7 @@
 # tests/scripts
 
 > DO NOT EDIT! Automatically generated from template file:
-> build-helper/templates/common/_micro-os-plus/tests/scripts/README-liquid.md
+> build-helper/templates/common/tests/scripts/README-liquid.md
 
 This folder contains the helper scripts used by the `tests` project to
 build, run, and validate the test programs.
