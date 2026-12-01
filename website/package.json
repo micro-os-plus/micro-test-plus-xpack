@@ -55,6 +55,7 @@
     "npm-link-helpers": "npm link @xpack/docusaurus-template-liquid @xpack/npm-packages-helper",
     "npm-link-deps": "npm link @xpack/doxygen2docusaurus",
     "npm-ci": "npm ci",
+    "clean": "del-cli .docusaurus build",
     "deep-clean": "del-cli .docusaurus build node_modules package-lock.json",
     "doxygen": "del-cli static/doxygen doxygen/xml; (cd doxygen; doxygen config.doxyfile)",
     "browse-doxygen": "open-cli static/doxygen/index.html",
@@ -75,8 +76,7 @@
     "import-website-releases": "node node_modules/@xpack/docusaurus-template-liquid/maintenance/scripts/import-releases.mjs --micro-os-plus",
     "generate-website-releases-from-tags": "node node_modules/@xpack/docusaurus-template-liquid/maintenance/scripts/generate-releases-for-tags.mjs --micro-os-plus",
     "generate-website-blog-post": "node node_modules/@xpack/docusaurus-template-liquid/maintenance/scripts/generate-blog-post.mjs --micro-os-plus",
-    "generate-dependencies-details": "node node_modules/@xpack/docusaurus-template-liquid/maintenance/scripts/generate-dependencies-details.mjs --micro-os-plus",
-    "clean": "del-cli .docusaurus build"
+    "generate-dependencies-details": "node node_modules/@xpack/docusaurus-template-liquid/maintenance/scripts/generate-dependencies-details.mjs --micro-os-plus"
   },
   "browserslist": {
     "production": [

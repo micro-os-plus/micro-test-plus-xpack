@@ -2,15 +2,15 @@
 // Automatically generated from docusaurus-template-liquid/templates/docusaurus.
 
 /* eslint-disable */
-import { themes as prismThemes } from 'prism-react-renderer';
-import type { Config } from '@docusaurus/types';
-import type * as Preset from '@docusaurus/preset-classic';
+import { themes as prismThemes } from 'prism-react-renderer'
+import type { Config } from '@docusaurus/types'
+import type * as Preset from '@docusaurus/preset-classic'
 // import logger from '@docusaurus/logger';
-import util from 'node:util';
+import util from 'node:util'
 
 import doxygenApiMenu from './docusaurus-config-navbar-doxygen.json'
-import { redirects } from './docusaurus-config-redirects';
-import { getCustomFields } from './customFields';
+import { redirects } from './docusaurus-config-redirects'
+import { getCustomFields } from './customFields'
 
 // The node.js modules cannot be used in modules imported in browser code:
 // webpack < 5 used to include polyfills for node.js core modules by default.
@@ -19,18 +19,20 @@ import { getCustomFields } from './customFields';
 
 // ----------------------------------------------------------------------------
 
-const customFields = getCustomFields();
-console.log('customFields: ' + util.inspect(customFields));
+const customFields = getCustomFields()
+console.log('customFields: ' + util.inspect(customFields))
 
-const actualBaseUrl = process.env.DOCUSAURUS_BASEURL ??
-  '/micro-test-plus-xpack/';
+const actualBaseUrl =
+  process.env.DOCUSAURUS_BASEURL ?? '/micro-test-plus-xpack/'
 
 // ----------------------------------------------------------------------------
 
 const config: Config = {
-  title: 'µTest++ Testing Framework' +
-    ((process.env.DOCUSAURUS_IS_PREVIEW === 'true') ? ' (preview)' : ''),
-  tagline: 'A macro-free C++ testing framework for embedded projects, with TAP output',
+  title:
+    'µTest++ Testing Framework' +
+    (process.env.DOCUSAURUS_IS_PREVIEW === 'true' ? ' (preview)' : ''),
+  tagline:
+    'A macro-free C++ testing framework for embedded projects, with TAP output',
 
   // Explicitly set in headTags.
   // favicon: '/img/favicon.ico',
@@ -66,8 +68,8 @@ const config: Config = {
   markdown: {
     format: 'detect',
     hooks: {
-        onBrokenMarkdownLinks: 'throw'
-    }
+      onBrokenMarkdownLinks: 'throw',
+    },
   },
 
   plugins: [
@@ -134,7 +136,7 @@ const config: Config = {
           ignorePatterns: [
             actualBaseUrl + 'blog/archive/**',
             actualBaseUrl + 'blog/authors/**',
-            actualBaseUrl + 'blog/tags/**'
+            actualBaseUrl + 'blog/tags/**',
           ],
           filename: 'sitemap.xml',
         },
@@ -144,10 +146,9 @@ const config: Config = {
         theme: {
           customCss: [
             './src/css/custom.css',
-            './src/css/custom-doxygen2docusaurus.css'
+            './src/css/custom-doxygen2docusaurus.css',
           ],
         },
-
       } satisfies Preset.Options,
     ],
   ],
@@ -160,8 +161,8 @@ const config: Config = {
         rel: 'icon',
         type: 'image/png',
         href: actualBaseUrl + 'favicons/favicon-96x96.png',
-        sizes: '96x96'
-      }
+        sizes: '96x96',
+      },
     },
     {
       tagName: 'link',
@@ -169,51 +170,51 @@ const config: Config = {
         rel: 'icon',
         type: 'image/png',
         href: actualBaseUrl + 'favicons/favicon-48x48.png',
-        sizes: '48x48'
-      }
+        sizes: '48x48',
+      },
     },
     {
       tagName: 'link',
       attributes: {
         rel: 'icon',
         type: 'image/svg+xml',
-        href: actualBaseUrl + 'favicons/favicon.svg'
-      }
+        href: actualBaseUrl + 'favicons/favicon.svg',
+      },
     },
     {
       tagName: 'link',
       attributes: {
         rel: 'shortcut icon',
-        href: actualBaseUrl + 'favicons/favicon.ico'
-      }
+        href: actualBaseUrl + 'favicons/favicon.ico',
+      },
     },
     {
       // This might also go to themeConfig.metadata.
       tagName: 'meta',
       attributes: {
         name: 'apple-mobile-web-app-title',
-        content: 'µOS++'
-      }
+        content: 'µOS++',
+      },
     },
     {
       tagName: 'link',
       attributes: {
         rel: 'manifest',
-        href: actualBaseUrl + 'favicons/site.webmanifest'
-      }
-    }
+        href: actualBaseUrl + 'favicons/site.webmanifest',
+      },
+    },
   ],
 
   // https://docusaurus.io/docs/seo
   themeConfig: {
-    // The project's social card, og:image, twitter:image, 1200x630
-    image: 'img/sunrise-og-image.jpg',
+    // The project's social card, og:image, twitter:image, 1200x627
+    image: 'img/sunrise-og-image-micro-test-plus.png',
 
     metadata: [
       {
         name: 'keywords',
-        content: 'xpack, micro-test-plus'
-      }
+        content: 'xpack, micro-test-plus',
+      },
     ],
     navbar: {
       title: 'The µOS++ Project',
@@ -221,14 +222,14 @@ const config: Config = {
       logo: {
         alt: 'µOS++ Logo',
         src: 'img/logo-256.png',
-        href: 'https://micro-os-plus.github.io/'
+        href: 'https://micro-os-plus.github.io/',
       },
       items: [
         {
           to: '/',
           label: 'micro-test-plus',
           className: 'header-home-link',
-          position: 'left'
+          position: 'left',
         },
         {
           type: 'dropdown',
@@ -238,39 +239,39 @@ const config: Config = {
           items: [
             {
               label: 'Getting Started',
-              to: '/docs/getting-started'
+              to: '/docs/getting-started',
             },
             {
               label: 'Integration Guide',
-              to: '/docs/install'
+              to: '/docs/install',
             },
             {
-              label: 'User\'s Guide',
-              to: '/docs/user'
+              label: "User's Guide",
+              to: '/docs/user',
             },
             {
-              label: 'Contributor\'s Guide',
-              to: '/docs/developer'
+              label: "Contributor's Guide",
+              to: '/docs/developer',
             },
             {
-              label: 'Maintainer\'s Guide',
-              to: '/docs/maintainer'
+              label: "Maintainer's Guide",
+              to: '/docs/maintainer',
             },
             {
               label: 'FAQ',
-              to: '/docs/faq'
+              to: '/docs/faq',
             },
             {
               label: 'Help Centre',
-              to: '/docs/support'
+              to: '/docs/support',
             },
             {
               label: 'Releases',
-              to: '/docs/releases'
+              to: '/docs/releases',
             },
             {
               label: 'About',
-              to: '/docs/project/about'
+              to: '/docs/project/about',
             },
           ],
         },
@@ -283,17 +284,17 @@ const config: Config = {
           items: [
             {
               label: 'Recent',
-              to: '/blog'
+              to: '/blog',
             },
             {
               label: 'Archive',
-              to: '/blog/archive'
+              to: '/blog/archive',
             },
             {
               label: 'Tags',
-              to: '/blog/tags'
+              to: '/blog/tags',
             },
-          ]
+          ],
         },
         {
           href: 'https://github.com/micro-os-plus/micro-test-plus-xpack/',
@@ -319,7 +320,7 @@ const config: Config = {
               label: 'xpack org',
               href: 'https://github.com/xpack/',
             },
-          ]
+          ],
         },
         {
           label: `${customFields.releaseVersion}`,
@@ -412,6 +413,6 @@ const config: Config = {
   },
 
   customFields: customFields,
-};
+}
 
-export default config;
+export default config
