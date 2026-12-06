@@ -17,6 +17,8 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { parseArgs } from 'util'
+import { globSync } from 'glob'
 import { Liquid } from 'liquidjs'
 import json5 from 'json5'
 
@@ -25,191 +27,236 @@ import json5 from 'json5'
 const scriptPath = fileURLToPath(import.meta.url)
 const scriptFolderPath = path.dirname(scriptPath)
 const scriptName = path.basename(scriptPath)
-// The script resides in the `maintenance/scripts` folder.
-// Walk two steps up to reach the project folder.
-const projectFolderPath = path.dirname(path.dirname(scriptFolderPath))
+
+// The templates are in the `templates` folder next to this script.
+const templatesFolderPath = path.resolve(scriptFolderPath, 'templates')
+
+// The package of an xcdl file is described by the nearest `package.json`,
+// walking up from the folder of the xcdl file.
+const findPackageJsonPath = (xcdlJsoncPath) => {
+  let current = path.dirname(path.resolve(xcdlJsoncPath))
+  for (;;) {
+    const candidate = path.join(current, 'package.json')
+    if (fs.existsSync(candidate)) {
+      return candidate
+    }
+    const parent = path.dirname(current)
+    if (parent === current) {
+      console.error(`missing mandatory package.json above ${xcdlJsoncPath}...`)
+      process.exit(1)
+    }
+    current = parent
+  }
+}
 
 // ----------------------------------------------------------------------------
 
 const showUsage = () => {
   console.error()
-  console.error(`Usage: ${scriptName} [--skip-meson] <xcdl-package.jsonc>`)
+  console.error(
+    `Usage: ${scriptName} [--skip] [--skip-meson] [--ignore <glob>]... ` +
+      '<xcdl-file-or-pattern>...'
+  )
   console.error()
   console.error('Options:')
-  console.error('  --skip-meson   do not generate the meson.build file')
+  console.error('  --skip         do nothing and exit successfully')
+  console.error('  --skip-meson   do not generate the meson.build files')
+  console.error('  --ignore <glob>  exclude the matching files, added to the')
+  console.error('                 default ignores; may be repeated')
+  console.error()
+  console.error('The patterns are expanded by this script, like')
+  console.error('`sources/**/xcdl-*.jsonc`; quote them, since the Windows')
+  console.error('command processor does not expand patterns, and a POSIX')
+  console.error('shell expands `**` to a single folder level.')
+  console.error('The generated files are created in the folder of each')
+  console.error('xcdl file.')
 }
 
-const args = process.argv.slice(2)
-
-const skipMeson = args.includes('--skip-meson')
-const positionalArgs = args.filter((arg) => !arg.startsWith('--'))
-
-const unknownOptions = args.filter(
-  (arg) => arg.startsWith('--') && arg !== '--skip-meson'
-)
-if (unknownOptions.length > 0) {
-  console.error(`Unknown option(s): ${unknownOptions.join(' ')}`)
+let parsedArgs
+try {
+  parsedArgs = parseArgs({
+    options: {
+      'skip-meson': { type: 'boolean' },
+      ignore: { type: 'string', multiple: true },
+      skip: { type: 'boolean' },
+    },
+    allowPositionals: true,
+  })
+} catch (error) {
+  console.error(error.message)
   showUsage()
   process.exit(1)
 }
+
+if (parsedArgs.values.skip) {
+  console.log('Skipped by configuration, no files to process.')
+  process.exit(0)
+}
+
+const skipMeson = parsedArgs.values['skip-meson'] ?? false
+const ignoreGlobs = parsedArgs.values.ignore ?? []
+
+const defaultIgnore = [
+  '**/node_modules/**',
+  '**/xpacks/**',
+  '**/build/**',
+  // Project specific ignores, like the following, should be added to
+  // `xcdlExportIgnore` in config/top-templates.json.
+  // '**/benchmarks-frameworks/**',
+  // '**/stm32cubemx/**',
+  // '**/CMSIS/**',
+  // '**/Device/**',
+]
+
+const ignore = [...defaultIgnore, ...ignoreGlobs]
+const positionalArgs = parsedArgs.positionals
 
 if (positionalArgs.length < 1) {
-  console.error('Missing mandatory <xcdl-package.jsonc> argument')
+  console.error('Missing mandatory <xcdl-file-or-pattern> argument')
   showUsage()
   process.exit(1)
 }
-
-if (positionalArgs.length > 1) {
-  console.error(`Too many arguments: ${positionalArgs.join(' ')}`)
-  showUsage()
-  process.exit(1)
-}
-
-// ----------------------------------------------------------------------------
-
-const packageJsonPath = path.resolve(projectFolderPath, 'package.json')
-if (!fs.existsSync(packageJsonPath)) {
-  console.error(`missing mandatory ${packageJsonPath}...`)
-  process.exit(1)
-}
-
-const xcdlJsoncPath = positionalArgs[0]
-if (!fs.existsSync(xcdlJsoncPath)) {
-  console.error(`missing mandatory ${xcdlJsoncPath}...`)
-  showUsage()
-  process.exit(1)
-}
-
-// ----------------------------------------------------------------------------
 
 console.log()
-console.log(`Processing '${xcdlJsoncPath}'...`)
+console.log(`patterns: ${positionalArgs.join(' ')}`)
+console.log(`ignore: ${ignore.join(' ')}`)
 
-const xcdlJson = json5.parse(fs.readFileSync(xcdlJsoncPath, 'utf8'))
+// ----------------------------------------------------------------------------
 
-if (!Array.isArray(xcdlJson.cdlComponents)) {
-  console.error(`missing or invalid cdlComponents in '${xcdlJsoncPath}'...`)
-  process.exit(1)
+// Expand the arguments that are glob patterns; the plain paths are kept
+// as they are.
+const xcdlJsoncPaths = []
+for (const arg of positionalArgs) {
+  if (/[*?[{]/.test(arg)) {
+    const matches = globSync(arg, {
+      posix: true,
+      ignore,
+    }).sort()
+    if (matches.length === 0) {
+      console.error(`no files match '${arg}'...`)
+      process.exit(1)
+    }
+    xcdlJsoncPaths.push(...matches)
+  } else {
+    if (!fs.existsSync(arg)) {
+      console.error(`missing mandatory ${arg}...`)
+      showUsage()
+      process.exit(1)
+    }
+    xcdlJsoncPaths.push(arg)
+  }
 }
 
-// Linearise the hierarchy: walk recursively through nested
-// cdlComponents, prepending the parent id to each child id
-// (separated by '.'), and collect all components into a flat array.
-const flattenComponents = (components, parentId) => {
-  const result = []
+// ----------------------------------------------------------------------------
+
+// Linearises the nested `cdlComponents` and sorts them topologically, in
+// place.
+const processComponents = (xcdlJson, xcdlJsoncPath) => {
+  if (!Array.isArray(xcdlJson.cdlComponents)) {
+    console.error(`missing or invalid cdlComponents in '${xcdlJsoncPath}'...`)
+    process.exit(1)
+  }
+
+  // Linearise the hierarchy: walk recursively through nested
+  // cdlComponents, prepending the parent id to each child id
+  // (separated by '.'), and collect all components into a flat array.
+  const flattenComponents = (components, parentId) => {
+    const result = []
+    for (const component of components) {
+      const qualifiedId = parentId ? `${parentId}.${component.id}` : component.id
+      // Separately extract the options, and no longer put it back.
+      const { cdlComponents: children, cdlOptions: options, ...rest } = component
+      if (Array.isArray(children) && children.length > 0) {
+        const childIds = children.map((child) => `${qualifiedId}.${child.id}`)
+        const deps = Array.isArray(rest.dependencies)
+          ? [...rest.dependencies, ...childIds]
+          : childIds
+        result.push({ ...rest, id: qualifiedId, dependencies: deps })
+        result.push(...flattenComponents(children, qualifiedId))
+      } else {
+        result.push({ ...rest, id: qualifiedId })
+      }
+    }
+    return result
+  }
+  xcdlJson.cdlComponents = flattenComponents(xcdlJson.cdlComponents, null)
+
+  // Topologically sort cdlComponents so that components referenced in
+  // another component's `dependencies` appear before that component.
+
+  // The topological sort uses Kahn's algorithm:
+  // It builds an in-degree map and a successors map from each component's
+  // dependencies (filtered to only IDs that exist within cdlComponents).
+  // Components with no intra-list dependencies are enqueued first, then
+  // successors are unlocked as their prerequisites are emitted.
+  // If a cycle is detected (sorted.length !== components.length), the
+  // script exits with an error.
+
+  const components = xcdlJson.cdlComponents
+
+  // Set of all component IDs in the list, used to filter dependencies
+  // to only those that refer to other components within the same list.
+  const known = new Set(components.map((c) => c.id))
+
+  // Map from component ID to the number of intra-list prerequisites
+  // that have not yet been emitted (initially 0 for every component).
+  const inDegree = new Map(components.map((c) => [c.id, 0]))
+
+  // Map from component ID to the list of component IDs that depend on
+  // it, i.e., the components that become unblocked once it is emitted.
+  const successors = new Map(components.map((c) => [c.id, []]))
+
+  // Populate inDegree and successors by examining each component's
+  // dependencies. Only intra-list dependencies (those present in
+  // `known`) are considered; external references are ignored.
   for (const component of components) {
-    const qualifiedId = parentId ? `${parentId}.${component.id}` : component.id
-    // Separately extract the options, and no longer put it back.
-    const { cdlComponents: children, cdlOptions: options, ...rest } = component
-    if (Array.isArray(children) && children.length > 0) {
-      const childIds = children.map((child) => `${qualifiedId}.${child.id}`)
-      const deps = Array.isArray(rest.dependencies)
-        ? [...rest.dependencies, ...childIds]
-        : childIds
-      result.push({ ...rest, id: qualifiedId, dependencies: deps })
-      result.push(...flattenComponents(children, qualifiedId))
-    } else {
-      result.push({ ...rest, id: qualifiedId })
+    for (const depId of component.dependencies ?? []) {
+      if (known.has(depId)) {
+        // depId must appear before component
+        successors.get(depId).push(component.id)
+        inDegree.set(component.id, inDegree.get(component.id) + 1)
+      }
     }
   }
-  return result
-}
-xcdlJson.cdlComponents = flattenComponents(xcdlJson.cdlComponents, null)
 
-// Topologically sort cdlComponents so that components referenced in
-// another component's `dependencies` appear before that component.
+  // Reverse lookup from ID to the full component object, needed when
+  // building the sorted output array during the BFS traversal below.
+  const idToComponent = new Map(components.map((c) => [c.id, c]))
 
-// The topological sort uses Kahn's algorithm:
-// It builds an in-degree map and a successors map from each component's
-// dependencies (filtered to only IDs that exist within cdlComponents).
-// Components with no intra-list dependencies are enqueued first, then
-// successors are unlocked as their prerequisites are emitted.
-// If a cycle is detected (sorted.length !== components.length), the
-// script exits with an error.
+  // Seed the queue with every component that has no intra-list
+  // prerequisites, then collect the final sorted sequence.
+  const queue = [...inDegree.entries()]
+    .filter(([, deg]) => deg === 0)
+    .map(([id]) => id)
 
-const components = xcdlJson.cdlComponents
-
-// Set of all component IDs in the list, used to filter dependencies
-// to only those that refer to other components within the same list.
-const known = new Set(components.map((c) => c.id))
-
-// Map from component ID to the number of intra-list prerequisites
-// that have not yet been emitted (initially 0 for every component).
-const inDegree = new Map(components.map((c) => [c.id, 0]))
-
-// Map from component ID to the list of component IDs that depend on
-// it, i.e., the components that become unblocked once it is emitted.
-const successors = new Map(components.map((c) => [c.id, []]))
-
-// Populate inDegree and successors by examining each component's
-// dependencies. Only intra-list dependencies (those present in
-// `known`) are considered; external references are ignored.
-for (const component of components) {
-  for (const depId of component.dependencies ?? []) {
-    if (known.has(depId)) {
-      // depId must appear before component
-      successors.get(depId).push(component.id)
-      inDegree.set(component.id, inDegree.get(component.id) + 1)
+  // Breadth-First Search (BFS) pass of Kahn's algorithm.
+  // BFS explores the graph level by level using a FIFO queue: all
+  // nodes whose prerequisites are already satisfied are processed
+  // before unlocking the next wave of dependents. In each iteration,
+  // the front node is removed from the queue and appended to `sorted`
+  // (emitted). Its in-degree contribution is then subtracted from
+  // every successor; any successor whose in-degree reaches zero has
+  // had all its prerequisites emitted and is safe to enqueue next.
+  const sorted = []
+  while (queue.length > 0) {
+    const id = queue.shift()
+    sorted.push(idToComponent.get(id))
+    for (const successorId of successors.get(id)) {
+      const newDeg = inDegree.get(successorId) - 1
+      inDegree.set(successorId, newDeg)
+      if (newDeg === 0) {
+        queue.push(successorId)
+      }
     }
   }
-}
 
-// Reverse lookup from ID to the full component object, needed when
-// building the sorted output array during the BFS traversal below.
-const idToComponent = new Map(components.map((c) => [c.id, c]))
-
-// Seed the queue with every component that has no intra-list
-// prerequisites, then collect the final sorted sequence.
-const queue = [...inDegree.entries()]
-  .filter(([, deg]) => deg === 0)
-  .map(([id]) => id)
-
-// Breadth-First Search (BFS) pass of Kahn's algorithm.
-// BFS explores the graph level by level using a FIFO queue: all
-// nodes whose prerequisites are already satisfied are processed
-// before unlocking the next wave of dependents. In each iteration,
-// the front node is removed from the queue and appended to `sorted`
-// (emitted). Its in-degree contribution is then subtracted from
-// every successor; any successor whose in-degree reaches zero has
-// had all its prerequisites emitted and is safe to enqueue next.
-const sorted = []
-while (queue.length > 0) {
-  const id = queue.shift()
-  sorted.push(idToComponent.get(id))
-  for (const successorId of successors.get(id)) {
-    const newDeg = inDegree.get(successorId) - 1
-    inDegree.set(successorId, newDeg)
-    if (newDeg === 0) {
-      queue.push(successorId)
-    }
+  if (sorted.length !== components.length) {
+    console.error('Circular dependency detected in cdlComponents!')
+    process.exit(1)
   }
+
+  xcdlJson.cdlComponents = sorted
 }
-
-if (sorted.length !== components.length) {
-  console.error('Circular dependency detected in cdlComponents!')
-  process.exit(1)
-}
-
-xcdlJson.cdlComponents = sorted
-
-// ----------------------------------------------------------------------------
-
-console.log(`Parsing ${path.basename(packageJsonPath)}...`)
-const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'))
-
-// ----------------------------------------------------------------------------
-
-// `currentYear` is used by the copyright lines of the templates.
-const context = {
-  libraryFilePath: xcdlJsoncPath,
-  package: packageJson,
-  xcdl: xcdlJson,
-  currentYear: new Date().getFullYear(),
-}
-
-console.log()
-console.log('Liquid "context":')
-console.log(JSON.stringify(context, null, 2))
 
 // ----------------------------------------------------------------------------
 
@@ -219,7 +266,7 @@ const liquidEngine = new Liquid({
   lenientIf: true,
 })
 
-const liquidSubstitute = (fromFilePath, toFilePath) => {
+const liquidSubstitute = (fromFilePath, toFilePath, context) => {
   const fromRelativeFilePath = path.relative(process.cwd(), fromFilePath)
   const toRelativeFilePath = path.relative(process.cwd(), toFilePath)
   console.log(`liquidjs ${fromRelativeFilePath} -> ${toRelativeFilePath}`)
@@ -233,22 +280,65 @@ const liquidSubstitute = (fromFilePath, toFilePath) => {
 
 // ----------------------------------------------------------------------------
 
-console.log()
-console.log('generating files...')
-console.log()
+// Generates the CMakeLists.txt and meson.build files in the folder of an
+// xcdl file.
+const generateFiles = (xcdlJsoncPath) => {
+  // Kept relative to the current folder, as the templates write it in the
+  // generated comments.
+  const outputFolderPath = path.dirname(xcdlJsoncPath)
 
-liquidSubstitute(
-  path.resolve(scriptFolderPath, 'templates', 'CMakeLists-liquid.txt'),
-  path.resolve(projectFolderPath, 'CMakeLists.txt')
-)
+  console.log()
+  console.log(`Processing '${xcdlJsoncPath}'...`)
 
-if (skipMeson) {
-  console.log('skipping meson.build (--skip-meson)')
-} else {
+  const xcdlJson = json5.parse(fs.readFileSync(xcdlJsoncPath, 'utf8'))
+  processComponents(xcdlJson, xcdlJsoncPath)
+
+  const packageJsonPath = findPackageJsonPath(xcdlJsoncPath)
+  console.log(`Parsing ${path.relative(process.cwd(), packageJsonPath)}...`)
+  const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'))
+
+  // `libraryFilePath` is used by the templates of the libraries,
+  // `jsonFilePath` and `outputFolderPath` by those of the tests;
+  // `currentYear` is used by the copyright lines.
+  const context = {
+    libraryFilePath: xcdlJsoncPath,
+    jsonFilePath: xcdlJsoncPath,
+    outputFolderPath,
+    package: packageJson,
+    xcdl: xcdlJson,
+    // The tests have an `xcdl-test.jsonc` file, the packages an
+    // `xcdl-package.jsonc` file; the templates differ in a few places.
+    isTest: path.basename(xcdlJsoncPath).startsWith('xcdl-test'),
+    currentYear: new Date().getFullYear(),
+  }
+
+  console.log()
+  console.log('Liquid "context":')
+  console.log(JSON.stringify(context, null, 2))
+
+  console.log()
+  console.log('generating files...')
+  console.log()
+
   liquidSubstitute(
-    path.resolve(scriptFolderPath, 'templates', 'meson-liquid.build'),
-    path.resolve(projectFolderPath, 'meson.build')
+    path.resolve(templatesFolderPath, 'CMakeLists-liquid.txt'),
+    path.resolve(outputFolderPath, 'CMakeLists.txt'),
+    context
   )
+
+  if (skipMeson) {
+    console.log('skipping meson.build (--skip-meson)')
+  } else {
+    liquidSubstitute(
+      path.resolve(templatesFolderPath, 'meson-liquid.build'),
+      path.resolve(outputFolderPath, 'meson.build'),
+      context
+    )
+  }
+}
+
+for (const xcdlJsoncPath of xcdlJsoncPaths) {
+  generateFiles(xcdlJsoncPath)
 }
 
 // ----------------------------------------------------------------------------

@@ -5,8 +5,8 @@ argument-hint: 'What the script must do, and where it goes, e.g. maintenance/scr
 ---
 
 <!--
-DO NOT EDIT!
-Automatically generated from template file: npm-packages-helper/templates/common/.github/skills/create-javascript-mjs/SKILL-liquid.md;
+DO NOT EDIT! Automatically generated from template file:
+npm-packages-helper/templates/common/.github/skills/create-javascript-mjs/SKILL-liquid.md;
 put the project rules in .github/skills/project.md (all the skills) or
 in .github/skills/create-javascript-mjs/project.md (this skill only);
 see .github/skills/README.md.
@@ -50,7 +50,26 @@ The reference scripts are
   `path.dirname(...)`; never rely on the current folder.
 - **Arguments**: read them from `process.argv`; on missing or invalid
   arguments, print `Error: ...` and a `Usage: ...` line with
-  `console.error(...)`, then `process.exit(1)`.
+  `console.error(...)`, then return the status 1 from `main()`.
+- **Structure and exit status**: group the code that runs at the top
+  level in a `main()` arrow function, which returns the exit status
+  (0 on success, 1 for the expected errors, such as invalid arguments
+  or a failed command), and call it from a `try`/`catch` that sets
+  `process.exitCode`, to separate the unexpected exceptions (status 2)
+  from the expected errors:
+
+  ```js
+  try {
+    process.exitCode = main()
+  } catch (err) {
+    console.error(err.stderr?.trim() || err.message || err)
+    process.exitCode = 2
+  }
+  ```
+
+  Do not call `process.exit()` on the normal path, nor at the end of
+  the script, since it may truncate the output that is still pending
+  on a pipe; set `process.exitCode` and let Node.js exit.
 - **Style**: arrow functions instead of the `function` keyword;
   synchronous APIs (`readFileSync`, `execFileSync`, `spawnSync`) instead
   of async ones; `console.log`/`console.error` for output.

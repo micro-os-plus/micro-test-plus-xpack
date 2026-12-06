@@ -5,8 +5,8 @@ argument-hint: 'Optional: URL, topic, page, or source to review (e.g. a topics/*
 ---
 
 <!--
-DO NOT EDIT!
-Automatically generated from template file: npm-packages-helper/templates/common/.github/skills/_micro-os-plus/website-api-review/SKILL-liquid.md;
+DO NOT EDIT! Automatically generated from template file:
+npm-packages-helper/templates/common/.github/skills/_micro-os-plus/website-api-review/SKILL-liquid.md;
 put the project rules in .github/skills/project.md (all the skills) or
 in .github/skills/website-api-review/project.md (this skill only);
 see .github/skills/README.md.

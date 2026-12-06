@@ -19,6 +19,27 @@
 import { execFileSync } from 'child_process'
 import { globSync } from 'glob'
 import path from 'path'
+import { parseArgs } from 'util'
+
+// Usage: node cmake-format-liquid.mjs [--skip] [--ignore <glob>]... [<glob>...]
+//
+// --ignore <glob>  Exclude files matching the glob; may be repeated.
+//                  Added to the default ignore list.
+// --skip           Do nothing and exit successfully.
+// <glob>...        Files to format; when present, replaces the default list.
+
+const { values, positionals } = parseArgs({
+  options: {
+    ignore: { type: 'string', multiple: true },
+    skip: { type: 'boolean' },
+  },
+  allowPositionals: true,
+})
+
+if (values.skip) {
+  console.log('Skipped by configuration, no files to process.')
+  process.exit(0)
+}
 
 const pyUserBase = execFileSync('python3', ['-m', 'site', '--user-base'], {
   encoding: 'utf8',
@@ -30,16 +51,35 @@ const version = execFileSync(cmakeFormatPath, ['--version'], {
 }).trim()
 console.log(`cmake-format ${version}`)
 
-const files = globSync(['**/CMakeLists.txt', '**/*.cmake'], {
-  ignore: [
-    '**/build/**',
-    '**/xpacks/**',
-    '**/node_modules/**',
-    '**/stm32cubemx/**',
-    // The third-party frameworks cloned for the benchmarks.
-    '**/benchmarks-frameworks/**',
-  ],
-})
+const defaultPatterns = ['**/CMakeLists.txt', '**/*.cmake']
+
+const patterns = positionals.length ? positionals : defaultPatterns
+
+const defaultIgnore = [
+  '**/build/**',
+  '**/xpacks/**',
+  '**/node_modules/**',
+  // Project specific ignores, like the following, should be added to
+  // `cmakeFormatIgnore` in config/top-templates.json.
+  // '**/benchmarks-frameworks/**',
+  // '**/stm32cubemx/**',
+  // '**/CMSIS/**',
+  // '**/Device/**',
+]
+
+const ignore = [...defaultIgnore, ...(values.ignore ?? [])]
+
+console.log()
+console.log(`patterns: ${patterns.join(' ')}`)
+console.log(`ignore: ${ignore.join(' ')}`)
+
+const files = globSync(patterns, { ignore })
+
+// Without files, cmake-format would try to read from stdin.
+if (files.length === 0) {
+  console.error('No files matched the patterns, nothing to format.')
+  process.exit(1)
+}
 
 const args = [
   '--config-file',

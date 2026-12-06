@@ -17,9 +17,15 @@
 
 # This file is intended to be used by applications via:
 #
+{%- if isTest %}
+# `add_subdirectory("{{outputFolderPath}}")`
+#
+# This creates interface libraries that can be linked to a target with:
+{%- else %}
 # `add_subdirectory("xpacks/@{{packageScope}}/{{packageName}}")`
 #
 # This creates libraries that can be linked to a target with:
+{%- endif %}
 #
 # ~~~
 {%- for component in xcdl.cdlComponents %}
@@ -43,6 +49,12 @@
 
 # -----------------------------------------------------------------------------
 
+{% if isTest -%}
+message (VERBOSE "Processing 'tests/{{outputFolderPath}}/'...")
+
+# -----------------------------------------------------------------------------
+
+{% else -%}
 # https://cmake.org/cmake/help/v3.20/
 cmake_minimum_required (VERSION 3.20)
 project (
@@ -70,15 +82,7 @@ endif ()
 # applications) link against. It defines the public API and properties of the
 # library; sources are propagated to and compiled by each consumer.
 
-# They are aliased using namespaced syntax (Project::Target). This is the
-# canonical pattern for consumption via target_link_libraries(), whether the
-# dependency is added via add_subdirectory(), FetchContent, or an installed
-# package via find_package(). Using "::" lets CMake detect an invalid or
-# misspelled target name at configure time, rather than silently passing it
-# through to the linker as a plain string or flag. Note: alias targets are
-# read-only; properties must be set on the underlying target, not on the alias
-# itself.
-
+{% endif -%}
 {% for component in xcdl.cdlComponents %}
 {%- assign nameDash = component.id | replace: '.', '-' %}
 {%- assign nameDoubleColon = component.id | replace_first: '.', '::' | replace: '.', '-' %}
@@ -116,6 +120,11 @@ endif ()
     {%- assign privateOptions = privateOptions | concat: categoryOptions %}
   {%- endif %}
 {%- endfor %}
+
+{%- if component.description %}
+
+# {{component.description}}.
+{%- endif %}
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
@@ -186,6 +195,14 @@ endif ()
 # -----------------------------------------------------------------------------
 # Alias.
 
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
   {{nameDoubleColon}} ALIAS {{nameDash}}-interface
