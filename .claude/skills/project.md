@@ -79,7 +79,7 @@ The public API: the declarations of the umbrella header
   `website/docs/api/`); they are regenerated separately, by the user.
 - The Doxygen comments are updated with every change of the code, in
   the same edit (see the "Doxygen Documentation" section of
-  `.github/copilot-instructions.md`).
+  `.claude/project.md`).
 
 ## Paths
 
