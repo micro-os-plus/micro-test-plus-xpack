@@ -36,7 +36,8 @@ target_include_directories (
 )
 
 target_sources (
-  micro-os-plus-device-stm32f411re-interface INTERFACE "src/exception-handlers.cpp" "src/wraps.c"
+  micro-os-plus-device-stm32f411re-interface
+  INTERFACE "src/exception-handlers.cpp" "src/wraps.c"
 )
 
 target_compile_options (
