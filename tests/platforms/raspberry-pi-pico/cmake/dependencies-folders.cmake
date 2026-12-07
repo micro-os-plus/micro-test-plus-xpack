@@ -38,11 +38,11 @@ set (
   "${CMAKE_SOURCE_DIR}/sources/unit-common"
   #
   # Platform specific dependencies.
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/architecture-cortexm"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/devices-raspberry-pi"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/architecture-cortexm"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/devices-raspberry-pi"
   #
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/semihosting"
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/startup"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/semihosting"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/startup"
 )
 
 # -----------------------------------------------------------------------------

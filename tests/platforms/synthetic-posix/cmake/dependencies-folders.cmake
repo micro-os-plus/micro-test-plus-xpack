@@ -38,7 +38,7 @@ set (
   "${CMAKE_SOURCE_DIR}/sources/unit-common"
   #
   # Platform specific dependencies.
-  "${CMAKE_BINARY_DIR}/xpacks/@micro-os-plus/architecture-synthetic-posix"
+  "${CMAKE_SOURCE_DIR}/xpacks/@micro-os-plus/architecture-synthetic-posix"
 )
 
 # -----------------------------------------------------------------------------

@@ -17,7 +17,6 @@
 # Project specific definitions.
 
 set (xpack_dependencies_tests_folders)
-
 set (XPACK_ENABLE_FOOTPRINT_BENCHMARKS_TEST false)
 
 if (XPACK_ENABLE_FOOTPRINT_BENCHMARKS_TEST)
@@ -39,8 +38,8 @@ if (XPACK_ENABLE_FOOTPRINT_BENCHMARKS_TEST)
   # The programs without a third-party framework are always built; those of the
   # other frameworks only if `xpm run fetch-benchmarks-frameworks` fetched the
   # framework into the `benchmarks-frameworks` folder. The executables are
-  # defined in the platform `cmake/artefacts.cmake`, which skips those listed in
-  # `xpack_footprint_benchmarks_not_built`, and does not run those listed in
+  # defined in the platform `cmake/artefacts.cmake`, which skips those listed
+  # in `xpack_footprint_benchmarks_not_built`, and does not run those listed in
   # `xpack_footprint_benchmarks_not_run`; both lists are set in the platform
   # `cmake/definitions.cmake`.
 
@@ -165,7 +164,6 @@ else ()
   endif ()
 
 endif ()
-
 # -----------------------------------------------------------------------------
 
 set (XPACK_ENABLE_REPORT_SIZE true)

@@ -2,6 +2,9 @@
   "descriptiveName": "µTest++ Testing Framework",
   "permalinkName": "micro-test-plus",
   "preferredName": "µTest++ Testing Framework",
+  "cmakeFormatIgnore": [
+    "**/stm32cubemx/**"
+  ],
   "githubActionsNodeVersions": [
     "24"
   ],

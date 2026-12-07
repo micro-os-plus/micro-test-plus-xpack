@@ -66,7 +66,7 @@
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
       "clang-format": "node maintenance/scripts/clang-format.mjs",
-      "cmake-format": "node maintenance/scripts/cmake-format.mjs",
+      "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
       "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
       "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.json*\"",
       "prettier": "prettier maintenance/scripts tests/scripts --write --config maintenance/config/.prettierrc.json --ignore-path maintenance/config/.prettierignore"

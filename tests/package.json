@@ -22,12 +22,12 @@
   "devDependencies": {
     "@micro-os-plus/build-helper": "github:micro-os-plus/build-helper-xpack",
     "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
-    "del-cli": "^7.0.0",
+    "del-cli": "^8.0.1",
     "json": "^11.0.0",
     "json5": "^2.2.3",
     "liquidjs": "^10.28.0",
     "tap-parser": "^18.3.4",
-    "glob": "^14.0.4"
+    "glob": "^15.0.0"
   },
   "scripts": {
     "generate-tests-commons": "node node_modules/@micro-os-plus/build-helper/maintenance/scripts/generate-tests-commons.mjs --micro-os-plus",
@@ -49,10 +49,29 @@
     },
     "dependencies": {},
     "devDependencies": {
+      "@micro-os-plus/architecture-aarch32": "^5.0.0",
+      "@micro-os-plus/architecture-aarch64": "^5.0.0",
+      "@micro-os-plus/architecture-synthetic-posix": "^6.0.0",
+      "@micro-os-plus/architecture-cortexm": "^9.0.0",
+      "@micro-os-plus/architecture-riscv": "^7.0.1",
+      "@micro-os-plus/devices-qemu-aarch32": "^6.0.0",
+      "@micro-os-plus/devices-qemu-aarch64": "^6.0.0",
+      "@micro-os-plus/devices-qemu-cortexm": "^8.0.0",
+      "@micro-os-plus/devices-qemu-riscv": "^3.0.0",
+      "@micro-os-plus/devices-raspberry-pi": "^1.0.0",
       "@micro-os-plus/diag-trace": "^5.0.1",
+      "@micro-os-plus/semihosting": "^11.0.2",
+      "@micro-os-plus/startup": "^9.1.1",
+      "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-5",
+      "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-6",
+      "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
+      "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-6",
       "@xpack-dev-tools/cmake": "3.31.9-1.1",
       "@xpack-dev-tools/meson-build": "1.8.5-1.1",
-      "@xpack-dev-tools/ninja-build": "1.13.1-1.1"
+      "@xpack-dev-tools/ninja-build": "1.13.1-1.1",
+      "@xpack-dev-tools/openocd": "0.12.0-7.1",
+      "@xpack-dev-tools/qemu-arm": "9.2.4-1.1",
+      "@xpack-dev-tools/qemu-riscv": "9.2.4-1.1"
     },
     "properties": {
       "buildVerbose": "false",
@@ -84,14 +103,16 @@
         "synthetic-posix-cmake-gcc"
       ],
       "configs-ci": [
-        "synthetic-posix-cmake-clang",
-        "synthetic-posix-meson-clang",
         "qemu-cortex-m0-cmake-gcc",
         "qemu-cortex-m33-cmake-gcc",
         "qemu-cortex-m7f-cmake-gcc",
         "qemu-aarch64-a72-cmake-gcc",
         "qemu-riscv-rv32imac-cmake-gcc",
         "qemu-cortex-m0-meson-gcc"
+      ],
+      "configs-ci-native": [
+        "synthetic-posix-cmake-clang",
+        "synthetic-posix-meson-clang"
       ],
       "configs-selected-non-darwin": [
         "synthetic-posix-cmake-gcc",
@@ -116,6 +137,8 @@
         "nucleo-f411re-cubemx-startup",
         "nucleo-f767zi",
         "nucleo-f767zi-cubemx",
+        "nucleo-h745zi",
+        "nucleo-h745zi-cubemx",
         "nucleo-h533re",
         "nucleo-h533re-cubemx",
         "raspberry-pi-pico",
@@ -144,7 +167,8 @@
         "Template": "define configs-platforms-vectors and select only the boards in use",
         "nucleo-f411re-cubemx": "stm32f411xe",
         "nucleo-f767zi-cubemx": "stm32f767xx",
-        "nucleo-h533re-cubemx": "stm32h533xx"
+        "nucleo-h533re-cubemx": "stm32h533xx",
+        "nucleo-h745zi-cubemx": "stm32h745xx"
       },
       "configs-platforms-vectors": {
         "nucleo-f411re-cubemx": "stm32f411xe",
@@ -155,7 +179,8 @@
         "Template": "define configs-platforms-device-folders for the vectors platforms whose device folder is not named 'device'",
         "nucleo-f411re-cubemx": "device-stm32f411re",
         "nucleo-f767zi-cubemx": "device-stm32f767zi",
-        "nucleo-h533re-cubemx": "device-stm32h533re"
+        "nucleo-h533re-cubemx": "device-stm32h533re",
+        "nucleo-h745zi-cubemx": "device-stm32h745xx"
       },
       "configs-platforms-device-folders": {
         "nucleo-f411re-cubemx": "device-stm32f411re",
@@ -314,7 +339,8 @@
       "compute-default-configs": "{% assign configs = '' | split: '' %}{% for builder in properties.builders %}{{ properties.add-synthetic-posix-to-configs-for-builder }}{% endfor %}",
       "add-ci-non-darwin-configs": "{% for config in properties.configs-ci-non-darwin %}{% assign configs = configs | push: config %}{% endfor %}",
       "add-ci-configs": "{% for config in properties.configs-ci %}{% assign configs = configs | push: config %}{% endfor %}",
-      "compute-ci-configs": "{% assign configs = '' | split: '' %}{% if os.platform != 'darwin' %}{{ properties.add-ci-non-darwin-configs }}{% endif %}{{ properties.add-ci-configs }}",
+      "add-ci-native-configs": "{% for config in properties.configs-ci-native %}{% assign configs = configs | push: config %}{% endfor %}",
+      "compute-ci-configs": "{% assign configs = '' | split: '' %}{% if os.platform != 'darwin' and os.platform != 'win32' %}{{ properties.add-ci-non-darwin-configs }}{% endif %}{% if os.platform != 'win32' %}{{ properties.add-ci-native-configs }}{% endif %}{{ properties.add-ci-configs }}",
       "add-selected-configs": "{% for config in properties.configs-selected %}{% assign configs = configs | push: config %}{% endfor %}",
       "add-selected-non-darwin-configs": "{% for config in properties.configs-selected-non-darwin %}{% assign configs = configs | push: config %}{% endfor %}",
       "compute-selected-configs": "{% assign configs = '' | split: '' %}{% if os.platform != 'darwin' %}{{ properties.add-selected-non-darwin-configs }}{% endif %}{{ properties.add-selected-configs }}",
@@ -365,8 +391,21 @@
         "{{ properties.compute-default-configs }}{{ properties.actions-install-for-configs }}"
       ],
       "link-dependencies": [
+        "xpm link @micro-os-plus/architecture-aarch32",
+        "xpm link @micro-os-plus/architecture-aarch64",
+        "xpm link @micro-os-plus/architecture-synthetic-posix",
+        "xpm link @micro-os-plus/architecture-cortexm",
+        "xpm link @micro-os-plus/architecture-riscv",
+        "xpm link @micro-os-plus/devices-qemu-aarch32",
+        "xpm link @micro-os-plus/devices-qemu-aarch64",
+        "xpm link @micro-os-plus/devices-qemu-cortexm",
+        "xpm link @micro-os-plus/devices-qemu-riscv",
         "xpm link @micro-os-plus/diag-trace",
-        "{{ properties.compute-default-configs }}{{ properties.actions-link-dependencies-for-configs }}"
+        "xpm link @micro-os-plus/devices-raspberry-pi",
+        "xpm link @micro-os-plus/semihosting",
+        "xpm link @micro-os-plus/startup",
+        "xpm link @xpack-3rd-party/arm-cmsis-rtos-validator",
+        "xpm link @xpack-3rd-party/chan-fatfs"
       ],
       "test": [
         "{{ properties.compute-default-configs }}{{ properties.actions-test-for-configs }}",
@@ -1483,8 +1522,7 @@
         "inherits": [
           "short-win-paths-properties",
           "cmake-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "Debug",
@@ -1508,8 +1546,7 @@
         "inherits": [
           "short-win-paths-properties",
           "meson-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "debug",
@@ -1533,8 +1570,7 @@
         "inherits": [
           "short-win-paths-properties",
           "xcdl-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "debug",
@@ -1559,8 +1595,7 @@
         "inherits": [
           "short-win-paths-properties",
           "cmake-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "Debug",
@@ -1573,8 +1608,7 @@
         "inherits": [
           "short-win-paths-properties",
           "meson-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "debug",
@@ -1587,8 +1621,7 @@
         "inherits": [
           "short-win-paths-properties",
           "xcdl-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "debug",
@@ -1641,8 +1674,7 @@
         "inherits": [
           "short-win-paths-properties",
           "cmake-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "Debug",
@@ -1655,8 +1687,7 @@
         "inherits": [
           "short-win-paths-properties",
           "meson-synthetic-posix-actions",
-          "synthetic-posix-actions",
-          "synthetic-posix-dependencies"
+          "synthetic-posix-actions"
         ],
         "properties": {
           "buildType": "debug",
@@ -1715,11 +1746,7 @@
           "inherits": [
             "short-win-paths-properties",
             "cmake-cross-actions",
-            "cortexm-actions",
-            "arm-cmsis-core-dependencies",
-            "bare-metal-dependencies",
-            "cortexm-dependencies",
-            "qemu-arm-dependencies"
+            "cortexm-actions"
           ],
           "properties": {
             "buildType": "Debug",
@@ -1739,11 +1766,7 @@
           "inherits": [
             "short-win-paths-properties",
             "meson-cross-actions",
-            "cortexm-actions",
-            "arm-cmsis-core-dependencies",
-            "bare-metal-dependencies",
-            "cortexm-dependencies",
-            "qemu-arm-dependencies"
+            "cortexm-actions"
           ],
           "properties": {
             "buildType": "debug",
@@ -1843,10 +1866,7 @@
           "inherits": [
             "short-win-paths-properties",
             "cmake-cross-actions",
-            "aarch32-actions",
-            "bare-metal-dependencies",
-            "aarch32-dependencies",
-            "qemu-arm-dependencies"
+            "aarch32-actions"
           ],
           "properties": {
             "buildType": "Debug",
@@ -1866,10 +1886,7 @@
           "inherits": [
             "short-win-paths-properties",
             "meson-cross-actions",
-            "aarch32-actions",
-            "bare-metal-dependencies",
-            "aarch32-dependencies",
-            "qemu-arm-dependencies"
+            "aarch32-actions"
           ],
           "properties": {
             "buildType": "debug",
@@ -1969,10 +1986,7 @@
           "inherits": [
             "short-win-paths-properties",
             "cmake-cross-actions",
-            "aarch64-actions",
-            "bare-metal-dependencies",
-            "aarch64-dependencies",
-            "qemu-arm-dependencies"
+            "aarch64-actions"
           ],
           "properties": {
             "buildType": "Debug",
@@ -1992,10 +2006,7 @@
           "inherits": [
             "short-win-paths-properties",
             "meson-cross-actions",
-            "aarch64-actions",
-            "bare-metal-dependencies",
-            "aarch64-dependencies",
-            "qemu-arm-dependencies"
+            "aarch64-actions"
           ],
           "properties": {
             "buildType": "debug",
@@ -2095,10 +2106,7 @@
           "inherits": [
             "short-win-paths-properties",
             "cmake-cross-actions",
-            "riscv-actions",
-            "bare-metal-dependencies",
-            "riscv-dependencies",
-            "qemu-riscv-dependencies"
+            "riscv-actions"
           ],
           "properties": {
             "buildType": "Debug",
@@ -2118,10 +2126,7 @@
           "inherits": [
             "short-win-paths-properties",
             "meson-cross-actions",
-            "riscv-actions",
-            "bare-metal-dependencies",
-            "riscv-dependencies",
-            "qemu-riscv-dependencies"
+            "riscv-actions"
           ],
           "properties": {
             "buildType": "debug",
@@ -2215,9 +2220,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "devDependencies": {
           "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
@@ -2248,9 +2251,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "devDependencies": {
           "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
@@ -2281,9 +2282,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "devDependencies": {
           "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
@@ -2314,9 +2313,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "devDependencies": {
           "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
@@ -2347,9 +2344,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "devDependencies": {
           "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
@@ -2380,9 +2375,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "devDependencies": {
           "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
@@ -2413,9 +2406,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "devDependencies": {
           "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
@@ -2446,11 +2437,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "arm-cmsis-core-dependencies",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies",
-          "raspberry-pi-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
@@ -2483,11 +2470,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "arm-cmsis-core-dependencies",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies",
-          "raspberry-pi-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
@@ -2520,11 +2503,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "arm-cmsis-core-dependencies",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies",
-          "raspberry-pi-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
@@ -2557,11 +2536,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "cortexm-actions",
-          "arm-cmsis-core-dependencies",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies",
-          "raspberry-pi-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
@@ -2594,10 +2569,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "riscv-actions",
-          "bare-metal-dependencies",
-          "cross-riscv-none-elf-gcc-dependencies",
-          "openocd-dependencies",
-          "raspberry-pi-dependencies"
+          "cross-riscv-none-elf-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
@@ -2631,10 +2603,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "riscv-actions",
-          "bare-metal-dependencies",
-          "cross-riscv-none-elf-gcc-dependencies",
-          "openocd-dependencies",
-          "raspberry-pi-dependencies"
+          "cross-riscv-none-elf-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
@@ -2668,9 +2637,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "aarch32-actions",
-          "bare-metal-dependencies",
-          "cross-arm-none-eabi-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-arm-none-eabi-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
@@ -2701,9 +2668,7 @@
           "short-win-paths-properties",
           "cmake-cross-actions",
           "aarch64-actions",
-          "bare-metal-dependencies",
-          "cross-aarch64-none-elf-gcc-dependencies",
-          "openocd-dependencies"
+          "cross-aarch64-none-elf-gcc-dependencies"
         ],
         "properties": {
           "buildType": "Debug",
