@@ -66,6 +66,10 @@
       "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-6",
       "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
       "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-6",
+      "@micro-os-plus/device-stm32f411ret6-cubemx": "github:micro-os-plus/device-stm32f411ret6-cubemx-xpack#v1.0.2",
+      "@micro-os-plus/device-stm32h533ret6-cubemx": "github:micro-os-plus/device-stm32h533ret6-cubemx-xpack#v1.0.0",
+      "@micro-os-plus/device-stm32f767zit6-cubemx": "github:micro-os-plus/device-stm32f767zit6-cubemx-xpack#v1.0.0",
+      "@micro-os-plus/device-stm32h745zit6-cubemx": "github:micro-os-plus/device-stm32h745zit6-cubemx-xpack#v1.0.0",
       "@xpack-dev-tools/cmake": "3.31.9-1.1",
       "@xpack-dev-tools/meson-build": "1.8.5-1.1",
       "@xpack-dev-tools/ninja-build": "1.13.1-1.1",
@@ -186,6 +190,17 @@
         "nucleo-f411re-cubemx": "device-stm32f411re",
         "nucleo-f767zi-cubemx": "device-stm32f767zi",
         "nucleo-h533re-cubemx": "device-stm32h533re"
+      },
+      "$configs-platforms-vectors-sources": {
+        "Template": "define configs-platforms-vectors-sources for the vectors platforms whose startup file is not in the 'stm32cubemx' sub-folder of the device folder; the path is relative to the tests folder",
+        "nucleo-f411re-cubemx": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+        "nucleo-f767zi-cubemx": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
+        "nucleo-h533re-cubemx": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s"
+      },
+      "configs-platforms-vectors-sources": {
+        "nucleo-f411re-cubemx": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+        "nucleo-f767zi-cubemx": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
+        "nucleo-h533re-cubemx": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s"
       },
       "configs-platforms-vectors-names": [
         "{{ properties.configs-platforms-vectors | keys | join_lines }}"
@@ -374,7 +389,8 @@
       "action-build-for-config": "xpm run build-{{ config }}",
       "actions-clean-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm run clean --config {{ config }}-{{ build-type }} --ignore-errors{{ os.EOL }}{% endfor %}{% endfor %}",
       "actions-clear-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm run clear --config {{ config }}-{{ build-type }} --ignore-errors{{ os.EOL }}{% endfor %}{% endfor %}",
-      "actions-convert-startup-to-vectors-for-platforms": "{% assign platform-names = properties.configs-platforms-vectors-names | split_lines %}{% for platform-name in platform-names %}{% assign vector-name = properties.configs-platforms-vectors[platform-name] %}{% assign device-folder = properties.configs-platforms-device-folders[platform-name] | default: 'device' %}node scripts/convert-startup-to-vectors.mjs platforms/{{ platform-name }}/{{ device-folder }}/stm32cubemx/startup_{{ vector-name }}.s platforms/{{ platform-name }}/{{ device-folder }}/src/vectors-{{ vector-name }}.c{{ os.EOL }}{% endfor %}"
+      "actions-convert-startup-to-vectors-for-platforms": "{% assign platform-names = properties.configs-platforms-vectors-names | split_lines %}{% for platform-name in platform-names %}{{ properties.action-convert-startup-to-vector-for-platform }}{{ os.EOL }}{% endfor %}",
+      "action-convert-startup-to-vector-for-platform": "{% assign vector-name = properties.configs-platforms-vectors[platform-name] %}{% assign device-folder = properties.configs-platforms-device-folders[platform-name] | default: 'device' %}{% assign vector-source = properties.configs-platforms-vectors-sources[platform-name] %}{% unless vector-source %}{% capture vector-source %}platforms/{{ platform-name }}/{{ device-folder }}/stm32cubemx/startup_{{ vector-name }}.s{% endcapture %}{% endunless %}node scripts/convert-startup-to-vectors.mjs {{ vector-source }} platforms/{{ platform-name }}/{{ device-folder }}/src/vectors-{{ vector-name }}.c"
     },
     "actions": {
       "xcdl-export": [
