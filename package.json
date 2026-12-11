@@ -1,6 +1,6 @@
 {
   "name": "@micro-os-plus/micro-test-plus",
-  "version": "6.0.1",
+  "version": "6.0.2-pre",
   "description": "A source code library with µTest++, a macro-free C++ testing framework for embedded projects, with TAP output",
   "keywords": [
     "xpack",
@@ -36,7 +36,7 @@
   "devDependencies": {
     "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "del-cli": "^8.0.1",
-    "glob": "^14.0.4",
+    "glob": "^15.0.0",
     "json": "^11.0.0",
     "json5": "^2.2.3",
     "jsonc-parser": "^3.3.1",
@@ -49,12 +49,12 @@
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
     "npm-ci": "npm ci",
-    "npm-pack": "npm pack",
+    "npm-pack": "npm pack --dry-run",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
     "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
     "git-pull-helper": "git -C ${HOME}/Work/micro-os-plus/build-helper-xpack.git pull",
-    "deep-clean": "del-cli node_modules package-lock.json *.tgz",
+    "deep-clean": "del-cli node_modules xpacks package-lock.json *.tgz",
     "postversion": "git push origin --all && git push origin --tags"
   },
   "xpack": {

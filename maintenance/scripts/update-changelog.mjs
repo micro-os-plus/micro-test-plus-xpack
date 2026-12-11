@@ -23,10 +23,12 @@
 //
 //   ## 2024-10-30
 //
-//   * af09113 package.json update
-//   * 4286082 logger.ts: update typedoc metadata
+//   - af09113 package.json update
+//   - 4286082 logger.ts: update typedoc metadata
 //
-// in reverse chronological order.
+// in reverse chronological order. The items are written with `-`; the
+// items written with `*` by the earlier versions are also recognised,
+// and are kept as they are.
 //
 // Raw lines in the 'git log' format ('2024-10-30 * af09113 subject'),
 // placed before the first section header, are also converted.
@@ -52,7 +54,7 @@ const changelogPath = path.resolve(rootFolder, fileArgs[0] ?? 'CHANGELOG.md')
 const report = dryRun ? console.error : console.log
 
 const rawRegex = /^(\d{4}-\d{2}-\d{2}) \* (.*)$/
-const commitRegex = /^(?:\d{4}-\d{2}-\d{2} )?\* ([0-9a-f]{7,40}) /
+const commitRegex = /^(?:\d{4}-\d{2}-\d{2} )?[*-] ([0-9a-f]{7,40}) /
 
 const lines = readFileSync(changelogPath, 'utf8').split('\n')
 
@@ -122,9 +124,9 @@ for (const line of rawLines) {
   const [, date, rest] = match
   const last = groups.at(-1)
   if (last?.date === date) {
-    last.items.push(`* ${rest}`)
+    last.items.push(`- ${rest}`)
   } else {
-    groups.push({ date, items: [`* ${rest}`] })
+    groups.push({ date, items: [`- ${rest}`] })
   }
 }
 

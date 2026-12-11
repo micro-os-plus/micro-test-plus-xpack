@@ -94,7 +94,7 @@ The reference scripts are
 Add or update the action under `xpack.actions` in the
 `package.json` of the folder that owns the script, invoking it directly
 with `node`, for example
-`"xcdl-export": "node maintenance/scripts/xcdl-export.mjs"`.
+`"jsonc-format": "node maintenance/scripts/jsonc-format.mjs"`.
 
 The scripts that carry a `DO NOT EDIT!` header are regenerated from
 their templates (see "Generated Files" in `.github/skills/project.md`);
