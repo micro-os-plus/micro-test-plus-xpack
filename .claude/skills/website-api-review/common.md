@@ -121,9 +121,11 @@ Each run writes a new report and starts again from `#1` (see "Scope" in
 the skill); when a later request updates the report (for example "fix
 #7"), keep the numbers, and number any new problem after the highest
 existing number.
-When the user refers to a number, change the named source (use the
-`doxygen-review` rules for header comments), regenerate the pages if
-asked, and update the status of the item in the report.
+When the user refers to a number, follow "Acting on an Item" in
+`.github/skills/review-common.md`: change the named source (use the
+`doxygen-review` rules for header comments), regenerate the pages only
+if asked, run the examples again, and update the status of the item in
+the report.
 
 ## Procedure
 

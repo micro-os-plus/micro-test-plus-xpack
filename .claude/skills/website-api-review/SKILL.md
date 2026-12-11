@@ -40,16 +40,20 @@ problems belong to `design-review`; report them here only when they
 affect the reference (for example `detail` types in public signatures
 that the pages cannot explain), and cross-reference the latest design
 review report (see "Report Files" in `.github/skills/review-common.md`,
-and "Review Documents" in `.github/skills/project.md` for older names).
+and "Review Documents" in the project facts for older names).
 
-Read `.github/skills/website-api-review/common.md` (the published version,
-reading the pages, the local build, numbering, and the procedure), and
-`.github/skills/review-common.md` (the rules shared by the review
-skills) and `.github/skills/project-defaults.md`, `.github/skills/project.md` first, and `project.md` in this
-folder, if it exists (for the decisions of the maintainer, the reading
-order of the pages, the sources of truth, and the past findings of this
-project); their rules extend these, and take precedence where they
-differ.
+Read first `.github/skills/website-api-review/common.md` (the published
+version, reading the pages, the local build, numbering, and the
+procedure), and `.github/skills/review-common.md` (the rules shared by
+the review skills), and then the project facts:
+`.github/skills/project-defaults.md` (the defaults),
+`.github/skills/project.md` (the differences of the project), and
+`project.md` in this folder, if it exists (for the decisions of the
+maintainer, the reading order of the pages, the sources of truth, and
+the past findings of this project). A heading that is absent from
+`project.md` keeps the default; where the project facts disagree, the
+later file in this list takes precedence, and the project facts take
+precedence over the other files and over this one.
 
 ## Scope
 
@@ -193,11 +197,10 @@ tool caches that the commands below create (for example
    `doxygen-review` skill, following its "Step 1 — Automatic Checks"
    for the exact commands (the overlay `check.doxyfile`, with
    `EXTRACT_ALL = NO` and the `WARN_*` options, run from
-   `website/doxygen`; then
-   `node .github/skills/doxygen-review/scripts/check-doxygen-merged.mjs <scratch>/out/xml`
-   and
-   `node .github/skills/doxygen-review/scripts/check-doxygen-style.mjs`),
-   and record the counts in the report. Also note the configuration
+   `website/doxygen`; then `check-doxygen-merged.mjs <scratch>/out/xml`
+   and `check-doxygen-style.mjs`, both in
+   `.github/skills/doxygen-review/scripts/`, run with `node`), and
+   record the counts in the report. Also note the configuration
    warnings Doxygen prints (obsolete tags, options that need other
    options).
 
@@ -403,11 +406,11 @@ this folder):
 
 ### 6. Language and style
 
-The rules are those of `.github/copilot-instructions.md` (Language and
-Tone, and the Doxygen Documentation rules in the `doxygen-review` skill):
-British English, formal tone, no contractions, the Oxford comma, "folder"
-rather than "directory", lines shorter than 80 characters (also in the
-`.dox` sources), `@details` not repeating the `@brief`. In addition:
+The rules are those of "Language and Tone" in `CLAUDE.md`, and the
+documentation rules of the `doxygen-review` skill: British English,
+formal tone, no contractions, the Oxford comma, "folder" rather than
+"directory", lines shorter than 80 characters (also in the `.dox`
+sources), `@details` not repeating the `@brief`. In addition:
 
 - count the boilerplate sentences repeated in every comment (for
   example "ensuring clear separation from user code and minimising the
@@ -461,8 +464,8 @@ shorter than 80 characters (tables excepted):
 ```markdown
 # Website API reference review
 
-Date: <date>, on branch `<branch>`, commit `<hash>`; published version
-`webpreview` commit `<hash>`.
+Date: <YYYY-MM-DD HH:MM>, on branch `<branch>`, commit `<hash>`;
+published version `webpreview` commit `<hash>`.
 
 Scope: <pages and sources reviewed; the rest of the website is in
 the latest WEBSITE-REVIEW-<n>.md, the API design in the latest design
@@ -473,8 +476,7 @@ their local sources because they differ from the published version,
 whether the site was built, the results of the automatic checks, the
 compiler used for the probes, the reference outputs compared>.
 
-Summary: <n> problems (<open> open, <fixed> fixed, <withdrawn>
-withdrawn). <The most serious problems, by number, and the suggested
+Summary: <n> problems. <The most serious problems, by number, and the suggested
 order of work: regenerate, defects, missing information, topic tree
 and presentation, language; the API design decisions last.>
 

@@ -16,17 +16,20 @@ see .github/skills/README.md.
 
 ## When to Use
 
-- A source file, a public include folder, a compiler/linker option
-  or a dependency is added, removed, or renamed, and
+- A source file, a public include folder, a compiler or linker
+  option, or a dependency is added, removed, or renamed, and
   `xcdl-package.jsonc` and `xcdl-test.jsonc` must be updated.
 - The user asks what a property of `xcdl-*.jsonc` does, or why the
   top-level `CMakeLists.txt` or `meson.build` contain a given entry.
 - A macro listed in `xcdl-*.jsonc` (a `defaultDefine`) is discussed,
   for example to decide whether it is enabled.
 
-Read `.github/skills/project-defaults.md`, `.github/skills/project.md` first, and `project.md` in this
-folder, if it exists; their rules extend these, and take precedence
-where they differ.
+Read the project facts first: `.github/skills/project-defaults.md` (the
+defaults), `.github/skills/project.md` (the differences of the project),
+and `project.md` in this folder, if it exists. A heading that is absent
+from `project.md` keeps the default; where the files disagree, the later
+one in this list takes precedence, and all of them take precedence over
+this file.
 
 ## Current Status
 
@@ -34,14 +37,19 @@ The `xcdl` tool is not yet available; `xcdl-*.jsonc` is used only
 to generate the top-level and tests CMake and Meson files, with:
 
 ```sh
-xpm run xcdl-export
+npm run xcdl-export
+xpm run xcdl-export -C tests
 ```
+
+The top-level `xcdl-export` is an npm script, in the `scripts` of
+`package.json`, and the tests one is an xpm
+action, in the `xpack.actions` of `tests/package.json`.
 
 ## Manual edits
 
-The generated top-level `CMakeLists.txt` and `meson.build`, and those
-in the tests `sources` folders, must not be edited by hand; change `xcdl-*.jsonc` and run
-the action again.
+The generated top-level `CMakeLists.txt` and `meson.build` must not be
+edited by hand; change `xcdl-*.jsonc` and run the command again.
+The same applies to the generated files in the tests `sources` folders.
 
 ## Properties
 
@@ -78,5 +86,5 @@ and its values do not reach the generated files.
 No `*-defines.h` file is generated, so a commented-out `defaultDefine`
 does not mean that the macro is disabled. Its name documents the macro
 that the application must define itself, either in
-`micro-os-plus/project-config.h` or in project specific header files
+`micro-os-plus/project-config.h` or in project-specific header files
 (for example `micro-os-plus/startup-defines.h`).

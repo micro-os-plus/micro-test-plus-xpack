@@ -25,17 +25,22 @@ This skill reports problems and suggests improvements; it does not edit
 the website, unless the user asks for that separately (for example
 "fix #4").
 
-The API reference pages (`/docs/api/*`, generated from the
-Doxygen comments) are **out of scope**; they are reviewed
-separately (see the `website-api-review` skill). Links from the
-reviewed pages into `/docs/api/` are in scope: check that they point to
-the right page.
+The API reference pages (`/docs/api/*`, generated from the Doxygen
+comments) are **out of scope**; they are reviewed separately (see the
+`website-api-review` skill).
+Links from the reviewed pages into `/docs/api/` are in scope: check that
+they point to the right page.
 
-Read `.github/skills/review-common.md` (the rules shared by the review
-skills) and `.github/skills/project-defaults.md`, `.github/skills/project.md` first, and `project.md` in this
-folder, if it exists (for this project, the sources of truth, the terms,
-and the pages that tell the version history); their rules extend these,
-and take precedence where they differ.
+Read first `.github/skills/review-common.md` (the rules shared by the
+review skills), and then the project facts:
+`.github/skills/project-defaults.md` (the defaults),
+`.github/skills/project.md` (the differences of the project), and
+`project.md` in this folder, if it exists (for this project, the sources
+of truth, the terms, and the pages that tell the version history). A
+heading that is absent from `project.md` keeps the default; where the
+project facts disagree, the later file in this list takes precedence,
+and the project facts take precedence over the other files and over this
+one.
 
 ## Scope
 
@@ -214,7 +219,7 @@ Problems a reader would notice as broken or wrong. Report these first.
 - **Wrong facts**, checked against the sources of truth (the list
   below, completed by `project.md` in this folder):
   - API names, signatures, constraints, and return types: the public
-    headers in `include/` and their `inlines/`;
+    headers in `include/`, with their `inlines/` folders;
   - behaviour (execution order, which command line options exist and
     their forms): `src/*.cpp`;
   - sample outputs: the reference outputs of the tests, and the
@@ -225,17 +230,18 @@ Problems a reader would notice as broken or wrong. Report these first.
   - build integration: `CMakeLists.txt` (all targets), `meson.build`,
     `xcdl-package.jsonc`, and the preprocessor macros actually used in
     `include/` and `src/`;
-  - dependencies and engine versions: `package.json` (`engines`,
-    `xpack.dependencies`, `minimumXpmRequired`);
+  - dependencies and engine versions:
+    `package.json` (`engines`, `xpack.dependencies`, `minimumXpmRequired`);
   - commands: the scripts in `package.json` and `website/package.json`
-    (and `tests/package.json`), and the xpm actions in their `xpack.actions`; every
-    command shown must exist and work as written (also check
-    single-dash typos such as `-verbose`);
+    (and `tests/package.json`),
+    and the xpm actions in their `xpack.actions`; every command shown
+    must exist and work as written (also check single-dash typos such
+    as `-verbose`);
   - platforms, toolchains, and CI: `tests/platforms/`,
     `tests/package.json`, and `.github/workflows/`;
   - versions and dates: `git tag`, `CHANGELOG.md`, and the blog posts.
 - **Statements contradicted by the project rules** (in
-  `.github/copilot-instructions.md` and the skills, for example claims
+  `CLAUDE.md`, `.claude/project.md`, and the skills, for example claims
   about xCDL generating files; see the `xcdl` skill).
 - **Broken links**: internal links are checked by the build; check the
   external links to this repository by hand (paths renamed in the
@@ -299,10 +305,10 @@ Build a table of the names used for the same thing, and propose one:
 
 ### 5. Language and style
 
-The rules are those in `.github/copilot-instructions.md` (Language and
-Tone): British English, formal tone, no contractions, no colloquialisms
-or humour, the Oxford comma, and "folder" rather than "directory".
-In addition, check readability:
+The rules are those of "Language and Tone" in `CLAUDE.md`: British
+English, formal tone, no contractions, no colloquialisms or humour, the
+Oxford comma, and "folder" rather than "directory". In addition, check
+readability:
 
 - inflated vocabulary that adds length without content ("utilise" for
   "use", "comprehensive", "readily", "seamlessly", "it is advisable
@@ -341,7 +347,7 @@ Do not use nested sub-items for separate problems.
 Unlike the design review, this review reads the latest earlier report
 first. Carry its problems that are still open into the new report, as
 new items, each citing the earlier one (for example
-"(WEBSITE-REVIEW-2 #14)"). Do not carry over the problems fixed
+"(WEBSITE-REVIEW-2.md #14)"). Do not carry over the problems fixed
 meanwhile; give their count in the Method paragraph.
 
 ## Report
@@ -352,8 +358,8 @@ file (see "Report Files" in `.github/skills/review-common.md`):
 ```markdown
 # Website review
 
-Date: <date>, on branch `<branch>`, commit `<hash>`; published site
-built from `webpreview` commit `<hash>`.
+Date: <YYYY-MM-DD HH:MM>, on branch `<branch>`, commit `<hash>`;
+published site built from `webpreview` commit `<hash>`.
 
 Scope: <pages reviewed; exclusions, always including docs/api/>.
 
@@ -363,8 +369,7 @@ sources followed; whether the site was built locally; what the
 statements were checked against; the earlier report read, and the
 number of its problems fixed meanwhile>.
 
-Summary: <n> problems (<open> open, <fixed> fixed, <withdrawn>
-withdrawn). <The most serious problems, by number, and the suggested
+Summary: <n> problems. <The most serious problems, by number, and the suggested
 order of work.>
 
 ## Note on generated files

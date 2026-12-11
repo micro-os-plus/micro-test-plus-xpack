@@ -21,10 +21,13 @@ file first, then `project.md`.
 - After minor changes, run only the tests built with the system
   compiler: `xpm run test -C tests`.
 - For a change that affects the embedded targets, also run the
-  platform-specific actions of `tests/package.json` (for example
-  `xpm run test-qemu-cortex-m33-cmake-gcc -C tests`); on physical
-  boards, only after the user confirms that the board is powered up
-  (for example `xpm run test-raspberry-pi-pico-2-arm-cmake-gcc -C tests`).
+  platform-specific actions of `tests/package.json` (the
+  `test-qemu-cortex-*` actions), or, for a single configuration,
+  `xpm run setup`, `xpm run build`, and `xpm run test`, each with
+  `--config <name> -C tests`.
+- The tests on QEMU are run directly; the tests on a physical board
+  are run only after the user confirms that the board is connected and
+  powered up.
 - When the dependencies are linked to writable projects, run
   `xpm run link-dependencies --config <name> -C tests` first.
 
@@ -36,6 +39,8 @@ of the project, with no other dependency:
 ```sh
 P=<scratch>/probe
 W="-Wall -Wextra -Wpedantic"
+mkdir -p "$P"
+# Write the probe program to "$P/p1.cpp" first.
 for f in src/*.cpp
 do
   c++ -std=c++20 $W -Iinclude -c "$f" -o "$P/$(basename "$f" .cpp).o"
@@ -55,11 +60,11 @@ that use this one.
 ## Generated Files
 
 - The top-level `CMakeLists.txt` and `meson.build` are generated from
-  `xcdl-package.jsonc` with `xpm run xcdl-export`; they are never
+  `xcdl-package.jsonc` with `npm run xcdl-export`; they are never
   edited by hand (see the `xcdl` skill).
 - The `CMakeLists.txt` and `meson.build` of the test programs in
   `tests/sources/` are generated from `xcdl-test.jsonc` with
-  `xpm run xcdl-export`.
+  `xpm run xcdl-export -C tests`.
 - The platform files in `tests/platforms/` (their `CMakeLists.txt`,
   `meson.build`, and project definitions) and the generated scripts in
   `tests/scripts/` come from the `build-helper` templates, and are
@@ -74,8 +79,6 @@ that use this one.
 - The website files with a `DO NOT EDIT!` header come from the
   `docusaurus-template-liquid` templates (see the `website-review`
   skill).
-- The files with a `DO NOT EDIT!` header are generated from templates
-  (named in the header) and are fixed in their templates.
 
 ## Files Not to Commit
 
@@ -88,15 +91,15 @@ that use this one.
 
 ## Breaking Changes
 
-- The public API (the
-  public headers in `include/`), the behaviour that the documentation describes,
-  and the minimum supported toolchains.
+- The public API (the public headers in
+  `include/`), the behaviour that the documentation describes, and the
+  minimum supported toolchains.
 
 ## Documentation Updates
 
 - The hand-written pages of the website are in `website/docs/`; the
-  files with a `DO NOT EDIT!` header and are not to be editted directly,
-  but via their templates
+  files with a `DO NOT EDIT!` header are not edited directly, but
+  through their templates.
 - The API reference pages under
   `website/docs/api/` are generated, and are not to be edited.
 
