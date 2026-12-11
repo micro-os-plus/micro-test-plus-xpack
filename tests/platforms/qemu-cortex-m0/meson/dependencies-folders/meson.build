@@ -29,11 +29,11 @@ xpack_dependencies_folders = [
   'sources/unit-common',
 
   # Dependencies: none.
-  xpack_build_folder_relative_path + '/xpacks/@xpack-3rd-party/arm-cmsis-core',
+  'xpacks/@xpack-3rd-party/arm-cmsis-core',
 
   # Dependencies: none.
   # Hidden dependency: semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/architecture-cortexm',
+  'xpacks/@micro-os-plus/architecture-cortexm',
 
   # Dependencies: architecture.
   # Defines the generic micro_os_plus_architecture_dependency alias.
@@ -41,13 +41,13 @@ xpack_dependencies_folders = [
 
   # Dependencies: arm_cmsis_core_m, architecture, diag.trace.
   # Hidden dependency: semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/devices-qemu-cortexm',
+  'xpacks/@micro-os-plus/devices-qemu-cortexm',
 
   # Dependencies: diag.trace, architecture.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/semihosting',
+  'xpacks/@micro-os-plus/semihosting',
 
   # Dependencies: architecture, diag.trace, semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/startup',
+  'xpacks/@micro-os-plus/startup',
 ]
 
 xpack_dependencies_libraries = [

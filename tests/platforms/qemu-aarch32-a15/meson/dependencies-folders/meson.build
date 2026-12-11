@@ -30,7 +30,7 @@ xpack_dependencies_folders = [
 
   # Dependencies: none.
   # Hidden dependency: semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/architecture-aarch32',
+  'xpacks/@micro-os-plus/architecture-aarch32',
 
   # Dependencies: architecture.
   # Defines the generic micro_os_plus_architecture_dependency alias.
@@ -38,13 +38,13 @@ xpack_dependencies_folders = [
 
   # Dependencies: architecture, diag.trace.
   # Hidden dependency: semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/devices-qemu-aarch32',
+  'xpacks/@micro-os-plus/devices-qemu-aarch32',
 
   # Dependencies: diag.trace, architecture.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/semihosting',
+  'xpacks/@micro-os-plus/semihosting',
 
   # Dependencies: architecture, diag.trace, semihosting.
-  xpack_build_folder_relative_path + '/xpacks/@micro-os-plus/startup',
+  'xpacks/@micro-os-plus/startup',
 ]
 
 # -----------------------------------------------------------------------------

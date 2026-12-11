@@ -9,8 +9,6 @@
   },
   "license": "MIT",
   "$dependenciesUrls": {
-    "build-helper": "https://github.com/micro-os-plus/build-helper.git",
-    "npm-packages-helper": "https://github.com/xpack/npm-packages-helper.git",
     "del-cli": "https://www.npmjs.com/package/del-cli",
     "json": "https://www.npmjs.com/package/json",
     "json5": "https://www.npmjs.com/package/json5",
@@ -20,8 +18,6 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@micro-os-plus/build-helper": "github:micro-os-plus/build-helper-xpack",
-    "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "del-cli": "^8.0.1",
     "json": "^11.0.0",
     "json5": "^2.2.3",
@@ -41,11 +37,7 @@
     "minimumXpmRequired": "0.23.2",
     "$dependenciesUrls": {
       "micro-os-plus": "https://github.com/micro-os-plus",
-      "diag-trace": "https://www.npmjs.com/package/@micro-os-plus/diag-trace",
-      "xpack-dev-tools": "https://github.com/xpack-dev-tools",
-      "cmake": "https://www.npmjs.com/package/@xpack-dev-tools/cmake",
-      "meson-build": "https://www.npmjs.com/package/@xpack-dev-tools/meson-build",
-      "ninja-build": "https://www.npmjs.com/package/@xpack-dev-tools/ninja-build"
+      "xpack-dev-tools": "https://github.com/xpack-dev-tools"
     },
     "dependencies": {},
     "devDependencies": {
@@ -78,6 +70,92 @@
       "@xpack-dev-tools/qemu-riscv": "9.2.4-1.1"
     },
     "properties": {
+      "$configs-boards": [
+        "Template, define configs-boards and select only the platforms in use",
+        "nucleo-f411re",
+        "nucleo-f411re-cubemx",
+        "nucleo-f411re-cubemx-startup",
+        "nucleo-f767zi",
+        "nucleo-f767zi-cubemx",
+        "nucleo-f767zi-cubemx-startup",
+        "nucleo-h533re",
+        "nucleo-h533re-cubemx",
+        "nucleo-h533re-cubemx-startup",
+        "nucleo-h745zi-cm4",
+        "nucleo-h745zi-cm4-cubemx",
+        "nucleo-h745zi-cm4-cubemx-startup",
+        "nucleo-h745zi-cm7",
+        "nucleo-h745zi-cm7-cubemx",
+        "nucleo-h745zi-cm7-cubemx-startup",
+        "raspberry-pi-pico",
+        "raspberry-pi-pico-sdk",
+        "raspberry-pi-pico-2-arm",
+        "raspberry-pi-pico-2-arm-sdk",
+        "raspberry-pi-pico-2-riscv",
+        "raspberry-pi-pico-2-riscv-sdk"
+      ],
+      "configs-boards": [
+        "nucleo-f411re",
+        "nucleo-f411re-cubemx",
+        "nucleo-f411re-cubemx-startup",
+        "nucleo-f767zi",
+        "nucleo-f767zi-cubemx",
+        "nucleo-f767zi-cubemx-startup",
+        "nucleo-h533re",
+        "nucleo-h533re-cubemx",
+        "nucleo-h533re-cubemx-startup",
+        "raspberry-pi-pico",
+        "raspberry-pi-pico-sdk",
+        "raspberry-pi-pico-2-arm",
+        "raspberry-pi-pico-2-arm-sdk",
+        "raspberry-pi-pico-2-riscv",
+        "raspberry-pi-pico-2-riscv-sdk"
+      ],
+      "$configs-platforms-vectors": [
+        "Template, define configs-platforms-vectors, with the vectors files generated from the CMSIS startup files; the paths are relative to the tests folder",
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+          "destination": "platforms/nucleo-f411re/device-stm32f411re/src/vectors-stm32f411xe.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+          "destination": "platforms/nucleo-f411re-cubemx/device-stm32f411re/src/vectors-stm32f411xe.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
+          "destination": "platforms/nucleo-f767zi/device-stm32f767zi/src/vectors-stm32f767xx.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
+          "destination": "platforms/nucleo-f767zi-cubemx/device-stm32f767zi/src/vectors-stm32f767xx.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
+          "destination": "platforms/nucleo-h533re/device-stm32h533re/src/vectors-stm32h533xx.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
+          "destination": "platforms/nucleo-h533re-cubemx/device-stm32h533re/src/vectors-stm32h533xx.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
+          "destination": "platforms/nucleo-h745zi-cm4/device-stm32h745zi/src/vectors-stm32h745xx.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
+          "destination": "platforms/nucleo-h745zi-cm4-cubemx/device-stm32h745zi/src/vectors-stm32h745xx.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
+          "destination": "platforms/nucleo-h745zi-cm7/device-stm32h745zi/src/vectors-stm32h745xx.c"
+        },
+        {
+          "source": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
+          "destination": "platforms/nucleo-h745zi-cm7-cubemx/device-stm32h745zi/src/vectors-stm32h745xx.c"
+        }
+      ],
+      "configs-platforms-vectors": [],
+      "$comment": "vvv generated vvv",
       "buildVerbose": "false",
       "buildFolderRelativePath": "{{ 'build' | path_join: configuration.name | to_filename | downcase }}",
       "buildFolderRelativePathPosix": "{{ 'build' | path_posix_join: configuration.name | downcase }}",
@@ -103,6 +181,10 @@
       "commandXcdlBuild": "echo xcdl build -C {{ properties.buildFolderRelativePathPosix }}{% if properties.buildVerbose == 'true' %} --verbose{% endif %}",
       "commandXcdlClean": "echo xcdl build -C {{ properties.buildFolderRelativePathPosix }} --target clean",
       "commandXcdlPerformTests": "echo xcdl test -C {{ properties.buildFolderRelativePathPosix }} --verbose",
+      "configs-ci-native": [
+        "synthetic-posix-cmake-clang",
+        "synthetic-posix-meson-clang"
+      ],
       "configs-ci-non-darwin": [
         "synthetic-posix-cmake-gcc"
       ],
@@ -113,10 +195,6 @@
         "qemu-aarch64-a72-cmake-gcc",
         "qemu-riscv-rv32imac-cmake-gcc",
         "qemu-cortex-m0-meson-gcc"
-      ],
-      "configs-ci-native": [
-        "synthetic-posix-cmake-clang",
-        "synthetic-posix-meson-clang"
       ],
       "configs-selected-non-darwin": [
         "synthetic-posix-cmake-gcc",
@@ -133,95 +211,6 @@
         "qemu-aarch64-a72-cmake-gcc",
         "qemu-riscv-rv32imac-cmake-gcc",
         "qemu-riscv-rv64imafdc-cmake-gcc"
-      ],
-      "$configs-boards": [
-        "Template, define configs-boards and select only the platforms in use",
-        "nucleo-f411re",
-        "nucleo-f411re-cubemx",
-        "nucleo-f411re-cubemx-startup",
-        "nucleo-f767zi",
-        "nucleo-f767zi-cubemx",
-        "nucleo-f767zi-cubemx-startup",
-        "nucleo-h745zi-cm7",
-        "nucleo-h745zi-cm7-cubemx",
-        "nucleo-h745zi-cm7-cubemx-startup",
-        "nucleo-h745zi-cm4",
-        "nucleo-h745zi-cm4-cubemx",
-        "nucleo-h745zi-cm4-cubemx-startup",
-        "nucleo-h533re",
-        "nucleo-h533re-cubemx",
-        "nucleo-h533re-cubemx-startup",
-        "raspberry-pi-pico",
-        "raspberry-pi-pico-sdk",
-        "raspberry-pi-pico-2-arm",
-        "raspberry-pi-pico-2-arm-sdk",
-        "raspberry-pi-pico-2-riscv",
-        "raspberry-pi-pico-2-riscv-sdk"
-      ],
-      "configs-boards": [
-        "nucleo-f411re",
-        "nucleo-f411re-cubemx",
-        "nucleo-f411re-cubemx-startup",
-        "nucleo-f767zi",
-        "nucleo-f767zi-cubemx",
-        "nucleo-f767zi-cubemx-startup",
-        "nucleo-h533re",
-        "nucleo-h533re-cubemx",
-        "nucleo-h533re-cubemx-startup",
-        "raspberry-pi-pico",
-        "raspberry-pi-pico-sdk",
-        "raspberry-pi-pico-2-arm",
-        "raspberry-pi-pico-2-arm-sdk",
-        "raspberry-pi-pico-2-riscv",
-        "raspberry-pi-pico-2-riscv-sdk"
-      ],
-      "$configs-platforms-vectors": {
-        "Template": "define configs-platforms-vectors and select only the boards in use",
-        "nucleo-f411re-cubemx": "stm32f411xe",
-        "nucleo-f767zi-cubemx": "stm32f767xx",
-        "nucleo-h533re-cubemx": "stm32h533xx",
-        "nucleo-h745zi-cm7-cubemx": "stm32h745xx",
-        "nucleo-h745zi-cm4-cubemx": "stm32h745xx"
-      },
-      "configs-platforms-vectors": {
-        "nucleo-f411re-cubemx": "stm32f411xe",
-        "nucleo-f767zi-cubemx": "stm32f767xx",
-        "nucleo-h745zi-cm7-cubemx": "stm32h745xx",
-        "nucleo-h745zi-cm4-cubemx": "stm32h745xx",
-        "nucleo-h533re-cubemx": "stm32h533xx"
-      },
-      "$configs-platforms-device-folders": {
-        "Template": "define configs-platforms-device-folders for the vectors platforms whose device folder is not named 'device'",
-        "nucleo-f411re-cubemx": "device-stm32f411re",
-        "nucleo-f767zi-cubemx": "device-stm32f767zi",
-        "nucleo-h533re-cubemx": "device-stm32h533re",
-        "nucleo-h745zi-cm7-cubemx": "device-stm32h745zi",
-        "nucleo-h745zi-cm4-cubemx": "device-stm32h745zi"
-      },
-      "configs-platforms-device-folders": {
-        "nucleo-f411re-cubemx": "device-stm32f411re",
-        "nucleo-f767zi-cubemx": "device-stm32f767zi",
-        "nucleo-h745zi-cm7-cubemx": "device-stm32h745zi",
-        "nucleo-h745zi-cm4-cubemx": "device-stm32h745zi",
-        "nucleo-h533re-cubemx": "device-stm32h533re"
-      },
-      "$configs-platforms-vectors-sources": {
-        "Template": "define configs-platforms-vectors-sources for the vectors platforms whose startup file is not in the 'stm32cubemx' sub-folder of the device folder; the path is relative to the tests folder",
-        "nucleo-f411re-cubemx": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
-        "nucleo-f767zi-cubemx": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
-        "nucleo-h533re-cubemx": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s",
-        "nucleo-h745zi-cm7-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
-        "nucleo-h745zi-cm4-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s"
-      },
-      "configs-platforms-vectors-sources": {
-        "nucleo-f411re-cubemx": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
-        "nucleo-f767zi-cubemx": "xpacks/@micro-os-plus/device-stm32f767zit6-cubemx/stm32cubemx/startup_stm32f767xx.s",
-        "nucleo-h745zi-cm7-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM7/Core/Startup/startup_stm32h745xx_CM7.s",
-        "nucleo-h745zi-cm4-cubemx": "xpacks/@micro-os-plus/device-stm32h745zit6-cubemx/stm32cubemx/CM4/Core/Startup/startup_stm32h745xx_CM4.s",
-        "nucleo-h533re-cubemx": "xpacks/@micro-os-plus/device-stm32h533ret6-cubemx/stm32cubemx/startup_stm32h533xx.s"
-      },
-      "configs-platforms-vectors-names": [
-        "{{ properties.configs-platforms-vectors | keys | join_lines }}"
       ],
       "$native-gcc-url": "https://www.npmjs.com/package/@xpack-dev-tools/gcc",
       "native-gcc-releases": {
@@ -310,28 +299,6 @@
         "https://www.npmjs.com/package/@xpack-dev-tools/qemu-riscv",
         "https://www.npmjs.com/package/@xpack-dev-tools/openocd"
       ],
-      "dependencies-releases": {
-        "@micro-os-plus/architecture-synthetic-posix": "^6.0.0",
-        "@micro-os-plus/architecture-cortexm": "^9.0.0",
-        "@micro-os-plus/devices-qemu-cortexm": "^8.0.0",
-        "@micro-os-plus/architecture-riscv": "^7.0.1",
-        "@micro-os-plus/devices-qemu-riscv": "^3.0.0",
-        "@micro-os-plus/devices-raspberry-pi": "^1.0.0",
-        "@micro-os-plus/architecture-aarch32": "^5.0.0",
-        "@micro-os-plus/devices-qemu-aarch32": "^6.0.0",
-        "@micro-os-plus/architecture-aarch64": "^5.0.0",
-        "@micro-os-plus/devices-qemu-aarch64": "^6.0.0",
-        "@micro-os-plus/semihosting": "^11.0.2",
-        "@micro-os-plus/startup": "^9.1.1",
-        "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
-        "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-6",
-        "@xpack-dev-tools/qemu-arm": "9.2.4-1.1",
-        "@xpack-dev-tools/qemu-riscv": "9.2.4-1.1",
-        "@xpack-dev-tools/openocd": "0.12.0-7.1"
-      },
-      "synthetic-posix-dependencies": [
-        "@micro-os-plus/architecture-synthetic-posix"
-      ],
       "qemu-cortex-variants": [
         "m0",
         "m3",
@@ -371,8 +338,8 @@
       "compute-default-xcdl-configs": "{% assign configs = '' | split: '' %}{% assign builder = 'xcdl' %}{{ properties.add-synthetic-posix-to-configs-for-builder }}",
       "compute-default-configs": "{% assign configs = '' | split: '' %}{% for builder in properties.builders %}{{ properties.add-synthetic-posix-to-configs-for-builder }}{% endfor %}",
       "add-ci-non-darwin-configs": "{% for config in properties.configs-ci-non-darwin %}{% assign configs = configs | push: config %}{% endfor %}",
-      "add-ci-configs": "{% for config in properties.configs-ci %}{% assign configs = configs | push: config %}{% endfor %}",
       "add-ci-native-configs": "{% for config in properties.configs-ci-native %}{% assign configs = configs | push: config %}{% endfor %}",
+      "add-ci-configs": "{% for config in properties.configs-ci %}{% assign configs = configs | push: config %}{% endfor %}",
       "compute-ci-configs": "{% assign configs = '' | split: '' %}{% if os.platform != 'darwin' and os.platform != 'win32' %}{{ properties.add-ci-non-darwin-configs }}{% endif %}{% if os.platform != 'win32' %}{{ properties.add-ci-native-configs }}{% endif %}{{ properties.add-ci-configs }}",
       "add-selected-configs": "{% for config in properties.configs-selected %}{% assign configs = configs | push: config %}{% endfor %}",
       "add-selected-non-darwin-configs": "{% for config in properties.configs-selected-non-darwin %}{% assign configs = configs | push: config %}{% endfor %}",
@@ -398,7 +365,6 @@
       "compute-all-meson-configs": "{% assign configs = '' | split: '' %}{% assign builder = 'meson' %}{{ properties.add-all-configs-for-builder }}",
       "compute-all-configs": "{% assign configs = '' | split: '' %}{% for builder in properties.builders %}{{ properties.add-all-configs-for-builder }}{% endfor %}",
       "actions-install-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm install --config {{ config }}-{{ build-type }}{{ os.EOL }}{% endfor %}{% endfor %}",
-      "actions-link-dependencies-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm run link-dependencies --config {{ config }}-{{ build-type }}{{ os.EOL }}{% endfor %}{% endfor %}",
       "actions-setup-build-test-for-configs": "{% for config in configs %}{{ properties.actions-setup-build-test-for-config }}{% endfor %}",
       "actions-setup-build-test-for-config": "{% for build-type in properties.build-types %}{% for test-action in properties.test-actions %}xpm run {{ test-action }} --config {{ config }}-{{ build-type }}{{ os.EOL }}{% endfor %}{% endfor %}",
       "actions-build-for-configs": "{% for config in configs %}{{ properties.action-build-for-config }}{{ os.EOL }}{% endfor %}",
@@ -407,13 +373,9 @@
       "action-build-for-config": "xpm run build-{{ config }}",
       "actions-clean-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm run clean --config {{ config }}-{{ build-type }} --ignore-errors{{ os.EOL }}{% endfor %}{% endfor %}",
       "actions-clear-for-configs": "{% for config in configs %}{% for build-type in properties.build-types %}xpm run clear --config {{ config }}-{{ build-type }} --ignore-errors{{ os.EOL }}{% endfor %}{% endfor %}",
-      "actions-convert-startup-to-vectors-for-platforms": "{% assign platform-names = properties.configs-platforms-vectors-names | split_lines %}{% for platform-name in platform-names %}{{ properties.action-convert-startup-to-vector-for-platform }}{{ os.EOL }}{% endfor %}",
-      "action-convert-startup-to-vector-for-platform": "{% assign vector-name = properties.configs-platforms-vectors[platform-name] %}{% assign device-folder = properties.configs-platforms-device-folders[platform-name] | default: 'device' %}{% assign vector-source = properties.configs-platforms-vectors-sources[platform-name] %}{% unless vector-source %}{% capture vector-source %}platforms/{{ platform-name }}/{{ device-folder }}/stm32cubemx/startup_{{ vector-name }}.s{% endcapture %}{% endunless %}node scripts/convert-startup-to-vectors.mjs {{ vector-source }} platforms/{{ platform-name }}/{{ device-folder }}/src/vectors-{{ vector-name }}.c"
+      "actions-convert-startup-to-vectors-for-platforms": "{% for vectors in properties.configs-platforms-vectors %}node scripts/convert-startup-to-vectors.mjs {{ vectors.source }} {{ vectors.destination }}{{ os.EOL }}{% endfor %}"
     },
     "actions": {
-      "xcdl-export": [
-        "node scripts/xcdl-export.mjs \"sources/**/xcdl-*.jsonc\""
-      ],
       "convert-vectors": [
         "{{ properties.actions-convert-startup-to-vectors-for-platforms }}"
       ],
@@ -471,10 +433,6 @@
         "xpm install",
         "{{ properties.compute-ci-configs }}{{ properties.actions-install-for-configs }}"
       ],
-      "link-dependencies-ci": [
-        "xpm run link-dependencies",
-        "{{ properties.compute-ci-configs }}{{ properties.actions-link-dependencies-for-configs }}"
-      ],
       "test-ci": [
         "{{ properties.compute-ci-configs }}{{ properties.actions-test-for-configs }}"
       ],
@@ -487,10 +445,6 @@
       "install-selected": [
         "xpm install",
         "{{ properties.compute-selected-configs }}{{ properties.actions-install-for-configs }}"
-      ],
-      "link-dependencies-selected": [
-        "xpm run link-dependencies",
-        "{{ properties.compute-selected-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "test-selected": [
         "{{ properties.compute-selected-configs }}{{ properties.actions-test-for-configs }}",
@@ -505,10 +459,6 @@
       "install-latest": [
         "xpm install",
         "{{ properties.compute-latest-configs }}{{ properties.actions-install-for-configs }}"
-      ],
-      "link-dependencies-latest": [
-        "xpm run link-dependencies",
-        "{{ properties.compute-latest-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "test-latest": [
         "{{ properties.compute-latest-configs }}{{ properties.actions-test-for-configs }}",
@@ -532,10 +482,6 @@
         "xpm install",
         "{{ properties.compute-boards-configs }}{{ properties.actions-install-for-configs }}"
       ],
-      "link-dependencies-boards": [
-        "xpm run link-dependencies",
-        "{{ properties.compute-boards-configs }}{{ properties.actions-link-dependencies-for-configs }}"
-      ],
       "build-boards": [
         "{{ properties.compute-boards-configs }}{{ properties.actions-build-for-configs }}",
         "{% if os.platform == 'darwin' %}say done{% endif %}"
@@ -549,10 +495,6 @@
       "install-all": [
         "xpm install",
         "{{ properties.compute-all-configs }}{{ properties.actions-install-for-configs }}"
-      ],
-      "link-dependencies-all": [
-        "xpm run link-dependencies",
-        "{{ properties.compute-all-configs }}{{ properties.actions-link-dependencies-for-configs }}"
       ],
       "test-all": [
         "{{ properties.compute-all-configs }}{{ properties.actions-test-for-configs }}",
@@ -794,10 +736,6 @@
         "xpm install --config nucleo-f411re-cmake-gcc-debug",
         "xpm install --config nucleo-f411re-cmake-gcc-release"
       ],
-      "link-dependencies-nucleo-f411re-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-f411re-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-f411re-cmake-gcc-release"
-      ],
       "build-nucleo-f411re-cmake-gcc": [
         "xpm run setup --config nucleo-f411re-cmake-gcc-debug",
         "xpm run build --config nucleo-f411re-cmake-gcc-debug",
@@ -824,10 +762,6 @@
       "install-nucleo-f411re-cubemx-cmake-gcc": [
         "xpm install --config nucleo-f411re-cubemx-cmake-gcc-debug",
         "xpm install --config nucleo-f411re-cubemx-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-f411re-cubemx-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-f411re-cubemx-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-f411re-cubemx-cmake-gcc-release"
       ],
       "build-nucleo-f411re-cubemx-cmake-gcc": [
         "xpm run setup --config nucleo-f411re-cubemx-cmake-gcc-debug",
@@ -856,10 +790,6 @@
         "xpm install --config nucleo-f411re-cubemx-startup-cmake-gcc-debug",
         "xpm install --config nucleo-f411re-cubemx-startup-cmake-gcc-release"
       ],
-      "link-dependencies-nucleo-f411re-cubemx-startup-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-f411re-cubemx-startup-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-f411re-cubemx-startup-cmake-gcc-release"
-      ],
       "build-nucleo-f411re-cubemx-startup-cmake-gcc": [
         "xpm run setup --config nucleo-f411re-cubemx-startup-cmake-gcc-debug",
         "xpm run build --config nucleo-f411re-cubemx-startup-cmake-gcc-debug",
@@ -886,10 +816,6 @@
       "install-nucleo-f767zi-cmake-gcc": [
         "xpm install --config nucleo-f767zi-cmake-gcc-debug",
         "xpm install --config nucleo-f767zi-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-f767zi-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-f767zi-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-f767zi-cmake-gcc-release"
       ],
       "build-nucleo-f767zi-cmake-gcc": [
         "xpm run setup --config nucleo-f767zi-cmake-gcc-debug",
@@ -918,10 +844,6 @@
         "xpm install --config nucleo-f767zi-cubemx-cmake-gcc-debug",
         "xpm install --config nucleo-f767zi-cubemx-cmake-gcc-release"
       ],
-      "link-dependencies-nucleo-f767zi-cubemx-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-f767zi-cubemx-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-f767zi-cubemx-cmake-gcc-release"
-      ],
       "build-nucleo-f767zi-cubemx-cmake-gcc": [
         "xpm run setup --config nucleo-f767zi-cubemx-cmake-gcc-debug",
         "xpm run build --config nucleo-f767zi-cubemx-cmake-gcc-debug",
@@ -949,10 +871,6 @@
         "xpm install --config nucleo-f767zi-cubemx-startup-cmake-gcc-debug",
         "xpm install --config nucleo-f767zi-cubemx-startup-cmake-gcc-release"
       ],
-      "link-dependencies-nucleo-f767zi-cubemx-startup-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-f767zi-cubemx-startup-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-f767zi-cubemx-startup-cmake-gcc-release"
-      ],
       "build-nucleo-f767zi-cubemx-startup-cmake-gcc": [
         "xpm run setup --config nucleo-f767zi-cubemx-startup-cmake-gcc-debug",
         "xpm run build --config nucleo-f767zi-cubemx-startup-cmake-gcc-debug",
@@ -972,192 +890,6 @@
         "xpm run clean --config nucleo-f767zi-cubemx-startup-cmake-gcc-debug --ignore-errors",
         "xpm run clean --config nucleo-f767zi-cubemx-startup-cmake-gcc-release --ignore-errors"
       ],
-      "clear-nucleo-h745zi-cm4-cmake-gcc": [
-        "xpm run clear --config nucleo-h745zi-cm4-cmake-gcc-debug --ignore-errors",
-        "xpm run clear --config nucleo-h745zi-cm4-cmake-gcc-release --ignore-errors"
-      ],
-      "install-nucleo-h745zi-cm4-cmake-gcc": [
-        "xpm install --config nucleo-h745zi-cm4-cmake-gcc-debug",
-        "xpm install --config nucleo-h745zi-cm4-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-h745zi-cm4-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h745zi-cm4-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h745zi-cm4-cmake-gcc-release"
-      ],
-      "build-nucleo-h745zi-cm4-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-release"
-      ],
-      "test-nucleo-h745zi-cm4-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-debug",
-        "xpm run test --config nucleo-h745zi-cm4-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-release",
-        "xpm run test --config nucleo-h745zi-cm4-cmake-gcc-release",
-        "{% if os.platform == 'darwin' %}say done{% endif %}"
-      ],
-      "clean-nucleo-h745zi-cm4-cmake-gcc": [
-        "xpm run clean --config nucleo-h745zi-cm4-cmake-gcc-debug --ignore-errors",
-        "xpm run clean --config nucleo-h745zi-cm4-cmake-gcc-release --ignore-errors"
-      ],
-      "clear-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
-        "xpm run clear --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug --ignore-errors",
-        "xpm run clear --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release --ignore-errors"
-      ],
-      "install-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
-        "xpm install --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
-        "xpm install --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release"
-      ],
-      "build-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release"
-      ],
-      "test-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
-        "xpm run test --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
-        "xpm run test --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
-        "{% if os.platform == 'darwin' %}say done{% endif %}"
-      ],
-      "clean-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
-        "xpm run clean --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug --ignore-errors",
-        "xpm run clean --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release --ignore-errors"
-      ],
-      "clear-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
-        "xpm run clear --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug --ignore-errors",
-        "xpm run clear --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release --ignore-errors"
-      ],
-      "install-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
-        "xpm install --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
-        "xpm install --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release"
-      ],
-      "build-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release"
-      ],
-      "test-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
-        "xpm run test --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
-        "xpm run test --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
-        "{% if os.platform == 'darwin' %}say done{% endif %}"
-      ],
-      "clean-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
-        "xpm run clean --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug --ignore-errors",
-        "xpm run clean --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release --ignore-errors"
-      ],
-      "clear-nucleo-h745zi-cm7-cmake-gcc": [
-        "xpm run clear --config nucleo-h745zi-cm7-cmake-gcc-debug --ignore-errors",
-        "xpm run clear --config nucleo-h745zi-cm7-cmake-gcc-release --ignore-errors"
-      ],
-      "install-nucleo-h745zi-cm7-cmake-gcc": [
-        "xpm install --config nucleo-h745zi-cm7-cmake-gcc-debug",
-        "xpm install --config nucleo-h745zi-cm7-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-h745zi-cm7-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h745zi-cm7-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h745zi-cm7-cmake-gcc-release"
-      ],
-      "build-nucleo-h745zi-cm7-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-release"
-      ],
-      "test-nucleo-h745zi-cm7-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-debug",
-        "xpm run test --config nucleo-h745zi-cm7-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-release",
-        "xpm run test --config nucleo-h745zi-cm7-cmake-gcc-release",
-        "{% if os.platform == 'darwin' %}say done{% endif %}"
-      ],
-      "clean-nucleo-h745zi-cm7-cmake-gcc": [
-        "xpm run clean --config nucleo-h745zi-cm7-cmake-gcc-debug --ignore-errors",
-        "xpm run clean --config nucleo-h745zi-cm7-cmake-gcc-release --ignore-errors"
-      ],
-      "clear-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
-        "xpm run clear --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug --ignore-errors",
-        "xpm run clear --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release --ignore-errors"
-      ],
-      "install-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
-        "xpm install --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
-        "xpm install --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release"
-      ],
-      "build-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release"
-      ],
-      "test-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
-        "xpm run test --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
-        "xpm run test --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
-        "{% if os.platform == 'darwin' %}say done{% endif %}"
-      ],
-      "clean-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
-        "xpm run clean --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug --ignore-errors",
-        "xpm run clean --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release --ignore-errors"
-      ],
-      "clear-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
-        "xpm run clear --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug --ignore-errors",
-        "xpm run clear --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release --ignore-errors"
-      ],
-      "install-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
-        "xpm install --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
-        "xpm install --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release"
-      ],
-      "build-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release"
-      ],
-      "test-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
-        "xpm run test --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
-        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
-        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
-        "xpm run test --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
-        "{% if os.platform == 'darwin' %}say done{% endif %}"
-      ],
-      "clean-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
-        "xpm run clean --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug --ignore-errors",
-        "xpm run clean --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release --ignore-errors"
-      ],
       "clear-nucleo-h533re-cmake-gcc": [
         "xpm run clear --config nucleo-h533re-cmake-gcc-debug --ignore-errors",
         "xpm run clear --config nucleo-h533re-cmake-gcc-release --ignore-errors"
@@ -1165,10 +897,6 @@
       "install-nucleo-h533re-cmake-gcc": [
         "xpm install --config nucleo-h533re-cmake-gcc-debug",
         "xpm install --config nucleo-h533re-cmake-gcc-release"
-      ],
-      "link-dependencies-nucleo-h533re-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h533re-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h533re-cmake-gcc-release"
       ],
       "build-nucleo-h533re-cmake-gcc": [
         "xpm run setup --config nucleo-h533re-cmake-gcc-debug",
@@ -1197,10 +925,6 @@
         "xpm install --config nucleo-h533re-cubemx-cmake-gcc-debug",
         "xpm install --config nucleo-h533re-cubemx-cmake-gcc-release"
       ],
-      "link-dependencies-nucleo-h533re-cubemx-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h533re-cubemx-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h533re-cubemx-cmake-gcc-release"
-      ],
       "build-nucleo-h533re-cubemx-cmake-gcc": [
         "xpm run setup --config nucleo-h533re-cubemx-cmake-gcc-debug",
         "xpm run build --config nucleo-h533re-cubemx-cmake-gcc-debug",
@@ -1228,10 +952,6 @@
         "xpm install --config nucleo-h533re-cubemx-startup-cmake-gcc-debug",
         "xpm install --config nucleo-h533re-cubemx-startup-cmake-gcc-release"
       ],
-      "link-dependencies-nucleo-h533re-cubemx-startup-cmake-gcc": [
-        "xpm run link-dependencies --config nucleo-h533re-cubemx-startup-cmake-gcc-debug",
-        "xpm run link-dependencies --config nucleo-h533re-cubemx-startup-cmake-gcc-release"
-      ],
       "build-nucleo-h533re-cubemx-startup-cmake-gcc": [
         "xpm run setup --config nucleo-h533re-cubemx-startup-cmake-gcc-debug",
         "xpm run build --config nucleo-h533re-cubemx-startup-cmake-gcc-debug",
@@ -1251,6 +971,168 @@
         "xpm run clean --config nucleo-h533re-cubemx-startup-cmake-gcc-debug --ignore-errors",
         "xpm run clean --config nucleo-h533re-cubemx-startup-cmake-gcc-release --ignore-errors"
       ],
+      "clear-nucleo-h745zi-cm4-cmake-gcc": [
+        "xpm run clear --config nucleo-h745zi-cm4-cmake-gcc-debug --ignore-errors",
+        "xpm run clear --config nucleo-h745zi-cm4-cmake-gcc-release --ignore-errors"
+      ],
+      "install-nucleo-h745zi-cm4-cmake-gcc": [
+        "xpm install --config nucleo-h745zi-cm4-cmake-gcc-debug",
+        "xpm install --config nucleo-h745zi-cm4-cmake-gcc-release"
+      ],
+      "build-nucleo-h745zi-cm4-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-release"
+      ],
+      "test-nucleo-h745zi-cm4-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-debug",
+        "xpm run test --config nucleo-h745zi-cm4-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm4-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm4-cmake-gcc-release",
+        "xpm run test --config nucleo-h745zi-cm4-cmake-gcc-release",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
+      ],
+      "clean-nucleo-h745zi-cm4-cmake-gcc": [
+        "xpm run clean --config nucleo-h745zi-cm4-cmake-gcc-debug --ignore-errors",
+        "xpm run clean --config nucleo-h745zi-cm4-cmake-gcc-release --ignore-errors"
+      ],
+      "clear-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
+        "xpm run clear --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug --ignore-errors",
+        "xpm run clear --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release --ignore-errors"
+      ],
+      "install-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
+        "xpm install --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
+        "xpm install --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release"
+      ],
+      "build-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release"
+      ],
+      "test-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
+        "xpm run test --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
+        "xpm run test --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
+      ],
+      "clean-nucleo-h745zi-cm4-cubemx-cmake-gcc": [
+        "xpm run clean --config nucleo-h745zi-cm4-cubemx-cmake-gcc-debug --ignore-errors",
+        "xpm run clean --config nucleo-h745zi-cm4-cubemx-cmake-gcc-release --ignore-errors"
+      ],
+      "clear-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
+        "xpm run clear --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug --ignore-errors",
+        "xpm run clear --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release --ignore-errors"
+      ],
+      "install-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
+        "xpm install --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
+        "xpm install --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release"
+      ],
+      "build-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release"
+      ],
+      "test-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
+        "xpm run test --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
+        "xpm run test --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
+      ],
+      "clean-nucleo-h745zi-cm4-cubemx-startup-cmake-gcc": [
+        "xpm run clean --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-debug --ignore-errors",
+        "xpm run clean --config nucleo-h745zi-cm4-cubemx-startup-cmake-gcc-release --ignore-errors"
+      ],
+      "clear-nucleo-h745zi-cm7-cmake-gcc": [
+        "xpm run clear --config nucleo-h745zi-cm7-cmake-gcc-debug --ignore-errors",
+        "xpm run clear --config nucleo-h745zi-cm7-cmake-gcc-release --ignore-errors"
+      ],
+      "install-nucleo-h745zi-cm7-cmake-gcc": [
+        "xpm install --config nucleo-h745zi-cm7-cmake-gcc-debug",
+        "xpm install --config nucleo-h745zi-cm7-cmake-gcc-release"
+      ],
+      "build-nucleo-h745zi-cm7-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-release"
+      ],
+      "test-nucleo-h745zi-cm7-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-debug",
+        "xpm run test --config nucleo-h745zi-cm7-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm7-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm7-cmake-gcc-release",
+        "xpm run test --config nucleo-h745zi-cm7-cmake-gcc-release",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
+      ],
+      "clean-nucleo-h745zi-cm7-cmake-gcc": [
+        "xpm run clean --config nucleo-h745zi-cm7-cmake-gcc-debug --ignore-errors",
+        "xpm run clean --config nucleo-h745zi-cm7-cmake-gcc-release --ignore-errors"
+      ],
+      "clear-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
+        "xpm run clear --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug --ignore-errors",
+        "xpm run clear --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release --ignore-errors"
+      ],
+      "install-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
+        "xpm install --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
+        "xpm install --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release"
+      ],
+      "build-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release"
+      ],
+      "test-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
+        "xpm run test --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
+        "xpm run test --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
+      ],
+      "clean-nucleo-h745zi-cm7-cubemx-cmake-gcc": [
+        "xpm run clean --config nucleo-h745zi-cm7-cubemx-cmake-gcc-debug --ignore-errors",
+        "xpm run clean --config nucleo-h745zi-cm7-cubemx-cmake-gcc-release --ignore-errors"
+      ],
+      "clear-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
+        "xpm run clear --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug --ignore-errors",
+        "xpm run clear --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release --ignore-errors"
+      ],
+      "install-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
+        "xpm install --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
+        "xpm install --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release"
+      ],
+      "build-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release"
+      ],
+      "test-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
+        "xpm run test --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug",
+        "xpm run setup --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
+        "xpm run build --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
+        "xpm run test --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release",
+        "{% if os.platform == 'darwin' %}say done{% endif %}"
+      ],
+      "clean-nucleo-h745zi-cm7-cubemx-startup-cmake-gcc": [
+        "xpm run clean --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-debug --ignore-errors",
+        "xpm run clean --config nucleo-h745zi-cm7-cubemx-startup-cmake-gcc-release --ignore-errors"
+      ],
       "clear-raspberry-pi-pico-cmake-gcc": [
         "xpm run clear --config raspberry-pi-pico-cmake-gcc-debug",
         "xpm run clear --config raspberry-pi-pico-cmake-gcc-release"
@@ -1258,10 +1140,6 @@
       "install-raspberry-pi-pico-cmake-gcc": [
         "xpm install --config raspberry-pi-pico-cmake-gcc-debug",
         "xpm install --config raspberry-pi-pico-cmake-gcc-release"
-      ],
-      "link-dependencies-raspberry-pi-pico-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-pico-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-pico-cmake-gcc-release"
       ],
       "build-raspberry-pi-pico-cmake-gcc": [
         "xpm run setup --config raspberry-pi-pico-cmake-gcc-debug",
@@ -1290,10 +1168,6 @@
         "xpm install --config raspberry-pi-pico-sdk-cmake-gcc-debug",
         "xpm install --config raspberry-pi-pico-sdk-cmake-gcc-release"
       ],
-      "link-dependencies-raspberry-pi-pico-sdk-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-pico-sdk-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-pico-sdk-cmake-gcc-release"
-      ],
       "build-raspberry-pi-pico-sdk-cmake-gcc": [
         "xpm run setup --config raspberry-pi-pico-sdk-cmake-gcc-debug",
         "xpm run build --config raspberry-pi-pico-sdk-cmake-gcc-debug",
@@ -1320,10 +1194,6 @@
       "install-raspberry-pi-pico-2-arm-cmake-gcc": [
         "xpm install --config raspberry-pi-pico-2-arm-cmake-gcc-debug",
         "xpm install --config raspberry-pi-pico-2-arm-cmake-gcc-release"
-      ],
-      "link-dependencies-raspberry-pi-pico-2-arm-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-pico-2-arm-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-pico-2-arm-cmake-gcc-release"
       ],
       "build-raspberry-pi-pico-2-arm-cmake-gcc": [
         "xpm run setup --config raspberry-pi-pico-2-arm-cmake-gcc-debug",
@@ -1352,10 +1222,6 @@
         "xpm install --config raspberry-pi-pico-2-arm-sdk-cmake-gcc-debug",
         "xpm install --config raspberry-pi-pico-2-arm-sdk-cmake-gcc-release"
       ],
-      "link-dependencies-raspberry-pi-pico-2-arm-sdk-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-pico-2-arm-sdk-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-pico-2-arm-sdk-cmake-gcc-release"
-      ],
       "build-raspberry-pi-pico-2-arm-sdk-cmake-gcc": [
         "xpm run setup --config raspberry-pi-pico-2-arm-sdk-cmake-gcc-debug",
         "xpm run build --config raspberry-pi-pico-2-arm-sdk-cmake-gcc-debug",
@@ -1382,10 +1248,6 @@
       "install-raspberry-pi-pico-2-riscv-cmake-gcc": [
         "xpm install --config raspberry-pi-pico-2-riscv-cmake-gcc-debug",
         "xpm install --config raspberry-pi-pico-2-riscv-cmake-gcc-release"
-      ],
-      "link-dependencies-raspberry-pi-pico-2-riscv-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-pico-2-riscv-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-pico-2-riscv-cmake-gcc-release"
       ],
       "build-raspberry-pi-pico-2-riscv-cmake-gcc": [
         "xpm run setup --config raspberry-pi-pico-2-riscv-cmake-gcc-debug",
@@ -1414,10 +1276,6 @@
         "xpm install --config raspberry-pi-pico-2-riscv-sdk-cmake-gcc-debug",
         "xpm install --config raspberry-pi-pico-2-riscv-sdk-cmake-gcc-release"
       ],
-      "link-dependencies-raspberry-pi-pico-2-riscv-sdk-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-pico-2-riscv-sdk-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-pico-2-riscv-sdk-cmake-gcc-release"
-      ],
       "build-raspberry-pi-pico-2-riscv-sdk-cmake-gcc": [
         "xpm run setup --config raspberry-pi-pico-2-riscv-sdk-cmake-gcc-debug",
         "xpm run build --config raspberry-pi-pico-2-riscv-sdk-cmake-gcc-debug",
@@ -1444,10 +1302,6 @@
       "install-raspberry-pi-zero-2-w-aarch32-cmake-gcc": [
         "xpm install --config raspberry-pi-zero-2-w-aarch32-cmake-gcc-debug",
         "xpm install --config raspberry-pi-zero-2-w-aarch32-cmake-gcc-release"
-      ],
-      "link-dependencies-raspberry-pi-zero-2-w-aarch32-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-zero-2-w-aarch32-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-zero-2-w-aarch32-cmake-gcc-release"
       ],
       "build-raspberry-pi-zero-2-w-aarch32-cmake-gcc": [
         "xpm run setup --config raspberry-pi-zero-2-w-aarch32-cmake-gcc-debug",
@@ -1476,10 +1330,6 @@
         "xpm install --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug",
         "xpm install --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-release"
       ],
-      "link-dependencies-raspberry-pi-zero-2-w-aarch64-cmake-gcc": [
-        "xpm run link-dependencies --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug",
-        "xpm run link-dependencies --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-release"
-      ],
       "build-raspberry-pi-zero-2-w-aarch64-cmake-gcc": [
         "xpm run setup --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug",
         "xpm run build --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug",
@@ -1499,17 +1349,9 @@
         "xpm run clean --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-debug",
         "xpm run clean --config raspberry-pi-zero-2-w-aarch64-cmake-gcc-release"
       ],
-      "trigger-workflow-test-all": "node scripts/trigger-workflow-test-all.mjs",
-      "fetch-benchmarks-frameworks": "node scripts/fetch-benchmarks-frameworks.mjs"
+      "trigger-workflow-test-all": "node scripts/trigger-workflow-test-all.mjs"
     },
     "buildConfigurations": {
-      "short-win-paths-properties": {
-        "hidden": true,
-        "properties": {
-          "buildFolderRelativePath": "{% if os.platform != 'win32' %}{{ 'build' | path_join: configuration.name | to_filename | downcase }}{% else %}{{ 'build' | path_join: properties.shortConfigurationName | to_filename | downcase }}{% endif %}",
-          "buildFolderRelativePathPosix": "{% if os.platform != 'win32' %}{{ 'build' | path_posix_join: configuration.name | downcase }}{% else %}{{ 'build' | path_posix_join: properties.shortConfigurationName | downcase }}{% endif %}"
-        }
-      },
       "cmake-synthetic-posix-actions": {
         "hidden": true,
         "actions": {
@@ -1584,10 +1426,7 @@
           "install": [
             "xpm install --config {{ configuration.name }}"
           ],
-          "clear": "{{ properties.commandClearBuildFolder }}",
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-synthetic-posix --config {{ configuration.name }}"
-          ]
+          "clear": "{{ properties.commandClearBuildFolder }}"
         }
       },
       "cortexm-actions": {
@@ -1595,9 +1434,6 @@
         "actions": {
           "install": [
             "xpm install --config {{ configuration.name }}"
-          ],
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/devices-qemu-cortexm @micro-os-plus/semihosting @micro-os-plus/startup @xpack-3rd-party/arm-cmsis-core --config {{ configuration.name }}"
           ]
         }
       },
@@ -1606,9 +1442,6 @@
         "actions": {
           "install": [
             "xpm install --config {{ configuration.name }}"
-          ],
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-aarch32 @micro-os-plus/devices-qemu-aarch32 @micro-os-plus/semihosting @micro-os-plus/startup --config {{ configuration.name }}"
           ]
         }
       },
@@ -1617,9 +1450,6 @@
         "actions": {
           "install": [
             "xpm install --config {{ configuration.name }}"
-          ],
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-aarch64 @micro-os-plus/devices-qemu-aarch64 @micro-os-plus/semihosting @micro-os-plus/startup --config {{ configuration.name }}"
           ]
         }
       },
@@ -1628,64 +1458,7 @@
         "actions": {
           "install": [
             "xpm install --config {{ configuration.name }}"
-          ],
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-riscv @micro-os-plus/devices-qemu-riscv @micro-os-plus/semihosting @micro-os-plus/startup --config {{ configuration.name }}"
           ]
-        }
-      },
-      "synthetic-posix-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@micro-os-plus/architecture-synthetic-posix": "{{ properties.dependencies-releases['@micro-os-plus/architecture-synthetic-posix'] }}"
-        }
-      },
-      "cortexm-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@micro-os-plus/devices-qemu-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/devices-qemu-cortexm'] }}"
-        }
-      },
-      "riscv-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@micro-os-plus/architecture-riscv": "{{ properties.dependencies-releases['@micro-os-plus/architecture-riscv'] }}",
-          "@micro-os-plus/devices-qemu-riscv": "{{ properties.dependencies-releases['@micro-os-plus/devices-qemu-riscv'] }}"
-        }
-      },
-      "aarch32-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@micro-os-plus/architecture-aarch32": "{{ properties.dependencies-releases['@micro-os-plus/architecture-aarch32'] }}",
-          "@micro-os-plus/devices-qemu-aarch32": "{{ properties.dependencies-releases['@micro-os-plus/devices-qemu-aarch32'] }}"
-        }
-      },
-      "aarch64-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@micro-os-plus/architecture-aarch64": "{{ properties.dependencies-releases['@micro-os-plus/architecture-aarch64'] }}",
-          "@micro-os-plus/devices-qemu-aarch64": "{{ properties.dependencies-releases['@micro-os-plus/devices-qemu-aarch64'] }}"
-        }
-      },
-      "bare-metal-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@micro-os-plus/semihosting": "{{ properties.dependencies-releases['@micro-os-plus/semihosting'] }}",
-          "@micro-os-plus/startup": "{{ properties.dependencies-releases['@micro-os-plus/startup'] }}"
-        }
-      },
-      "raspberry-pi-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}"
-        }
-      },
-      "arm-cmsis-core-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@xpack-3rd-party/arm-cmsis-core": "{{ properties.dependencies-releases['@xpack-3rd-party/arm-cmsis-core'] }}"
         }
       },
       "synthetic-posix-gcc-dependencies": {
@@ -1784,24 +1557,6 @@
           "devDependencies": {
             "@xpack-dev-tools/riscv-none-elf-gcc": "{{ properties.riscv-none-elf-gcc-releases[matrix.riscv-none-elf-gcc-version] }}"
           }
-        }
-      },
-      "qemu-arm-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@xpack-dev-tools/qemu-arm": "{{ properties.dependencies-releases['@xpack-dev-tools/qemu-arm'] }}"
-        }
-      },
-      "qemu-riscv-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@xpack-dev-tools/qemu-riscv": "{{ properties.dependencies-releases['@xpack-dev-tools/qemu-riscv'] }}"
-        }
-      },
-      "openocd-dependencies": {
-        "hidden": true,
-        "devDependencies": {
-          "@xpack-dev-tools/openocd": "{{ properties.dependencies-releases['@xpack-dev-tools/openocd'] }}"
         }
       },
       "synthetic-posix-cmake-sys-debug": {
@@ -2508,19 +2263,11 @@
           "cortexm-actions",
           "cross-arm-none-eabi-gcc-dependencies"
         ],
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
-        },
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f411re",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "n411cgd"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "n411cgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "nucleo-f411re-cmake-gcc-release": {
@@ -2539,19 +2286,11 @@
           "cortexm-actions",
           "cross-arm-none-eabi-gcc-dependencies"
         ],
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
-        },
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f411re-cubemx",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "n411xcgd"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "n411xcgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "nucleo-f411re-cubemx-cmake-gcc-release": {
@@ -2570,19 +2309,11 @@
           "cortexm-actions",
           "cross-arm-none-eabi-gcc-dependencies"
         ],
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
-        },
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f411re-cubemx-startup",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "n411xscgd"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "n411xscgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "nucleo-f411re-cubemx-startup-cmake-gcc-release": {
@@ -2601,19 +2332,11 @@
           "cortexm-actions",
           "cross-arm-none-eabi-gcc-dependencies"
         ],
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
-        },
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f767zi",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "n767cgd"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "n767cgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "nucleo-f767zi-cmake-gcc-release": {
@@ -2632,19 +2355,11 @@
           "cortexm-actions",
           "cross-arm-none-eabi-gcc-dependencies"
         ],
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
-        },
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-f767zi-cubemx",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "n767xcgd"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "n767xcgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "nucleo-f767zi-cubemx-cmake-gcc-release": {
@@ -2824,19 +2539,11 @@
           "cortexm-actions",
           "cross-arm-none-eabi-gcc-dependencies"
         ],
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
-        },
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-h533re",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "n533cgd"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "n533cgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "nucleo-h533re-cmake-gcc-release": {
@@ -2855,19 +2562,11 @@
           "cortexm-actions",
           "cross-arm-none-eabi-gcc-dependencies"
         ],
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}"
-        },
         "properties": {
           "buildType": "Debug",
           "platformName": "nucleo-h533re-cubemx",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "n533xcgd"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "n533xcgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "nucleo-h533re-cubemx-cmake-gcc-release": {
@@ -2912,18 +2611,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "pccgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting @xpack-3rd-party/raspberrypi-pico-sdk @micro-os-plus/devices-raspberry-pi --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pccgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "raspberry-pi-pico-cmake-gcc-release": {
@@ -2945,18 +2634,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-sdk",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "pcscgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting @xpack-3rd-party/raspberrypi-pico-sdk @micro-os-plus/devices-raspberry-pi --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pcscgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "raspberry-pi-pico-sdk-cmake-gcc-release": {
@@ -2978,18 +2657,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-arm",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "pc2acgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting @xpack-3rd-party/raspberrypi-pico-sdk @micro-os-plus/devices-raspberry-pi --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pc2acgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "raspberry-pi-pico-2-arm-cmake-gcc-release": {
@@ -3011,18 +2680,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-arm-sdk",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "pc2ascgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-cortexm @micro-os-plus/startup @micro-os-plus/semihosting @xpack-3rd-party/raspberrypi-pico-sdk @micro-os-plus/devices-raspberry-pi --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pc2ascgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "raspberry-pi-pico-2-arm-sdk-cmake-gcc-release": {
@@ -3044,19 +2703,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-riscv",
-          "toolchainFileName": "riscv-none-elf-gcc.cmake",
-          "shortConfigurationName": "pc2rscgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}",
-          "@micro-os-plus/architecture-riscv": "{{ properties.dependencies-releases['@micro-os-plus/architecture-riscv'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-riscv @micro-os-plus/startup @micro-os-plus/semihosting @xpack-3rd-party/raspberrypi-pico-sdk @micro-os-plus/devices-raspberry-pi --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pc2rscgd",
+          "toolchainFileName": "riscv-none-elf-gcc.cmake"
         }
       },
       "raspberry-pi-pico-2-riscv-cmake-gcc-release": {
@@ -3078,19 +2726,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-pico-2-riscv-sdk",
-          "toolchainFileName": "riscv-none-elf-gcc.cmake",
-          "shortConfigurationName": "pc2rscgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-cortexm": "{{ properties.dependencies-releases['@micro-os-plus/architecture-cortexm'] }}",
-          "@xpack-3rd-party/raspberrypi-pico-sdk": "{{ properties.dependencies-releases['@xpack-3rd-party/raspberrypi-pico-sdk'] }}",
-          "@micro-os-plus/devices-raspberry-pi": "{{ properties.dependencies-releases['@micro-os-plus/devices-raspberry-pi'] }}",
-          "@micro-os-plus/architecture-riscv": "{{ properties.dependencies-releases['@micro-os-plus/architecture-riscv'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-riscv @micro-os-plus/startup @micro-os-plus/semihosting @xpack-3rd-party/raspberrypi-pico-sdk @micro-os-plus/devices-raspberry-pi --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pc2rscgd",
+          "toolchainFileName": "riscv-none-elf-gcc.cmake"
         }
       },
       "raspberry-pi-pico-2-riscv-sdk-cmake-gcc-release": {
@@ -3112,16 +2749,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-zero-2-w-aarch32",
-          "toolchainFileName": "arm-none-eabi-gcc.cmake",
-          "shortConfigurationName": "pz232cgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-aarch32": "{{ properties.dependencies-releases['@micro-os-plus/architecture-aarch32'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-aarch32 @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pz232cgd",
+          "toolchainFileName": "arm-none-eabi-gcc.cmake"
         }
       },
       "raspberry-pi-zero-2-w-aarch32-cmake-gcc-release": {
@@ -3143,16 +2772,8 @@
         "properties": {
           "buildType": "Debug",
           "platformName": "raspberry-pi-zero-2-w-aarch64",
-          "toolchainFileName": "aarch64-none-elf-gcc.cmake",
-          "shortConfigurationName": "pz264cgd"
-        },
-        "devDependencies": {
-          "@micro-os-plus/architecture-aarch64": "{{ properties.dependencies-releases['@micro-os-plus/architecture-aarch64'] }}"
-        },
-        "actions": {
-          "link-dependencies": [
-            "xpm link @micro-os-plus/architecture-aarch64 @micro-os-plus/startup @micro-os-plus/semihosting --config {{ configuration.name }}"
-          ]
+          "shortConfigurationName": "pz264cgd",
+          "toolchainFileName": "aarch64-none-elf-gcc.cmake"
         }
       },
       "raspberry-pi-zero-2-w-aarch64-cmake-gcc-release": {
@@ -3162,6 +2783,13 @@
         "properties": {
           "buildType": "MinSizeRel",
           "shortConfigurationName": "pz264cgr"
+        }
+      },
+      "short-win-paths-properties": {
+        "hidden": true,
+        "properties": {
+          "buildFolderRelativePath": "{% if os.platform != 'win32' %}{{ 'build' | path_join: configuration.name | to_filename | downcase }}{% else %}{{ 'build' | path_join: properties.shortConfigurationName | to_filename | downcase }}{% endif %}",
+          "buildFolderRelativePathPosix": "{% if os.platform != 'win32' %}{{ 'build' | path_posix_join: configuration.name | downcase }}{% else %}{{ 'build' | path_posix_join: properties.shortConfigurationName | downcase }}{% endif %}"
         }
       }
     }

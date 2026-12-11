@@ -115,15 +115,25 @@ The script:
   `Reset_Handler`, and the core exceptions), which are fixed by the
   architecture;
 - renders the remaining device specific IRQ handlers with the
-  `templates/vectors-liquid.c` Liquid template.
+  `templates/vectors-liquid.c` Liquid template, which also receives the
+  name of the startup file, its path (in the package that contains
+  it, or relative to the `tests` folder), the name of the package,
+  and the name of the device (with the core, for the startup files of
+  the multi-core devices, such as `startup_stm32h745xx_CM7.s`), for the
+  documentation of the generated file.
 
-The `convert-vectors` action in `package.json` runs it for all
-platforms that use STM32CubeMX startup files, for example:
+The `convert-vectors` action in `package.json` runs it once for each
+element of the `configs-platforms-vectors` array, which gives the
+startup file (`source`) and the generated file (`destination`), with
+paths relative to the `tests` folder, for example:
 
-```sh
-node scripts/convert-startup-to-vectors.mjs \
-  platforms/nucleo-f411re-cubemx/device-stm32f411re/stm32cubemx/startup_stm32f411xe.s \
-  platforms/nucleo-f411re-cubemx/device-stm32f411re/src/vectors-stm32f411xe.c
+```json
+"configs-platforms-vectors": [
+  {
+    "source": "xpacks/@micro-os-plus/device-stm32f411ret6-cubemx/stm32cubemx/startup_stm32f411xe.s",
+    "destination": "platforms/nucleo-f411re-cubemx/device-stm32f411re/src/vectors-stm32f411xe.c"
+  }
+]
 ```
 
 ## `get-libraries-paths.mjs`
