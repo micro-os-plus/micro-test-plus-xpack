@@ -29,13 +29,11 @@ message (VERBOSE "Processing 'tests/sources/benchmarks/footprint/catch2/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,7 +63,9 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (benchmark-footprint-catch2-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-catch2-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
   benchmark-footprint-catch2-public-interface
@@ -74,13 +74,11 @@ target_include_directories (
 
 target_compile_definitions (
   benchmark-footprint-catch2-public-interface
-  INTERFACE "_DARWIN_C_SOURCE"
-            "CATCH_CONFIG_NO_POSIX_SIGNALS"
+  INTERFACE "_DARWIN_C_SOURCE" "CATCH_CONFIG_NO_POSIX_SIGNALS"
 )
 
 target_compile_options (
-  benchmark-footprint-catch2-public-interface
-  INTERFACE "-w"
+  benchmark-footprint-catch2-public-interface INTERFACE "-w"
 )
 
 target_link_libraries (
@@ -90,28 +88,30 @@ target_link_libraries (
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (benchmark-footprint-catch2-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-catch2-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
   benchmark-footprint-catch2-private-interface
-  INTERFACE "src/main.cpp"
-            "../../../../benchmarks-frameworks/catch2/extras/catch_amalgamated.cpp"
+  INTERFACE
+    "src/main.cpp"
+    "../../../../benchmarks-frameworks/catch2/extras/catch_amalgamated.cpp"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(benchmark-footprint-catch2-interface INTERFACE EXCLUDE_FROM_ALL)
-
-target_link_libraries(benchmark-footprint-catch2-interface
-  INTERFACE
-    benchmark-footprint-catch2-public-interface
-    benchmark-footprint-catch2-private-interface
-)
+add_library (benchmark-footprint-catch2-interface INTERFACE EXCLUDE_FROM_ALL)
 
 target_link_libraries (
   benchmark-footprint-catch2-interface
-  INTERFACE "benchmark::footprint-common"
+  INTERFACE benchmark-footprint-catch2-public-interface
+            benchmark-footprint-catch2-private-interface
+)
+
+target_link_libraries (
+  benchmark-footprint-catch2-interface INTERFACE "benchmark::footprint-common"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -135,10 +135,8 @@ endif ()
 add_library (
   benchmark::footprint-catch2 ALIAS benchmark-footprint-catch2-interface
 )
-message (
-  VERBOSE
-  "> benchmark::footprint-catch2 -> benchmark-footprint-catch2-interface"
+message (VERBOSE
+         "> benchmark::footprint-catch2 -> benchmark-footprint-catch2-interface"
 )
 
 # -----------------------------------------------------------------------------
-

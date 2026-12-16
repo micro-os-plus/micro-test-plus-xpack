@@ -29,13 +29,11 @@ message (VERBOSE "Processing 'tests/sources/benchmarks/footprint/baseline/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,26 +63,29 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (benchmark-footprint-baseline-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-baseline-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (benchmark-footprint-baseline-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-baseline-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
-  benchmark-footprint-baseline-private-interface
-  INTERFACE "src/main.cpp"
+  benchmark-footprint-baseline-private-interface INTERFACE "src/main.cpp"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(benchmark-footprint-baseline-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (benchmark-footprint-baseline-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(benchmark-footprint-baseline-interface
-  INTERFACE
-    benchmark-footprint-baseline-public-interface
-    benchmark-footprint-baseline-private-interface
+target_link_libraries (
+  benchmark-footprint-baseline-interface
+  INTERFACE benchmark-footprint-baseline-public-interface
+            benchmark-footprint-baseline-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -114,4 +115,3 @@ message (
 )
 
 # -----------------------------------------------------------------------------
-

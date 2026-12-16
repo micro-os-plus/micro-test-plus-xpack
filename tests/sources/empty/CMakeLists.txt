@@ -29,13 +29,11 @@ message (VERBOSE "Processing 'tests/sources/empty/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -76,20 +74,16 @@ target_link_libraries (
 # them.
 add_library (test-empty-private-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_sources (
-  test-empty-private-interface
-  INTERFACE "src/main.cpp"
-)
+target_sources (test-empty-private-interface INTERFACE "src/main.cpp")
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(test-empty-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (test-empty-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(test-empty-interface
-  INTERFACE
-    test-empty-public-interface
-    test-empty-private-interface
+target_link_libraries (
+  test-empty-interface INTERFACE test-empty-public-interface
+                                 test-empty-private-interface
 )
 
 target_link_libraries (
@@ -115,13 +109,7 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::empty ALIAS test-empty-interface
-)
-message (
-  VERBOSE
-  "> test::empty -> test-empty-interface"
-)
+add_library (test::empty ALIAS test-empty-interface)
+message (VERBOSE "> test::empty -> test-empty-interface")
 
 # -----------------------------------------------------------------------------
-

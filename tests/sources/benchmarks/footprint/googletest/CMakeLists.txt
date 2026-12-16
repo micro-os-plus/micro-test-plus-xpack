@@ -25,17 +25,17 @@
 
 # -----------------------------------------------------------------------------
 
-message (VERBOSE "Processing 'tests/sources/benchmarks/footprint/googletest/'...")
+message (VERBOSE
+         "Processing 'tests/sources/benchmarks/footprint/googletest/'..."
+)
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,7 +65,9 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (benchmark-footprint-googletest-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-googletest-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
   benchmark-footprint-googletest-public-interface
@@ -79,8 +81,7 @@ target_compile_definitions (
 )
 
 target_compile_options (
-  benchmark-footprint-googletest-public-interface
-  INTERFACE "-w"
+  benchmark-footprint-googletest-public-interface INTERFACE "-w"
 )
 
 target_link_libraries (
@@ -90,23 +91,28 @@ target_link_libraries (
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (benchmark-footprint-googletest-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-googletest-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
   benchmark-footprint-googletest-private-interface
-  INTERFACE "src/main.cpp"
-            "../../../../benchmarks-frameworks/googletest/googletest/src/gtest-all.cc"
+  INTERFACE
+    "src/main.cpp"
+    "../../../../benchmarks-frameworks/googletest/googletest/src/gtest-all.cc"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(benchmark-footprint-googletest-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-googletest-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
-target_link_libraries(benchmark-footprint-googletest-interface
-  INTERFACE
-    benchmark-footprint-googletest-public-interface
-    benchmark-footprint-googletest-private-interface
+target_link_libraries (
+  benchmark-footprint-googletest-interface
+  INTERFACE benchmark-footprint-googletest-public-interface
+            benchmark-footprint-googletest-private-interface
 )
 
 target_link_libraries (
@@ -133,7 +139,8 @@ endif ()
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
-  benchmark::footprint-googletest ALIAS benchmark-footprint-googletest-interface
+  benchmark::footprint-googletest ALIAS
+  benchmark-footprint-googletest-interface
 )
 message (
   VERBOSE
@@ -141,4 +148,3 @@ message (
 )
 
 # -----------------------------------------------------------------------------
-

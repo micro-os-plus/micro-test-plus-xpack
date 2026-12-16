@@ -29,13 +29,11 @@ message (VERBOSE "Processing 'tests/sources/benchmarks/footprint/common/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,31 +63,33 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (benchmark-footprint-common-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-common-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_compile_options (
-  benchmark-footprint-common-public-interface
-  INTERFACE "-w"
+  benchmark-footprint-common-public-interface INTERFACE "-w"
 )
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (benchmark-footprint-common-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-common-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
-  benchmark-footprint-common-private-interface
-  INTERFACE "src/posix-stubs.c"
+  benchmark-footprint-common-private-interface INTERFACE "src/posix-stubs.c"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(benchmark-footprint-common-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (benchmark-footprint-common-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(benchmark-footprint-common-interface
-  INTERFACE
-    benchmark-footprint-common-public-interface
-    benchmark-footprint-common-private-interface
+target_link_libraries (
+  benchmark-footprint-common-interface
+  INTERFACE benchmark-footprint-common-public-interface
+            benchmark-footprint-common-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -113,10 +113,8 @@ endif ()
 add_library (
   benchmark::footprint-common ALIAS benchmark-footprint-common-interface
 )
-message (
-  VERBOSE
-  "> benchmark::footprint-common -> benchmark-footprint-common-interface"
+message (VERBOSE
+         "> benchmark::footprint-common -> benchmark-footprint-common-interface"
 )
 
 # -----------------------------------------------------------------------------
-

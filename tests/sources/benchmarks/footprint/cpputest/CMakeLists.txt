@@ -29,13 +29,11 @@ message (VERBOSE "Processing 'tests/sources/benchmarks/footprint/cpputest/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,62 +63,64 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (benchmark-footprint-cpputest-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-cpputest-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
   benchmark-footprint-cpputest-public-interface
-  INTERFACE "include"
-            "../../../../benchmarks-frameworks/cpputest/include"
+  INTERFACE "include" "../../../../benchmarks-frameworks/cpputest/include"
 )
 
 target_compile_definitions (
-  benchmark-footprint-cpputest-public-interface
-  INTERFACE "HAVE_CONFIG_H"
+  benchmark-footprint-cpputest-public-interface INTERFACE "HAVE_CONFIG_H"
 )
 
 target_compile_options (
-  benchmark-footprint-cpputest-public-interface
-  INTERFACE "-w"
+  benchmark-footprint-cpputest-public-interface INTERFACE "-w"
 )
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (benchmark-footprint-cpputest-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-cpputest-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
   benchmark-footprint-cpputest-private-interface
-  INTERFACE "src/main.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/CommandLineArguments.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/CommandLineTestRunner.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/JUnitTestOutput.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/MemoryLeakDetector.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/MemoryLeakWarningPlugin.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/SimpleMutex.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/SimpleString.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/SimpleStringInternalCache.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TeamCityTestOutput.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestFailure.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestFilter.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestHarness_c.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestMemoryAllocator.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestOutput.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestPlugin.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestRegistry.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestResult.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestTestingFixture.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/CppUTest/Utest.cpp"
-            "../../../../benchmarks-frameworks/cpputest/src/Platforms/Gcc/UtestPlatform.cpp"
+  INTERFACE
+    "src/main.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/CommandLineArguments.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/CommandLineTestRunner.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/JUnitTestOutput.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/MemoryLeakDetector.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/MemoryLeakWarningPlugin.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/SimpleMutex.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/SimpleString.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/SimpleStringInternalCache.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TeamCityTestOutput.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestFailure.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestFilter.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestHarness_c.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestMemoryAllocator.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestOutput.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestPlugin.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestRegistry.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestResult.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/TestTestingFixture.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/CppUTest/Utest.cpp"
+    "../../../../benchmarks-frameworks/cpputest/src/Platforms/Gcc/UtestPlatform.cpp"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(benchmark-footprint-cpputest-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (benchmark-footprint-cpputest-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(benchmark-footprint-cpputest-interface
-  INTERFACE
-    benchmark-footprint-cpputest-public-interface
-    benchmark-footprint-cpputest-private-interface
+target_link_libraries (
+  benchmark-footprint-cpputest-interface
+  INTERFACE benchmark-footprint-cpputest-public-interface
+            benchmark-footprint-cpputest-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -150,4 +150,3 @@ message (
 )
 
 # -----------------------------------------------------------------------------
-

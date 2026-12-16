@@ -30,13 +30,11 @@ message (VERBOSE "Processing 'tests/sources/unit-exceptions/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -66,11 +64,12 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (test-unit-exceptions-body-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-exceptions-body-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
-  test-unit-exceptions-body-public-interface
-  INTERFACE "include"
+  test-unit-exceptions-body-public-interface INTERFACE "include"
 )
 
 target_link_libraries (
@@ -81,28 +80,28 @@ target_link_libraries (
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (test-unit-exceptions-body-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-exceptions-body-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
-  test-unit-exceptions-body-private-interface
-  INTERFACE "src/exceptions.cpp"
+  test-unit-exceptions-body-private-interface INTERFACE "src/exceptions.cpp"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(test-unit-exceptions-body-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (test-unit-exceptions-body-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(test-unit-exceptions-body-interface
-  INTERFACE
-    test-unit-exceptions-body-public-interface
-    test-unit-exceptions-body-private-interface
+target_link_libraries (
+  test-unit-exceptions-body-interface
+  INTERFACE test-unit-exceptions-body-public-interface
+            test-unit-exceptions-body-private-interface
 )
 
 target_link_libraries (
   test-unit-exceptions-body-interface
-  INTERFACE "micro-os-plus::micro-test-plus-static-library"
-            "test::unit-common"
+  INTERFACE "micro-os-plus::micro-test-plus-static-library" "test::unit-common"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -126,13 +125,11 @@ endif ()
 add_library (
   test::unit-exceptions-body ALIAS test-unit-exceptions-body-interface
 )
-message (
-  VERBOSE
-  "> test::unit-exceptions-body -> test-unit-exceptions-body-interface"
+message (VERBOSE
+         "> test::unit-exceptions-body -> test-unit-exceptions-body-interface"
 )
 
 # -----------------------------------------------------------------------------
-
 
 # The source code for a unit test to exercise the exceptions features of the test framework.
 
@@ -151,25 +148,21 @@ target_link_libraries (
 # them.
 add_library (test-unit-exceptions-private-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_sources (
-  test-unit-exceptions-private-interface
-  INTERFACE "src/main.cpp"
-)
+target_sources (test-unit-exceptions-private-interface INTERFACE "src/main.cpp")
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(test-unit-exceptions-interface INTERFACE EXCLUDE_FROM_ALL)
-
-target_link_libraries(test-unit-exceptions-interface
-  INTERFACE
-    test-unit-exceptions-public-interface
-    test-unit-exceptions-private-interface
-)
+add_library (test-unit-exceptions-interface INTERFACE EXCLUDE_FROM_ALL)
 
 target_link_libraries (
   test-unit-exceptions-interface
-  INTERFACE "test::unit-exceptions-body"
+  INTERFACE test-unit-exceptions-public-interface
+            test-unit-exceptions-private-interface
+)
+
+target_link_libraries (
+  test-unit-exceptions-interface INTERFACE "test::unit-exceptions-body"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -190,13 +183,7 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::unit-exceptions ALIAS test-unit-exceptions-interface
-)
-message (
-  VERBOSE
-  "> test::unit-exceptions -> test-unit-exceptions-interface"
-)
+add_library (test::unit-exceptions ALIAS test-unit-exceptions-interface)
+message (VERBOSE "> test::unit-exceptions -> test-unit-exceptions-interface")
 
 # -----------------------------------------------------------------------------
-

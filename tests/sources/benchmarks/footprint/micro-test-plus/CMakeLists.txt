@@ -25,17 +25,17 @@
 
 # -----------------------------------------------------------------------------
 
-message (VERBOSE "Processing 'tests/sources/benchmarks/footprint/micro-test-plus/'...")
+message (VERBOSE
+         "Processing 'tests/sources/benchmarks/footprint/micro-test-plus/'..."
+)
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,7 +65,10 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (benchmark-footprint-micro-test-plus-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-micro-test-plus-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 target_link_libraries (
   benchmark-footprint-micro-test-plus-public-interface
@@ -74,7 +77,10 @@ target_link_libraries (
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (benchmark-footprint-micro-test-plus-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-micro-test-plus-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 target_sources (
   benchmark-footprint-micro-test-plus-private-interface
@@ -84,12 +90,14 @@ target_sources (
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(benchmark-footprint-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
-target_link_libraries(benchmark-footprint-micro-test-plus-interface
-  INTERFACE
-    benchmark-footprint-micro-test-plus-public-interface
-    benchmark-footprint-micro-test-plus-private-interface
+target_link_libraries (
+  benchmark-footprint-micro-test-plus-interface
+  INTERFACE benchmark-footprint-micro-test-plus-public-interface
+            benchmark-footprint-micro-test-plus-private-interface
 )
 
 target_link_libraries (
@@ -98,8 +106,12 @@ target_link_libraries (
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (benchmark-footprint-micro-test-plus-public-interface)
-  xpack_display_target_lists (benchmark-footprint-micro-test-plus-private-interface)
+  xpack_display_target_lists (
+    benchmark-footprint-micro-test-plus-public-interface
+  )
+  xpack_display_target_lists (
+    benchmark-footprint-micro-test-plus-private-interface
+  )
   xpack_display_target_lists (benchmark-footprint-micro-test-plus-interface)
 endif ()
 
@@ -116,7 +128,8 @@ endif ()
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
-  benchmark::footprint-micro-test-plus ALIAS benchmark-footprint-micro-test-plus-interface
+  benchmark::footprint-micro-test-plus ALIAS
+  benchmark-footprint-micro-test-plus-interface
 )
 message (
   VERBOSE
@@ -124,4 +137,3 @@ message (
 )
 
 # -----------------------------------------------------------------------------
-

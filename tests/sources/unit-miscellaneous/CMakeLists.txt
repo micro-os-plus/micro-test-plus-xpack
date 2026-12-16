@@ -30,13 +30,11 @@ message (VERBOSE "Processing 'tests/sources/unit-miscellaneous/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -66,11 +64,12 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (test-unit-miscellaneous-body-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-miscellaneous-body-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
-  test-unit-miscellaneous-body-public-interface
-  INTERFACE "include"
+  test-unit-miscellaneous-body-public-interface INTERFACE "include"
 )
 
 target_link_libraries (
@@ -81,32 +80,30 @@ target_link_libraries (
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (test-unit-miscellaneous-body-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-miscellaneous-body-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
   test-unit-miscellaneous-body-private-interface
-  INTERFACE "src/miscellaneous.cpp"
-            "src/runner-options.cpp"
-            "src/stopwatch.cpp"
-            "src/utility.cpp"
-            "src/allocations.cpp"
+  INTERFACE "src/miscellaneous.cpp" "src/runner-options.cpp"
+            "src/stopwatch.cpp" "src/utility.cpp" "src/allocations.cpp"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(test-unit-miscellaneous-body-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (test-unit-miscellaneous-body-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(test-unit-miscellaneous-body-interface
-  INTERFACE
-    test-unit-miscellaneous-body-public-interface
-    test-unit-miscellaneous-body-private-interface
+target_link_libraries (
+  test-unit-miscellaneous-body-interface
+  INTERFACE test-unit-miscellaneous-body-public-interface
+            test-unit-miscellaneous-body-private-interface
 )
 
 target_link_libraries (
   test-unit-miscellaneous-body-interface
-  INTERFACE "micro-os-plus::micro-test-plus-static-library"
-            "test::unit-common"
+  INTERFACE "micro-os-plus::micro-test-plus-static-library" "test::unit-common"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -137,14 +134,15 @@ message (
 
 # -----------------------------------------------------------------------------
 
-
 # The source code for a unit test to exercise the miscellaneous features of the test framework.
 
 # The XCDL definitions are split into two libraries, one public and one private.
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (test-unit-miscellaneous-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-miscellaneous-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_link_libraries (
   test-unit-miscellaneous-public-interface
@@ -153,27 +151,27 @@ target_link_libraries (
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (test-unit-miscellaneous-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-miscellaneous-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
-  test-unit-miscellaneous-private-interface
-  INTERFACE "src/main.cpp"
+  test-unit-miscellaneous-private-interface INTERFACE "src/main.cpp"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(test-unit-miscellaneous-interface INTERFACE EXCLUDE_FROM_ALL)
-
-target_link_libraries(test-unit-miscellaneous-interface
-  INTERFACE
-    test-unit-miscellaneous-public-interface
-    test-unit-miscellaneous-private-interface
-)
+add_library (test-unit-miscellaneous-interface INTERFACE EXCLUDE_FROM_ALL)
 
 target_link_libraries (
   test-unit-miscellaneous-interface
-  INTERFACE "test::unit-miscellaneous-body"
+  INTERFACE test-unit-miscellaneous-public-interface
+            test-unit-miscellaneous-private-interface
+)
+
+target_link_libraries (
+  test-unit-miscellaneous-interface INTERFACE "test::unit-miscellaneous-body"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -194,13 +192,9 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::unit-miscellaneous ALIAS test-unit-miscellaneous-interface
-)
-message (
-  VERBOSE
-  "> test::unit-miscellaneous -> test-unit-miscellaneous-interface"
+add_library (test::unit-miscellaneous ALIAS test-unit-miscellaneous-interface)
+message (VERBOSE
+         "> test::unit-miscellaneous -> test-unit-miscellaneous-interface"
 )
 
 # -----------------------------------------------------------------------------
-

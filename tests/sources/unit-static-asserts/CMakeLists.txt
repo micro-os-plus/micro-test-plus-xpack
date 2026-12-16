@@ -29,13 +29,11 @@ message (VERBOSE "Processing 'tests/sources/unit-static-asserts/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,7 +63,9 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (test-unit-static-asserts-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-static-asserts-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_compile_definitions (
   test-unit-static-asserts-public-interface
@@ -79,22 +79,23 @@ target_link_libraries (
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (test-unit-static-asserts-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  test-unit-static-asserts-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
-  test-unit-static-asserts-private-interface
-  INTERFACE "src/main.cpp"
+  test-unit-static-asserts-private-interface INTERFACE "src/main.cpp"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(test-unit-static-asserts-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (test-unit-static-asserts-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(test-unit-static-asserts-interface
-  INTERFACE
-    test-unit-static-asserts-public-interface
-    test-unit-static-asserts-private-interface
+target_link_libraries (
+  test-unit-static-asserts-interface
+  INTERFACE test-unit-static-asserts-public-interface
+            test-unit-static-asserts-private-interface
 )
 
 target_link_libraries (
@@ -120,13 +121,9 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::unit-static-asserts ALIAS test-unit-static-asserts-interface
-)
-message (
-  VERBOSE
-  "> test::unit-static-asserts -> test-unit-static-asserts-interface"
+add_library (test::unit-static-asserts ALIAS test-unit-static-asserts-interface)
+message (VERBOSE
+         "> test::unit-static-asserts -> test-unit-static-asserts-interface"
 )
 
 # -----------------------------------------------------------------------------
-

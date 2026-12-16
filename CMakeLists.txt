@@ -35,18 +35,20 @@ if (COMMAND xpack_get_package_name_and_version)
   xpack_get_package_name_and_version (
     "${CMAKE_CURRENT_SOURCE_DIR}/package.json"
   )
-  message (VERBOSE
-           "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
+  message (
+    VERBOSE
+    "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
   )
 endif ()
 
 # -----------------------------------------------------------------------------
 
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "micro-os-plus-micro-test-plus requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (
+    FATAL_ERROR "@micro-os-plus/micro-test-plus requires CMake 3.20 or later;"
+                "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -76,16 +78,19 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (micro-os-plus-micro-test-plus-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-micro-test-plus-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
-  micro-os-plus-micro-test-plus-public-interface
-  INTERFACE "include"
+  micro-os-plus-micro-test-plus-public-interface INTERFACE "include"
 )
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (micro-os-plus-micro-test-plus-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-micro-test-plus-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
   micro-os-plus-micro-test-plus-private-interface
@@ -106,12 +111,12 @@ target_sources (
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(micro-os-plus-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (micro-os-plus-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(micro-os-plus-micro-test-plus-interface
-  INTERFACE
-    micro-os-plus-micro-test-plus-public-interface
-    micro-os-plus-micro-test-plus-private-interface
+target_link_libraries (
+  micro-os-plus-micro-test-plus-interface
+  INTERFACE micro-os-plus-micro-test-plus-public-interface
+            micro-os-plus-micro-test-plus-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -154,7 +159,9 @@ message (
 # consumer. The dependencies are not linked, only their public parts: the
 # consumer links each of them, either as an objects library, or as an
 # interface library.
-add_library (micro-os-plus-micro-test-plus-objects-library OBJECT EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-micro-test-plus-objects-library OBJECT EXCLUDE_FROM_ALL
+)
 
 target_link_libraries (
   micro-os-plus-micro-test-plus-objects-library
@@ -200,11 +207,13 @@ message (
 # The public part is linked PUBLIC, so that the consumers get the public
 # definitions and the public parts of the dependencies. The dependencies are
 # not linked, only their public parts: the consumer links each of them.
-add_library (micro-os-plus-micro-test-plus-static-library STATIC EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-micro-test-plus-static-library STATIC EXCLUDE_FROM_ALL
+)
 
 set_target_properties (
-  micro-os-plus-micro-test-plus-static-library
-  PROPERTIES OUTPUT_NAME micro-test-plus
+  micro-os-plus-micro-test-plus-static-library PROPERTIES OUTPUT_NAME
+                                                          micro-test-plus
 )
 
 # The private part is linked PRIVATE: its sources are compiled into this
@@ -236,4 +245,3 @@ message (
 )
 
 # -----------------------------------------------------------------------------
-

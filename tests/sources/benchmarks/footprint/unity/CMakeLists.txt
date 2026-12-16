@@ -29,13 +29,11 @@ message (VERBOSE "Processing 'tests/sources/benchmarks/footprint/unity/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "tests-tests requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (FATAL_ERROR "tests requires CMake 3.20 or later;"
+                       "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -65,7 +63,9 @@ endif()
 
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
-add_library (benchmark-footprint-unity-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-unity-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
   benchmark-footprint-unity-public-interface
@@ -73,29 +73,29 @@ target_include_directories (
 )
 
 target_compile_options (
-  benchmark-footprint-unity-public-interface
-  INTERFACE "-w"
+  benchmark-footprint-unity-public-interface INTERFACE "-w"
 )
 
 # The private part: the sources, and the definitions used only to compile
 # them.
-add_library (benchmark-footprint-unity-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  benchmark-footprint-unity-private-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_sources (
   benchmark-footprint-unity-private-interface
-  INTERFACE "src/main.c"
-            "../../../../benchmarks-frameworks/unity/src/unity.c"
+  INTERFACE "src/main.c" "../../../../benchmarks-frameworks/unity/src/unity.c"
 )
 
 # The full interface library: the public and the private parts, and the full
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
-add_library(benchmark-footprint-unity-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (benchmark-footprint-unity-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries(benchmark-footprint-unity-interface
-  INTERFACE
-    benchmark-footprint-unity-public-interface
-    benchmark-footprint-unity-private-interface
+target_link_libraries (
+  benchmark-footprint-unity-interface
+  INTERFACE benchmark-footprint-unity-public-interface
+            benchmark-footprint-unity-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -119,10 +119,8 @@ endif ()
 add_library (
   benchmark::footprint-unity ALIAS benchmark-footprint-unity-interface
 )
-message (
-  VERBOSE
-  "> benchmark::footprint-unity -> benchmark-footprint-unity-interface"
+message (VERBOSE
+         "> benchmark::footprint-unity -> benchmark-footprint-unity-interface"
 )
 
 # -----------------------------------------------------------------------------
-
