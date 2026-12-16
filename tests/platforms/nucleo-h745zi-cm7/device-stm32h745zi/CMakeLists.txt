@@ -70,8 +70,8 @@ target_link_options (
 # separate `@micro-os-plus/device-stm32h745zit6-cubemx` package.
 target_link_libraries (
   micro-os-plus-device-stm32h745zi-interface
-  INTERFACE micro-os-plus::architecture-cortexm
-            micro-os-plus::stm32cubemx-cm7-cmsis
+  INTERFACE micro-os-plus::iv-architecture-cortexm
+            micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 
 xpack_display_target_lists (micro-os-plus-device-stm32h745zi-interface)

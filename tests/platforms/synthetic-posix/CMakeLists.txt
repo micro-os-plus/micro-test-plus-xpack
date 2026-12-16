@@ -193,7 +193,8 @@ if ("${CMAKE_C_COMPILER_ID}" STREQUAL "Clang")
 endif ()
 
 target_link_libraries (
-  micro-os-plus-platform-interface INTERFACE micro-os-plus::architecture
+  micro-os-plus-platform-interface
+  INTERFACE micro-os-plus::iv-architecture-synthetic-posix
 )
 
 xpack_display_target_lists (micro-os-plus-platform-interface)

@@ -82,15 +82,15 @@ still reference the removed CubeMX objects library, and both `README.md`s.
 
 4. **`cmake/artefacts.cmake`**: delete the
    `prepend_compile_common_private_options
-   (stm32cubemx-drivers-objects-library)` line (the static-library one
+   (micro-os-plus-device-<device>-cubemx-drivers-objects-library)` line (the static-library one
    above it stays).
 
 5. **`cmake/dependencies-libraries.cmake`**: replace
-   `micro-os-plus::stm32cubemx-drivers-objects-library` with an empty
+   `micro-os-plus::device-<device>-cubemx-drivers-objects-library` with an empty
    `set (xpack_dependencies_libraries)` plus a comment explaining why.
 
 6. **`device/CMakeLists.txt`**: replace the whole
-   `stm32cubemx-interface`/`stm32cubemx-drivers-objects-library` machinery
+   `stm32cubemx`/`…-cubemx-drivers-objects-library` machinery
    (the block that calls `add_subdirectory ("stm32cubemx/cmake/stm32cubemx")`
    and extracts `MX_*` directory properties) with a direct
    `micro-os-plus-device-interface` that:

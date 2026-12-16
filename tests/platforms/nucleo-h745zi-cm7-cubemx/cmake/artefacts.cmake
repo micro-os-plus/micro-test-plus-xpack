@@ -27,7 +27,9 @@ prepend_compile_common_private_options (
   micro-os-plus-micro-test-plus-static-library
 )
 
-prepend_compile_common_private_options (stm32cubemx-cm7-drivers-objects-library)
+prepend_compile_common_private_options (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
+)
 
 # -----------------------------------------------------------------------------
 
