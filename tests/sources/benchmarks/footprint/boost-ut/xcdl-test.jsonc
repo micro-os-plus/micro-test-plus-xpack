@@ -14,9 +14,11 @@
       "sourceFiles": [
         "src/main.cpp"
       ],
-      "publicCompilerOptions": [
-        "-w"
-      ]
+      "publicCompilerOptions": {
+        "warnings": [
+          "-w"
+        ]
+      }
     }
   ]
 }

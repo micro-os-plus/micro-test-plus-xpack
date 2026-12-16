@@ -16,9 +16,11 @@
         "src/main.cpp",
         "../../../../benchmarks-frameworks/snitch/src/snitch.cpp"
       ],
-      "publicCompilerOptions": [
-        "-w"
-      ]
+      "publicCompilerOptions": {
+        "warnings": [
+          "-w"
+        ]
+      }
     }
   ]
 }

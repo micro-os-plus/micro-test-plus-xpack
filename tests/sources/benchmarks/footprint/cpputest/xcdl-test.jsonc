@@ -38,9 +38,11 @@
       "publicDefines": [
         "HAVE_CONFIG_H"
       ],
-      "publicCompilerOptions": [
-        "-w"
-      ]
+      "publicCompilerOptions": {
+        "warnings": [
+          "-w"
+        ]
+      }
     }
   ]
 }

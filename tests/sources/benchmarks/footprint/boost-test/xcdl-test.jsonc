@@ -24,9 +24,11 @@
         // counts use atomic operations, which ARMv6-M (Cortex-M0) lacks.
         "BOOST_SP_DISABLE_THREADS"
       ],
-      "publicCompilerOptions": [
-        "-w"
-      ],
+      "publicCompilerOptions": {
+        "warnings": [
+          "-w"
+        ]
+      },
       "dependencies": [
         "benchmark.footprint-common"
       ]

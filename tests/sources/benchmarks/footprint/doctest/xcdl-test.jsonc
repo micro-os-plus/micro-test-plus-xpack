@@ -21,9 +21,11 @@
         "DOCTEST_CONFIG_NO_MULTITHREADING",
         "DOCTEST_CONFIG_NO_POSIX_SIGNALS"
       ],
-      "publicCompilerOptions": [
-        "-w"
-      ]
+      "publicCompilerOptions": {
+        "warnings": [
+          "-w"
+        ]
+      }
     }
   ]
 }

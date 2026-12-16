@@ -11,9 +11,11 @@
       "sourceFiles": [
         "src/posix-stubs.c"
       ],
-      "publicCompilerOptions": [
-        "-w"
-      ]
+      "publicCompilerOptions": {
+        "warnings": [
+          "-w"
+        ]
+      }
     }
   ]
 }

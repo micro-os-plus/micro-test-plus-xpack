@@ -19,9 +19,11 @@
       "publicDefines": [
         "GTEST_HAS_PTHREAD=0"
       ],
-      "publicCompilerOptions": [
-        "-w"
-      ],
+      "publicCompilerOptions": {
+        "warnings": [
+          "-w"
+        ]
+      },
       "dependencies": [
         "benchmark.footprint-common"
       ]
