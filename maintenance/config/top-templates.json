@@ -5,6 +5,10 @@
   "cmakeFormatIgnore": [
     "**/stm32cubemx/**"
   ],
+  "xcdlExportPatterns": [
+    "xcdl-package.jsonc",
+    "tests/sources/**/xcdl-test.jsonc"
+  ],
   "githubActionsNodeVersions": [
     "24"
   ],

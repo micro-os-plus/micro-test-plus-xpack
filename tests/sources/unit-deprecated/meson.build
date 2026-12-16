@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # DO NOT EDIT! Automatically generated from template file:
-# sources/unit-deprecated/xcdl-test.jsonc
+# tests/sources/unit-deprecated/xcdl-test.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
 # Copyright (c) 2022-2026 Liviu Ionescu. All rights reserved.
@@ -15,7 +15,7 @@
 
 # This file is intended to be used by applications via:
 #
-# `subdir('sources/unit-deprecated')`
+# `subdir('tests/sources/unit-deprecated')`
 #
 # This creates dependencies that can be linked to a target with:
 #

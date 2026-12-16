@@ -64,7 +64,7 @@
     "actions": {
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.json*\"",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.jsonc\" \"tests/sources/**/xcdl-test.jsonc\"",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
       "clang-format": "node maintenance/scripts/clang-format.mjs",
       "jsonc-format": "node maintenance/scripts/jsonc-format.mjs"

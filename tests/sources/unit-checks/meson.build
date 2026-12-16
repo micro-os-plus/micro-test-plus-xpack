@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # DO NOT EDIT! Automatically generated from template file:
-# sources/unit-checks/xcdl-test.jsonc
+# tests/sources/unit-checks/xcdl-test.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
 # Copyright (c) 2022-2026 Liviu Ionescu. All rights reserved.
@@ -15,7 +15,7 @@
 
 # This file is intended to be used by applications via:
 #
-# `subdir('sources/unit-checks')`
+# `subdir('tests/sources/unit-checks')`
 #
 # This creates dependencies that can be linked to a target with:
 #
@@ -96,6 +96,9 @@ foreach name : _local_sources + _local_compile_definitions + _local_compile_args
   message('+ ' + name)
 endforeach
 message('> test_unit_checks_body_dependency')
+
+# -----------------------------------------------------------------------------
+
 
 # -----------------------------------------------------------------------------
 

@@ -35,20 +35,18 @@ if (COMMAND xpack_get_package_name_and_version)
   xpack_get_package_name_and_version (
     "${CMAKE_CURRENT_SOURCE_DIR}/package.json"
   )
-  message (
-    VERBOSE
-    "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
+  message (VERBOSE
+           "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
   )
 endif ()
 
 # -----------------------------------------------------------------------------
 
-if (CMAKE_VERSION VERSION_LESS 3.20)
-  message (
-    FATAL_ERROR "micro-os-plus-micro-test-plus requires CMake 3.20 or later;"
-                "found ${CMAKE_VERSION}"
-  )
-endif ()
+if(CMAKE_VERSION VERSION_LESS 3.20)
+  message(FATAL_ERROR
+    "micro-os-plus-micro-test-plus requires CMake 3.20 or later;"
+    "found ${CMAKE_VERSION}")
+endif()
 
 # -----------------------------------------------------------------------------
 
@@ -56,6 +54,16 @@ endif ()
 # Interface libraries are the main targets, which consumers (like embedded
 # applications) link against. It defines the public API and properties of the
 # library; sources are propagated to and compiled by each consumer.
+#
+# When the XCDL component requests them in `cdlArtefacts`, an objects library
+# and/or a static library are also defined, each built independently from the
+# same public and private parts, so that the sources are compiled once for all
+# the consumers, with their private settings, which do not reach them.
+#
+# The objects and static libraries carry no configuration of their own (the
+# target options, the application configuration headers); the consumer must
+# provide it to each of them that it uses (for example by prepending the
+# compile options common to all its targets).
 
 # Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
 # properties up to targets that link against it; PUBLIC does both.
@@ -66,19 +74,18 @@ endif ()
 
 # The XCDL definitions are split into two libraries, one public and one private.
 
-# The public part.
-add_library (
-  micro-os-plus-micro-test-plus-public-interface INTERFACE EXCLUDE_FROM_ALL
-)
+# The public part: the definitions also needed by the consumers, and the
+# public parts of the dependencies.
+add_library (micro-os-plus-micro-test-plus-public-interface INTERFACE EXCLUDE_FROM_ALL)
 
 target_include_directories (
-  micro-os-plus-micro-test-plus-public-interface INTERFACE "include"
+  micro-os-plus-micro-test-plus-public-interface
+  INTERFACE "include"
 )
 
-# The private part.
-add_library (
-  micro-os-plus-micro-test-plus-private-interface INTERFACE EXCLUDE_FROM_ALL
-)
+# The private part: the sources, and the definitions used only to compile
+# them.
+add_library (micro-os-plus-micro-test-plus-private-interface INTERFACE EXCLUDE_FROM_ALL)
 
 target_sources (
   micro-os-plus-micro-test-plus-private-interface
@@ -96,13 +103,15 @@ target_sources (
             "src/utility.cpp"
 )
 
-# The full interface library.
-add_library (micro-os-plus-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL)
+# The full interface library: the public and the private parts, and the full
+# interface libraries of the dependencies; the sources are compiled by each
+# consumer.
+add_library(micro-os-plus-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_link_libraries (
-  micro-os-plus-micro-test-plus-interface
-  INTERFACE micro-os-plus-micro-test-plus-public-interface
-            micro-os-plus-micro-test-plus-private-interface
+target_link_libraries(micro-os-plus-micro-test-plus-interface
+  INTERFACE
+    micro-os-plus-micro-test-plus-public-interface
+    micro-os-plus-micro-test-plus-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -134,49 +143,29 @@ message (
 # -----------------------------------------------------------------------------
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#object-libraries
-# Optional OBJECT library: compiles the library sources once and shares the
-# resulting object files across all test executables, rather than recompiling
-# them per consumer.
+# The objects library, requested in `cdlArtefacts`: it compiles the sources
+# once, and shares the object files with all the consumers, instead of
+# compiling them again for each one.
 #
-# Include directories are managed explicitly instead of using PRIVATE linkage to
-# the interface library. PRIVATE linkage would cause dependency sources to be
-# compiled into this OBJECT library via transitive propagation, which conflicts
-# with the separate dependency compilation in each executable. Consumers of this
-# OBJECT library are expected to link separately to all dependencies and to the
-# platform-specific library.
-add_library (
-  micro-os-plus-micro-test-plus-objects-library OBJECT EXCLUDE_FROM_ALL
-)
+# The public part is linked PUBLIC, so that the consumers get the public
+# definitions and the public parts of the dependencies. The private part is
+# linked PRIVATE: its sources are compiled into this library, and its
+# definitions apply only to them, after any options prepended by the
+# consumer. The dependencies are not linked, only their public parts: the
+# consumer links each of them, either as an objects library, or as an
+# interface library.
+add_library (micro-os-plus-micro-test-plus-objects-library OBJECT EXCLUDE_FROM_ALL)
 
-# Use PUBLIC so that the include directories are available both for the OBJECT
-# library's own sources and for consumers of the library.
-target_include_directories (
-  micro-os-plus-micro-test-plus-objects-library PUBLIC "include"
-)
-
-# Use PRIVATE to avoid propagating the sources to consumers of the OBJECT
-# library, which would cause duplicate symbol errors at link time.
-target_sources (
+target_link_libraries (
   micro-os-plus-micro-test-plus-objects-library
-  PRIVATE "src/runner.cpp"
-          "src/runner-options.cpp"
-          "src/counters.cpp"
-          "src/check-result.cpp"
-          "src/expression-formatter.cpp"
-          "src/reporter.cpp"
-          "src/reporter-human.cpp"
-          "src/reporter-tap.cpp"
-          "src/test.cpp"
-          "src/stopwatch.cpp"
-          "src/deprecated.cpp"
-          "src/utility.cpp"
+  PUBLIC micro-os-plus-micro-test-plus-public-interface
+  PRIVATE micro-os-plus-micro-test-plus-private-interface
 )
 
-# Propagate the compiled object files to consumers via INTERFACE_SOURCES so that
-# CMake includes them in the final link even when this OBJECT library is
-# referenced only transitively through an INTERFACE library chain. Without this,
-# CMake does not automatically inject $<TARGET_OBJECTS:...> for indirect OBJECT
-# library dependencies reached via INTERFACE libraries.
+# Propagate the object files to the consumers via INTERFACE_SOURCES, so that
+# they are included in the final link even when this library is reached
+# through a chain of interface libraries, for which CMake does not add the
+# object files by itself.
 target_sources (
   micro-os-plus-micro-test-plus-objects-library
   INTERFACE "$<TARGET_OBJECTS:micro-os-plus-micro-test-plus-objects-library>"
@@ -202,46 +191,31 @@ message (
 # -----------------------------------------------------------------------------
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#normal-libraries
-# Optional STATIC library: compiles the library sources into an archive that is
-# linked into each consumer executable, rather than sharing object files.
+# The static library, requested in `cdlArtefacts`: an archive linked into each
+# consumer, from which the linker takes only the members it needs. Since a
+# member is taken only to resolve an undefined symbol, a strong definition in
+# an archive may silently lose to a weak one already linked; prefer the
+# objects library for the code that has weak symbols.
 #
-# Include directories are managed explicitly instead of using PRIVATE linkage to
-# the interface library. PRIVATE linkage would cause dependency sources to be
-# compiled into this STATIC library via transitive propagation, which conflicts
-# with the separate dependency compilation in each executable. Consumers of this
-# STATIC library are expected to link separately to all dependencies and to the
-# platform-specific library.
-add_library (
-  micro-os-plus-micro-test-plus-static-library STATIC EXCLUDE_FROM_ALL
-)
+# The public part is linked PUBLIC, so that the consumers get the public
+# definitions and the public parts of the dependencies. The dependencies are
+# not linked, only their public parts: the consumer links each of them.
+add_library (micro-os-plus-micro-test-plus-static-library STATIC EXCLUDE_FROM_ALL)
 
 set_target_properties (
-  micro-os-plus-micro-test-plus-static-library PROPERTIES OUTPUT_NAME
-                                                          micro-test-plus
-)
-
-# Use PUBLIC so that the include directories are available both for the STATIC
-# library's own sources and for consumers of the library.
-target_include_directories (
-  micro-os-plus-micro-test-plus-static-library PUBLIC "include"
-)
-
-# Use PRIVATE to avoid propagating the sources to consumers of the STATIC
-# library, which would cause duplicate symbol errors at link time.
-target_sources (
   micro-os-plus-micro-test-plus-static-library
-  PRIVATE "src/runner.cpp"
-          "src/runner-options.cpp"
-          "src/counters.cpp"
-          "src/check-result.cpp"
-          "src/expression-formatter.cpp"
-          "src/reporter.cpp"
-          "src/reporter-human.cpp"
-          "src/reporter-tap.cpp"
-          "src/test.cpp"
-          "src/stopwatch.cpp"
-          "src/deprecated.cpp"
-          "src/utility.cpp"
+  PROPERTIES OUTPUT_NAME micro-test-plus
+)
+
+# The private part is linked PRIVATE: its sources are compiled into this
+# library, and its definitions apply only to them, after any options
+# prepended by the consumer. The sources are compiled here even when the
+# objects library also exists, so that each library is configured by the
+# consumer on its own target, independently of the other.
+target_link_libraries (
+  micro-os-plus-micro-test-plus-static-library
+  PUBLIC micro-os-plus-micro-test-plus-public-interface
+  PRIVATE micro-os-plus-micro-test-plus-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -262,3 +236,4 @@ message (
 )
 
 # -----------------------------------------------------------------------------
+
