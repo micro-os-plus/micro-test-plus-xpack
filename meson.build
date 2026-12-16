@@ -36,6 +36,10 @@ message('Processing xpm package @micro-os-plus/micro-test-plus...')
 # therefore serve a dual purpose: populating the dependency object and
 # iterating over its components for the `message()` calls at the end.
 
+# -----------------------------------------------------------------------------
+
+# µTest++, a macro-free testing framework for embedded platforms.
+
 _local_compile_args = [] # Common C/C++ args.
 _local_compile_c_args = [] # C only args.
 _local_compile_cpp_args = [] # C++ only args.
@@ -68,7 +72,7 @@ _local_sources += [
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
 micro_os_plus_micro_test_plus_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
-  compile_args: _local_compile_args,
+  compile_args: _local_compile_args + _local_compile_definitions,
   sources: files(_local_sources),
   dependencies: _local_dependencies,
   link_args: _local_link_args,

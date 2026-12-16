@@ -1,5 +1,6 @@
 # -----------------------------------------------------------------------------
-# DO NOT EDIT! Automatically generated from template file: xcdl-package.jsonc
+# DO NOT EDIT! Automatically generated from template file:
+# xcdl-package.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
 # Copyright (c) 2021-2026 Liviu Ionescu. All rights reserved.
@@ -26,15 +27,6 @@
 
 # -----------------------------------------------------------------------------
 
-# https://cmake.org/cmake/help/v3.20/
-cmake_minimum_required (VERSION 3.20)
-project (
-  micro-os-plus-micro-test-plus
-  DESCRIPTION
-    "A source code library with µTest++, a macro-free C++ testing framework for embedded projects, with TAP output"
-  LANGUAGES C CXX ASM
-)
-
 # To access the optional functions, include the
 # `cmake/micro-os-plus-build-helper.cmake` file from the
 # `@micro-os-plus/build-helper` package.
@@ -51,30 +43,45 @@ endif ()
 
 # -----------------------------------------------------------------------------
 
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (
+    FATAL_ERROR "micro-os-plus-micro-test-plus requires CMake 3.20 or later;"
+                "found ${CMAKE_VERSION}"
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+
+# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Interface libraries are the main targets, which consumers (like embedded
 # applications) link against. It defines the public API and properties of the
 # library; sources are propagated to and compiled by each consumer.
 
-# They are aliased using namespaced syntax (Project::Target). This is the
-# canonical pattern for consumption via target_link_libraries(), whether the
-# dependency is added via add_subdirectory(), FetchContent, or an installed
-# package via find_package(). Using "::" lets CMake detect an invalid or
-# misspelled target name at configure time, rather than silently passing it
-# through to the linker as a plain string or flag. Note: alias targets are
-# read-only; properties must be set on the underlying target, not on the alias
-# itself.
-
-# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
 # properties up to targets that link against it; PUBLIC does both.
-add_library (micro-os-plus-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL)
+
+# -----------------------------------------------------------------------------
+
+# µTest++, a macro-free testing framework for embedded platforms.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part.
+add_library (
+  micro-os-plus-micro-test-plus-public-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
-  micro-os-plus-micro-test-plus-interface INTERFACE "include"
+  micro-os-plus-micro-test-plus-public-interface INTERFACE "include"
+)
+
+# The private part.
+add_library (
+  micro-os-plus-micro-test-plus-private-interface INTERFACE EXCLUDE_FROM_ALL
 )
 
 target_sources (
-  micro-os-plus-micro-test-plus-interface
+  micro-os-plus-micro-test-plus-private-interface
   INTERFACE "src/runner.cpp"
             "src/runner-options.cpp"
             "src/counters.cpp"
@@ -89,13 +96,32 @@ target_sources (
             "src/utility.cpp"
 )
 
+# The full interface library.
+add_library (micro-os-plus-micro-test-plus-interface INTERFACE EXCLUDE_FROM_ALL)
+
+target_link_libraries (
+  micro-os-plus-micro-test-plus-interface
+  INTERFACE micro-os-plus-micro-test-plus-public-interface
+            micro-os-plus-micro-test-plus-private-interface
+)
+
 if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (micro-os-plus-micro-test-plus-public-interface)
+  xpack_display_target_lists (micro-os-plus-micro-test-plus-private-interface)
   xpack_display_target_lists (micro-os-plus-micro-test-plus-interface)
 endif ()
 
 # -----------------------------------------------------------------------------
 # Alias.
 
+# Export an alias target using namespaced syntax (Project::Target). This is the
+# canonical pattern for consumption via target_link_libraries(), whether the
+# dependency is added via add_subdirectory(), FetchContent, or an installed
+# package via find_package(). Using "::" lets CMake detect an invalid or
+# misspelled target name at configure time, rather than silently passing it
+# through to the linker as a plain string or flag. Note: alias targets are
+# read-only; properties must be set on the underlying target, not on the alias
+# itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
   micro-os-plus::micro-test-plus ALIAS micro-os-plus-micro-test-plus-interface
