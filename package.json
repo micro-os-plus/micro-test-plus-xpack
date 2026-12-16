@@ -26,15 +26,14 @@
   },
   "$dependenciesUrls": {
     "del-cli": "https://www.npmjs.com/package/del-cli",
-    "json": "https://www.npmjs.com/package/json",
-    "liquidjs": "https://www.npmjs.com/package/liquidjs",
     "glob": "https://www.npmjs.com/package/glob",
+    "json": "https://www.npmjs.com/package/json",
     "json5": "https://www.npmjs.com/package/json5",
-    "jsonc-parser": "https://www.npmjs.com/package/jsonc-parser"
+    "jsonc-parser": "https://www.npmjs.com/package/jsonc-parser",
+    "liquidjs": "https://www.npmjs.com/package/liquidjs"
   },
   "dependencies": {},
   "devDependencies": {
-    "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "del-cli": "^8.0.1",
     "glob": "^15.0.0",
     "json": "^11.0.0",
@@ -44,7 +43,7 @@
     "prettier": "^3.9.10"
   },
   "scripts": {
-    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
+    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --clean --micro-os-plus",
     "npm-install": "npm install",
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
@@ -53,7 +52,7 @@
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
     "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
-    "git-pull-helper": "git -C ${HOME}/Work/micro-os-plus/build-helper-xpack.git pull",
+    "reorder-package-json": "node maintenance/scripts/reorder-package-json.mjs",
     "deep-clean": "del-cli node_modules package-lock.json *.tgz",
     "postversion": "git push origin --all && git push origin --tags"
   },
@@ -65,11 +64,10 @@
     "actions": {
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
-      "clang-format": "node maintenance/scripts/clang-format.mjs",
-      "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
       "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.json*\"",
-      "prettier": "prettier maintenance/scripts tests/scripts --write --config maintenance/config/.prettierrc.json --ignore-path maintenance/config/.prettierignore"
+      "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
+      "clang-format": "node maintenance/scripts/clang-format.mjs",
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs"
     }
   },
   "engines": {

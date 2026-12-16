@@ -21,5 +21,6 @@
   "hasObjectLibrary": true,
   "hasTestAll": true,
   "hasWebsite": true,
-  "useDoxygen": true
+  "useDoxygen": true,
+  "usePrettier": true
 }

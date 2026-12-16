@@ -58,15 +58,20 @@ const findPackageJsonPath = (xcdlJsoncPath) => {
 const showUsage = () => {
   console.error()
   console.error(
-    `Usage: ${scriptName} [--skip] [--skip-meson] [--ignore <glob>]... ` +
+    `Usage: ${scriptName} [--skip] [--skip-meson] [--quiet] ` +
+      '[--ignore <glob>]... ' +
       '<xcdl-file-or-pattern>...'
   )
   console.error()
   console.error('Options:')
   console.error('  --skip         do nothing and exit successfully')
   console.error('  --skip-meson   do not generate the meson.build files')
+  console.error('  --quiet        do not display the Liquid context')
   console.error('  --ignore <glob>  exclude the matching files, added to the')
   console.error('                 default ignores; may be repeated')
+  console.error()
+  console.error('The options can be given in any position, also after the')
+  console.error('patterns; `--` ends the options.')
   console.error()
   console.error('The patterns are expanded by this script, like')
   console.error('`sources/**/xcdl-*.jsonc`; quote them, since the Windows')
@@ -78,6 +83,7 @@ const showUsage = () => {
 
 // Set by main(), from the command line.
 let skipMeson = false
+let quiet = false
 
 // ----------------------------------------------------------------------------
 
@@ -247,12 +253,15 @@ const generateFiles = (xcdlJsoncPath) => {
     // The tests have an `xcdl-test.jsonc` file, the packages an
     // `xcdl-package.jsonc` file; the templates differ in a few places.
     isTest: path.basename(xcdlJsoncPath).startsWith('xcdl-test'),
+    isPackage: path.basename(xcdlJsoncPath).startsWith('xcdl-package'),
     currentYear: new Date().getFullYear(),
   }
 
-  console.log()
-  console.log('Liquid "context":')
-  console.log(JSON.stringify(context, null, 2))
+  if (!quiet) {
+    console.log()
+    console.log('Liquid "context":')
+    console.log(JSON.stringify(context, null, 2))
+  }
 
   console.log()
   console.log('generating files...')
@@ -289,6 +298,7 @@ const main = () => {
     parsedArgs = parseArgs({
       options: {
         'skip-meson': { type: 'boolean' },
+        quiet: { type: 'boolean' },
         ignore: { type: 'string', multiple: true },
         skip: { type: 'boolean' },
       },
@@ -308,6 +318,7 @@ const main = () => {
   }
 
   skipMeson = parsedArgs.values['skip-meson'] ?? false
+  quiet = parsedArgs.values.quiet ?? false
   const ignoreGlobs = parsedArgs.values.ignore ?? []
 
   const defaultIgnore = [

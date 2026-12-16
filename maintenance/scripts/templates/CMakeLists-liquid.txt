@@ -49,20 +49,13 @@
 
 # -----------------------------------------------------------------------------
 
-{% if isTest -%}
+{%- if isTest -%}
 message (VERBOSE "Processing 'tests/{{outputFolderPath}}/'...")
 
 # -----------------------------------------------------------------------------
+{%- endif %}
 
-{% else -%}
-# https://cmake.org/cmake/help/v3.20/
-cmake_minimum_required (VERSION 3.20)
-project (
-  {{packageScope}}-{{packageName}}
-  DESCRIPTION "{{package.description}}"
-  LANGUAGES C CXX ASM
-)
-
+{% if isPackage -%}
 # To access the optional functions, include the
 # `cmake/micro-os-plus-build-helper.cmake` file from the
 # `@micro-os-plus/build-helper` package.
@@ -77,13 +70,27 @@ if (COMMAND xpack_get_package_name_and_version)
 endif ()
 
 # -----------------------------------------------------------------------------
+{%- endif %}
 
+if(CMAKE_VERSION VERSION_LESS 3.20)
+  message(FATAL_ERROR
+    "{{packageScope}}-{{packageName}} requires CMake 3.20 or later;"
+    "found ${CMAKE_VERSION}")
+endif()
+
+# -----------------------------------------------------------------------------
+
+# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Interface libraries are the main targets, which consumers (like embedded
 # applications) link against. It defines the public API and properties of the
 # library; sources are propagated to and compiled by each consumer.
 
-{% endif -%}
-{% for component in xcdl.cdlComponents %}
+# Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
+# properties up to targets that link against it; PUBLIC does both.
+
+# -----------------------------------------------------------------------------
+
+{%- for component in xcdl.cdlComponents %}
 {%- assign nameDash = component.id | replace: '.', '-' %}
 {%- assign nameDoubleColon = component.id | replace_first: '.', '::' | replace: '.', '-' %}
 {%- assign aliasDoubleColon = component.alias | replace_first: '.', '::' | replace: '.', '-' %}
@@ -126,59 +133,103 @@ endif ()
 # {{component.description}}.
 {%- endif %}
 
-# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
-# Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
-# properties up to targets that link against it; PUBLIC does both.
-add_library ({{nameDash}}-interface INTERFACE EXCLUDE_FROM_ALL)
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part.
+add_library ({{nameDash}}-public-interface INTERFACE EXCLUDE_FROM_ALL)
 {%- if component.publicIncludeFolders and component.publicIncludeFolders.size > 0 %}
 
 target_include_directories (
-  {{nameDash}}-interface 
+  {{nameDash}}-public-interface 
   INTERFACE{% for folder in component.publicIncludeFolders %}{% if forloop.first %} {% else %}
+            {% endif %}"{{folder}}"{% endfor %}
+)
+{%- endif %}
+{%- if component.publicDefines and component.publicDefines.size > 0 %}
+
+target_compile_definitions (
+  {{nameDash}}-public-interface 
+  INTERFACE{% for define in component.publicDefines %}{% if forloop.first %} {% else %}
+            {% endif %}"{{define}}"{% endfor %}
+)
+{%- endif %}
+{%- if publicOptions and publicOptions.size > 0 %}
+
+target_compile_options (
+  {{nameDash}}-public-interface 
+  INTERFACE{% for option in publicOptions %}{% if forloop.first %} {% else %}
+            {% endif %}"{{option}}"{% endfor %}
+)
+{%- endif %}
+{%- if publicLinkerOptions and publicLinkerOptions.size > 0 %}
+
+target_link_options (
+  {{nameDash}}-public-interface 
+  INTERFACE{% for option in publicLinkerOptions %}{% if forloop.first %} {% else %}
+            {% endif %}"{{option}}"{% endfor %}
+)
+{%- endif %}
+{%- if component.dependencies and component.dependencies.size > 0 %}
+
+target_link_libraries (
+  {{nameDash}}-public-interface 
+  INTERFACE{% for dependency in component.dependencies %}{% assign dependencyNameDash = dependency | replace: '.', '-' %}{% if forloop.first %} {% else %}
+            {% endif %}"{{dependencyNameDash}}-public-interface"{% endfor %}
+)
+{%- endif %}
+
+# The private part.
+add_library ({{nameDash}}-private-interface INTERFACE EXCLUDE_FROM_ALL)
+{%- if component.privateIncludeFolders and component.privateIncludeFolders.size > 0 %}
+
+target_include_directories (
+  {{nameDash}}-private-interface 
+  INTERFACE{% for folder in component.privateIncludeFolders %}{% if forloop.first %} {% else %}
             {% endif %}"{{folder}}"{% endfor %}
 )
 {%- endif %}
 {%- if component.sourceFiles and component.sourceFiles.size > 0 %}
 
 target_sources (
-  {{nameDash}}-interface
+  {{nameDash}}-private-interface
   INTERFACE{% for file in component.sourceFiles %}{% if forloop.first %} {% else %}
             {% endif %}"{{file}}"{% endfor %}
 )
 {%- endif %}
-{%- assign defines = "" | split: "" %}
-{%- if component.publicDefines and component.publicDefines.size > 0 %}
-  {%- assign defines = defines | concat: component.publicDefines %}
-{%- endif %}
 {%- if component.privateDefines and component.privateDefines.size > 0 %}
-  {%- assign defines = defines | concat: component.privateDefines %}
-{%- endif %}
-{%- if defines.size > 0 %}
 
 target_compile_definitions (
-  {{nameDash}}-interface 
-  INTERFACE{% for define in defines %}{% if forloop.first %} {% else %}
+  {{nameDash}}-private-interface 
+  INTERFACE{% for define in component.privateDefines %}{% if forloop.first %} {% else %}
             {% endif %}"{{define}}"{% endfor %}
 )
 {%- endif %}
-{%- assign compilerOptions = publicOptions | concat: privateOptions %}
-{%- if compilerOptions.size > 0 %}
+{%- if privateOptions and privateOptions.size > 0 %}
 
 target_compile_options (
-  {{nameDash}}-interface 
-  INTERFACE{% for option in compilerOptions %}{% if forloop.first %} {% else %}
+  {{nameDash}}-private-interface 
+  INTERFACE{% for option in privateOptions %}{% if forloop.first %} {% else %}
             {% endif %}"{{option}}"{% endfor %}
 )
 {%- endif %}
-{%- assign linkerOptions = publicLinkerOptions | concat: privateLinkerOptions %}
-{%- if linkerOptions.size > 0 %}
+{%- if privateLinkerOptions and privateLinkerOptions.size > 0 %}
 
 target_link_options (
-  {{nameDash}}-interface 
-  INTERFACE{% for option in linkerOptions %}{% if forloop.first %} {% else %}
+  {{nameDash}}-private-interface 
+  INTERFACE{% for option in privateLinkerOptions %}{% if forloop.first %} {% else %}
             {% endif %}"{{option}}"{% endfor %}
 )
 {%- endif %}
+
+# The full interface library.
+add_library({{nameDash}}-interface INTERFACE EXCLUDE_FROM_ALL)
+
+target_link_libraries({{nameDash}}-interface
+  INTERFACE
+    {{nameDash}}-public-interface
+    {{nameDash}}-private-interface
+)
+
 {%- if component.dependencies and component.dependencies.size > 0 %}
 
 target_link_libraries (
@@ -188,7 +239,19 @@ target_link_libraries (
 )
 {%- endif %}
 
+{%- assign linkerOptions = publicLinkerOptions | concat: privateLinkerOptions %}
+{%- if linkerOptions.size > 0 %}
+
+target_link_options (
+  {{nameDash}}-interface 
+  INTERFACE{% for option in linkerOptions %}{% if forloop.first %} {% else %}
+            {% endif %}"{{option}}"{% endfor %}
+)
+{%- endif %}
+
 if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists ({{nameDash}}-public-interface)
+  xpack_display_target_lists ({{nameDash}}-private-interface)
   xpack_display_target_lists ({{nameDash}}-interface)
 endif ()
 
