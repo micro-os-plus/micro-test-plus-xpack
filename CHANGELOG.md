@@ -6,8 +6,87 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-test-plus-xpack/issues/)
 and close existing issues and pull requests.
 
+## 2026-12-16
+
+- a0e2059c README: update for v6.0.2
+- 0e127e8c regenerate top commons
+- 3c083dfd use the category map for the compiler options
+- 687b551a cmake template: put message() on its own line
+- 2c4bb296 build: split the library in public and private
+- edd3c8b3 regenerate tests commons
+- ff326cac regenerate top commons
+
+## 2026-12-12
+
+- 818c7a7f regenerate tests commons
+
+## 2026-12-11
+
+- a53241d6 regenerate tests commons
+- ff4854a7 package-lock.json update
+- a933c532 regenerate top commons
+- ecc5d4bc tests/package-lock.json update
+- 58212767 package-lock.json update
+- 78bb14a1 tests/package.json: bump the CubeMX device packages
+- 2cf0167f re-generate top commons
+
+## 2026-12-08
+
+- 561f5baa configure the 200 MHz clock of the CM4 core
+
+## 2026-12-07
+
+- 574f7441 website: list the new nucleo platforms
+- 0d8dfcd1 #294: add new nucleo platforms
+- fa242e74 #293: use the separate CubeMX device packages
+- 01fc97ac .gitattributes: normalise the CubeMX files
+- 5ee808fe .claude/project.md: restore the project rules
+- 607cbbe3 re-generate top commons
+
+## 2026-12-04
+
+- b52a8a57 maintenance/docs updates
+- 1bccac62 nucleo-f411re-cubemx-startup: update to STM32CubeMX 6.19
+
+## 2026-12-01
+
+- bbbeaa4b website: add the project social card, add clean action
+
+## 2026-11-28
+
+- 96981d71 re-generate tests commons
+
+## 2026-11-18
+
+- d694cb81 maintenance/docs updates
+- 21fedf39 re-generate top commons
+
+## 2026-11-17
+
+- 9476b11c website: show the footprint increase first in the comparison tables
+- 5f18aff5 package.json update
+- b53655ab link .github/skills to .claude/skills
+- 1e77c7cb move skills to .claude
+- 673e6dc2 remove the .claude/skills link
+- 79270cc4 skills migration
+
+## 2026-11-16
+
+- bbc18f94 website update
+- 38770331 website update
+- 359c09e7 website update
+- 2ec6c2d3 WEBSITE-REVIEW-6 with updates
+- b0c4f8a1 website update
+- 3b54c78b website update
+- 4bb98c1c website update
+- ff02ca1b skill update
+- 613c27af re-generate website
+
 ## 2026-11-15
 
+- 0eb955a1 website: blog post release 6.0.1 published
+- d39a2d18 6.0.1
+- 443dce0b CHANGELOG: publish npm v6.0.1
 * v6.0.1 published on npmjs.com
 * 17eef9ad website update
 * 0828de0f package-lock.json update
