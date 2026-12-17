@@ -42,7 +42,8 @@ namespace platform
 
     // Configure PB0 as a general-purpose output, push-pull, no pull,
     // low speed (the LED does not need to switch fast).
-    GPIOB->MODER = (GPIOB->MODER & ~GPIO_MODER_MODE0_Msk) | GPIO_MODER_MODE0_0;
+    GPIOB->MODER
+        = (GPIOB->MODER & ~GPIO_MODER_MODE0_Msk) | GPIO_MODER_MODE0_0;
     GPIOB->OTYPER &= ~GPIO_OTYPER_OT0;
     GPIOB->OSPEEDR &= ~GPIO_OSPEEDR_OSPEED0_Msk;
     GPIOB->PUPDR &= ~GPIO_PUPDR_PUPD0_Msk;
