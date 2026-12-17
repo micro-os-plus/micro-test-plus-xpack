@@ -53,7 +53,7 @@
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
     "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
     "reorder-package-json": "node maintenance/scripts/reorder-package-json.mjs",
-    "deep-clean": "del-cli node_modules package-lock.json *.tgz",
+    "npm-deep-clean": "del-cli node_modules package-lock.json *.tgz",
     "postversion": "git push origin --all && git push origin --tags"
   },
   "xpack": {
@@ -62,6 +62,7 @@
       "@xpack-dev-tools/clang": "21.1.8-1.1"
     },
     "actions": {
+      "xpm-deep-clean": "del-cli xpacks",
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
       "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.jsonc\" \"tests/sources/**/xcdl-test.jsonc\"",
