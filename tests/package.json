@@ -282,23 +282,6 @@
       "riscv-none-elf-gcc-versions": [
         "{{ properties.riscv-none-elf-gcc-releases | keys | reverse | join_lines }}"
       ],
-      "$dependencies-urls": [
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-synthetic-posix",
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-cortexm",
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-cortexm",
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-riscv",
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-riscv",
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-aarch32",
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-aarch32",
-        "https://www.npmjs.com/package/@micro-os-plus/architecture-aarch64",
-        "https://www.npmjs.com/package/@micro-os-plus/devices-qemu-aarch64",
-        "https://www.npmjs.com/package/@micro-os-plus/semihosting",
-        "https://www.npmjs.com/package/@micro-os-plus/startup",
-        "https://www.npmjs.com/package/@xpack-3rd-party/arm-cmsis-core",
-        "https://www.npmjs.com/package/@xpack-dev-tools/qemu-arm",
-        "https://www.npmjs.com/package/@xpack-dev-tools/qemu-riscv",
-        "https://www.npmjs.com/package/@xpack-dev-tools/openocd"
-      ],
       "qemu-cortex-variants": [
         "m0",
         "m3",

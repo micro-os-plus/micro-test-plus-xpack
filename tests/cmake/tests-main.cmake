@@ -64,9 +64,16 @@ xpack_add_dependencies_subdirectories (
   "${xpack_dependencies_folders}" "dependencies-bin"
 )
 
-message (VERBOSE "") # Separator for readability
-# Define the generic `micro-os-plus::architecture` alias.
-include ("platforms/${PLATFORM_NAME}/cmake/architecture-alias.cmake")
+# Define the generic `micro-os-plus::architecture` alias, if the platform
+# provides it.
+# set (
+#   architecture_alias_file
+#   "${CMAKE_CURRENT_SOURCE_DIR}/platforms/${PLATFORM_NAME}/cmake/architecture-alias.cmake"
+# )
+# if (EXISTS "${architecture_alias_file}")
+#   message (VERBOSE "") # Separator for readability
+#   include ("${architecture_alias_file}")
+# endif ()
 
 message (VERBOSE "") # Separator for readability
 # Set `xpack_dependencies_libraries` with the platform specific libraries.
