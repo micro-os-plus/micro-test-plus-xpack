@@ -113,7 +113,7 @@ For a new board-level LED driver:
 ## Testing
 
 - Prefer a QEMU-runnable board when adding a brand-new LED driver so the
-  change can be exercised in CI (e.g. `qemu-cortex-m0`/`qemu-cortex-m7f`
+  change can be exercised in CI (e.g. `qemu-cortex-m0`/`qemu-cortex-m7`
   boards can toggle a GPIO even though there is nothing to visually see;
   assert the register state instead). If the target board is
   hardware-only (e.g. `raspberry-pi-pico`, `nucleo-*`), state plainly that

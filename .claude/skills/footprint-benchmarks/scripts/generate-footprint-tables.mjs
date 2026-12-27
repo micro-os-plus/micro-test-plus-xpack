@@ -55,8 +55,8 @@ const sizes = measurement.sizes
 const columns = [
   ['qemu-cortex-m0', 'Cortex-M0'],
   ['qemu-cortex-m3', 'Cortex-M3'],
-  ['qemu-cortex-m4f', 'Cortex-M4F'],
-  ['qemu-cortex-m7f', 'Cortex-M7F'],
+  ['qemu-cortex-m4', 'Cortex-M4'],
+  ['qemu-cortex-m7', 'Cortex-M7'],
   ['qemu-cortex-m33', 'Cortex-M33'],
   ['qemu-aarch32-a15', 'Cortex-A15 (AArch32)'],
   ['qemu-aarch64-a72', 'Cortex-A72 (AArch64)'],
@@ -208,12 +208,12 @@ for (const [program, label] of rows) {
   )
 }
 
-const m4f = sizes['qemu-cortex-m4f']
-console.log('\nAbsolute flash on Cortex-M4F (landing page example):')
-console.log(`  Empty program: ${kib(flash(m4f.baseline))}`)
+const m4 = sizes['qemu-cortex-m4']
+console.log('\nAbsolute flash on Cortex-M4 (landing page example):')
+console.log(`  Empty program: ${kib(flash(m4.baseline))}`)
 for (const [program, label] of rows) {
-  if (m4f[program]) {
-    console.log(`  ${label}: ${kib(flash(m4f[program]))}`)
+  if (m4[program]) {
+    console.log(`  ${label}: ${kib(flash(m4[program]))}`)
   }
 }
 
@@ -225,10 +225,10 @@ for (const [platform, title] of columns) {
   }
 }
 
-const m7f = sizes['qemu-cortex-m7f']
-console.log('\n`size` lines on Cortex-M7F (embedded targets page):')
+const m7 = sizes['qemu-cortex-m7']
+console.log('\n`size` lines on Cortex-M7 (embedded targets page):')
 for (const program of ['baseline', 'micro-test-plus', 'boost-ut']) {
-  const s = m7f[program]
+  const s = m7[program]
   const dec = s.text + s.data + s.bss
   console.log(
     `  ${String(s.text).padStart(7)} ${String(s.data).padStart(7)} ` +

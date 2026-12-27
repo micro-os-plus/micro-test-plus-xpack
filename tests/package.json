@@ -56,7 +56,7 @@
       "@micro-os-plus/startup": "^9.1.1",
       "@xpack-3rd-party/arm-cmsis-rtos-validator": "github:xpack-3rd-party/arm-cmsis-rtos-validator-xpack#v1.0.0-5",
       "@xpack-3rd-party/chan-fatfs": "github:xpack-3rd-party/chan-fatfs-xpack#v0.13.1-6",
-      "@xpack-3rd-party/arm-cmsis-core": "5.4.0-7",
+      "@xpack-3rd-party/arm-cmsis-core": "github:xpack-3rd-party/arm-cmsis-core-xpack#v5.9.0-1",
       "@xpack-3rd-party/raspberrypi-pico-sdk": "2.3.0-6",
       "@micro-os-plus/device-stm32f411ret6-cubemx": "github:micro-os-plus/device-stm32f411ret6-cubemx-xpack#v1.0.3",
       "@micro-os-plus/device-stm32h533ret6-cubemx": "github:micro-os-plus/device-stm32h533ret6-cubemx-xpack#v1.0.1",
@@ -191,7 +191,7 @@
       "configs-ci": [
         "qemu-cortex-m0-cmake-gcc",
         "qemu-cortex-m33-cmake-gcc",
-        "qemu-cortex-m7f-cmake-gcc",
+        "qemu-cortex-m7-cmake-gcc",
         "qemu-aarch64-a72-cmake-gcc",
         "qemu-riscv-rv32imac-cmake-gcc",
         "qemu-cortex-m0-meson-gcc"
@@ -204,7 +204,7 @@
         "synthetic-posix-cmake-clang",
         "synthetic-posix-meson-clang",
         "qemu-cortex-m0-cmake-gcc",
-        "qemu-cortex-m7f-cmake-gcc",
+        "qemu-cortex-m7-cmake-gcc",
         "qemu-cortex-m33-cmake-gcc",
         "qemu-cortex-m33-meson-gcc",
         "qemu-aarch32-a15-cmake-gcc",
@@ -285,8 +285,8 @@
       "qemu-cortex-variants": [
         "m0",
         "m3",
-        "m4f",
-        "m7f",
+        "m4",
+        "m7",
         "m33"
       ],
       "qemu-aarch32-variants": [

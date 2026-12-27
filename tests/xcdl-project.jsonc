@@ -125,9 +125,9 @@
         "buildType": "release"
       },
       //
-      "qemu-cortex-m4f-debug": {
+      "qemu-cortex-m4-debug": {
         "includeCDLs": [
-          "platforms/qemu-cortex-m4f/xcdl-artefacts.jsonc",
+          "platforms/qemu-cortex-m4/xcdl-artefacts.jsonc",
           "{{ buildFolderPath }}/xpacks/@micro-os-plus/architecture-cortexm/xcdl-package.jsonc",
           "{{ buildFolderPath }}/xpacks/@micro-os-plus/device-qemu-cortexm/xcdl-package.jsonc",
           "{{ buildFolderPath }}/xpacks/@micro-os-plus/semihosting/xcdl-package.jsonc",
@@ -144,14 +144,14 @@
           "micro-os-plus.semihosting.trace.stdout": true
         }
       },
-      "qemu-cortex-m4f-release": {
-        "inherits": "qemu-cortex-m4f-debug",
+      "qemu-cortex-m4-release": {
+        "inherits": "qemu-cortex-m4-debug",
         "buildType": "release"
       },
       //
-      "qemu-cortex-m7f-debug": {
+      "qemu-cortex-m7-debug": {
         "includeCDLs": [
-          "platforms/qemu-cortex-m7f/xcdl-artefacts.jsonc",
+          "platforms/qemu-cortex-m7/xcdl-artefacts.jsonc",
           "{{ buildFolderPath }}/xpacks/@micro-os-plus/architecture-cortexm/xcdl-package.jsonc",
           "{{ buildFolderPath }}/xpacks/@micro-os-plus/device-qemu-cortexm/xcdl-package.jsonc",
           "{{ buildFolderPath }}/xpacks/@micro-os-plus/semihosting/xcdl-package.jsonc",
@@ -168,8 +168,8 @@
           "micro-os-plus.semihosting.trace.stdout": true
         }
       },
-      "qemu-cortex-m7f-release": {
-        "inherits": "qemu-cortex-m7f-debug",
+      "qemu-cortex-m7-release": {
+        "inherits": "qemu-cortex-m7-debug",
         "buildType": "release"
       },
       //

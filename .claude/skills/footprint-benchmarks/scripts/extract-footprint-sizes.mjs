@@ -47,8 +47,8 @@ if (!testsFolderPath || !outputFilePath) {
 const platforms = [
   ['qemu-cortex-m0', 'arm-none-eabi'],
   ['qemu-cortex-m3', 'arm-none-eabi'],
-  ['qemu-cortex-m4f', 'arm-none-eabi'],
-  ['qemu-cortex-m7f', 'arm-none-eabi'],
+  ['qemu-cortex-m4', 'arm-none-eabi'],
+  ['qemu-cortex-m7', 'arm-none-eabi'],
   ['qemu-cortex-m33', 'arm-none-eabi'],
   ['qemu-aarch32-a15', 'arm-none-eabi'],
   ['qemu-aarch64-a72', 'aarch64-none-elf'],

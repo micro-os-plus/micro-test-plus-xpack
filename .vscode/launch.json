@@ -757,13 +757,13 @@
     // ------------------------------------------------------------------------
     // QEMU.    
     {
-      "name": "qemu-cortex-m4f-cmake-gcc-debug suite-test",
+      "name": "qemu-cortex-m4-cmake-gcc-debug suite-test",
       "type": "cortex-debug",
       "request": "launch",
       "servertype": "qemu",
-      "cwd": "${workspaceRoot}/tests/build/qemu-cortex-m4f-cmake-gcc-debug",
-      "executable": "${workspaceRoot}/tests/build/qemu-cortex-m4f-cmake-gcc-debug/suite-test.elf",
-      "serverpath": "${workspaceRoot}/tests/build/qemu-cortex-m4f-cmake-gcc-debug/xpacks/.bin/qemu-system-arm",
+      "cwd": "${workspaceRoot}/tests/build/qemu-cortex-m4-cmake-gcc-debug",
+      "executable": "${workspaceRoot}/tests/build/qemu-cortex-m4-cmake-gcc-debug/suite-test.elf",
+      "serverpath": "${workspaceRoot}/tests/build/qemu-cortex-m4-cmake-gcc-debug/xpacks/.bin/qemu-system-arm",
       "cpu": "cortex-m4",
       "machine": "mps2-an386",
       "serverArgs": [
@@ -773,7 +773,7 @@
         "--semihosting-config",
         "enable=on,target=native,arg=suite-test,arg=--output-file,arg=suite-test.tap,arg=one,arg=two"
       ],
-      "gdbPath": "${workspaceRoot}/tests/build/qemu-cortex-m4f-cmake-gcc-debug/xpacks/.bin/arm-none-eabi-gdb",
+      "gdbPath": "${workspaceRoot}/tests/build/qemu-cortex-m4-cmake-gcc-debug/xpacks/.bin/arm-none-eabi-gdb",
       "runToEntryPoint": "main",
       "postLaunchCommands": [
         "break _debugger_entry_point",

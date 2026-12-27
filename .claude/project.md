@@ -229,7 +229,7 @@ xpm run test-qemu-cortex-m33-cmake-gcc -C tests      # cross build run under QEM
 
 Other platforms available under `tests/platforms/` (each with its own
 `test-<platform>-*` action): synthetic-posix (native),
-qemu-cortex-{m0,m3,m33,m4f,m7f}, qemu-aarch32-a15, qemu-aarch64-a72,
+qemu-cortex-{m0,m3,m33,m4,m7}, qemu-aarch32-a15, qemu-aarch64-a72,
 qemu-riscv-{rv32imac,rv64imafdc}, nucleo-f411re{,-cubemx,-cubemx-startup},
 nucleo-f767zi{,-cubemx}, nucleo-h533re{,-cubemx},
 raspberry-pi-pico{,-sdk}, raspberry-pi-pico-2-{arm,riscv}{,-sdk}, and

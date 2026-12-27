@@ -100,13 +100,13 @@ size of the µTest++ symbols).
    ```
 
 3. **Build the release configurations** of the nine QEMU platforms
-   (`qemu-cortex-m0`, `-m3`, `-m4f`, `-m7f`, `-m33`, `qemu-aarch32-a15`,
+   (`qemu-cortex-m0`, `-m3`, `-m4`, `-m7`, `-m33`, `qemu-aarch32-a15`,
    `qemu-aarch64-a72`, `qemu-riscv-rv32imac`, and
    `qemu-riscv-rv64imafdc`), one configuration at a time, in the
    background:
 
    ```sh
-   for p in qemu-cortex-m0 qemu-cortex-m3 qemu-cortex-m4f qemu-cortex-m7f \
+   for p in qemu-cortex-m0 qemu-cortex-m3 qemu-cortex-m4 qemu-cortex-m7 \
      qemu-cortex-m33 qemu-aarch32-a15 qemu-aarch64-a72 \
      qemu-riscv-rv32imac qemu-riscv-rv64imafdc
    do
@@ -168,12 +168,12 @@ size of the µTest++ symbols).
        tags, the commits, and the µTest++ commit);
      - the `date` of the front matter.
    - `website/src/components/HomepageExample/index.tsx`: the
-     "Footprint" paragraph, with the absolute Cortex-M4F values (the
+     "Footprint" paragraph, with the absolute Cortex-M4 values (the
      µTest++ program, the range of Boost UT, doctest, GoogleTest,
      Boost.Test, and Catch2, and the empty program).
    - `website/docs/user/embedded-targets/index.mdx`: the µTest++ and
      Boost UT programs, if they changed, the `size` lines on
-     Cortex-M7F, the increase, the µTest++ symbols, the empty program,
+     Cortex-M7, the increase, the µTest++ symbols, the empty program,
      the Boost UT increase and version, and the `date`.
    - `website/docs/getting-started/_project/_features.mdx`: the
      "Reduced memory footprint" bullet.
@@ -216,12 +216,12 @@ figures are updated:
   increase; the first row, "Empty program", has the absolute values
   only. The increases of the µTest++ row are bold.
 - **The text quotes**: the increase on Cortex-M3 in the summary matrix
-  row; the Cortex-M4F increases over the empty program on the landing
+  row; the Cortex-M4 increases over the empty program on the landing
   page and in the release posts (µTest++, CppUTest, and the range of the
   six other C++ frameworks, snitch included), always with the size of
   the empty program, so that the reader does not take the startup and
-  the C library for the framework; the Cortex-M4F increases in the
-  Getting Started features; and the Cortex-M4F `size` output on the
+  the C library for the framework; the Cortex-M4 increases in the
+  Getting Started features; and the Cortex-M4 `size` output on the
   embedded targets page. The landing page card says that, on Cortex-M,
   µTest++ adds less than half of the flash added by the other C++
   frameworks measured; this holds on Cortex-M and Cortex-A15, not on
@@ -343,7 +343,7 @@ on `suite-test`, whose "Check deeply nested test cases" runs
     the stack at any size (a `STKOF` UsageFault on the Cortex-M33,
     even with a 1 MiB stack), and it never ended on the Cortex-M3 and
     the Cortex-A15; it is in the `not_run` list of all the platforms
-    where it builds, including the Cortex-M0, M4F, and M7F, where it
+    where it builds, including the Cortex-M0, M4, and M7, where it
     was not tried, since, like the Cortex-M3, they have no stack limit
     check;
   - it needs `_POSIX_MONOTONIC_CLOCK=200112L`, `_POSIX_TIMERS=1`, and

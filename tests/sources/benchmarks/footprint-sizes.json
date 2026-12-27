@@ -15,8 +15,8 @@
   "microTestPlusSymbols": {
     "qemu-cortex-m0": 24063,
     "qemu-cortex-m3": 23925,
-    "qemu-cortex-m4f": 23929,
-    "qemu-cortex-m7f": 23935,
+    "qemu-cortex-m4": 23929,
+    "qemu-cortex-m7": 23935,
     "qemu-cortex-m33": 23925,
     "qemu-aarch32-a15": 35819,
     "qemu-aarch64-a72": 32762,
@@ -138,7 +138,7 @@
         "bss": 9384
       }
     },
-    "qemu-cortex-m4f": {
+    "qemu-cortex-m4": {
       "baseline": {
         "text": 80388,
         "data": 2404,
@@ -195,7 +195,7 @@
         "bss": 9384
       }
     },
-    "qemu-cortex-m7f": {
+    "qemu-cortex-m7": {
       "baseline": {
         "text": 77160,
         "data": 2404,

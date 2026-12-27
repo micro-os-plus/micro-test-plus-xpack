@@ -27,7 +27,7 @@ on:
   push:
     # ... on the active branches ...
     branches:
-      - 'xpack-development'
+      - 'xpack-development*'
       - 'xpack'
     # ... skip tags only ...
     tags-ignore:

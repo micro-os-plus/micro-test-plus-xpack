@@ -67,7 +67,7 @@ export default function HomepageExample(): JSX.Element {
           <CodeBlock language="text" title="TAP output (default)">{tapOutput}</CodeBlock>
           <CodeBlock language="text" title="Human-readable output (--reporter=human)">{humanOutput}</CodeBlock>
           <p>
-            <b>Footprint.</b> On a Cortex-M4F, a similar program, with one
+            <b>Footprint.</b> On a Cortex-M4, a similar program, with one
             test case and two checks, adds <b>46 KiB</b> of flash to an
             empty program (81 KiB) with µTest++, against 102 KiB with
             CppUTest, and 354 to 507 KiB with Boost UT, doctest,
