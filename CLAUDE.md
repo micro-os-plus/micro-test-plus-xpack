@@ -126,7 +126,7 @@ Enclose the whole group of pragmas between separator lines.
 When adding new source files, place them in the appropriate `src` or
 `include` folder, and add them to `xcdl-package.jsonc`, from which the
 top CMake and Meson configurations are generated with
-`npm run xcdl-export` (see the xcdl section below); do not edit the
+`xpm run xcdl-export` (see the xcdl section below); do not edit the
 generated files.
 
 ## Tool Binaries

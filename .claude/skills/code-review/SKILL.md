@@ -82,7 +82,7 @@ specifically, with file and line references.
   `include/micro-os-plus/<name>/`).
 - New source files are registered in `xcdl-package.jsonc`, and the
   top-level `CMakeLists.txt` and `meson.build` are regenerated from it
-  with `npm run xcdl-export`; the generated files are not edited by hand
+  with `xpm run xcdl-export`; the generated files are not edited by hand
   (see the `xcdl` skill).
 
 ### Documentation (Doxygen)

@@ -60,11 +60,11 @@ that use this one.
 ## Generated Files
 
 - The top-level `CMakeLists.txt` and `meson.build` are generated from
-  `xcdl-package.jsonc` with `npm run xcdl-export`; they are never
+  `xcdl-package.jsonc` with `xpm run xcdl-export`; they are never
   edited by hand (see the `xcdl` skill).
 - The `CMakeLists.txt` and `meson.build` of the test programs in
-  `tests/sources/` are generated from `xcdl-test.jsonc` with
-  `xpm run xcdl-export -C tests`.
+  `tests/sources/` are generated from their `xcdl-*.jsonc` files by the
+  same action, run in the top folder.
 - The platform files in `tests/platforms/` (their `CMakeLists.txt`,
   `meson.build`, and project definitions) and the generated scripts in
   `tests/scripts/` come from the `build-helper` templates, and are

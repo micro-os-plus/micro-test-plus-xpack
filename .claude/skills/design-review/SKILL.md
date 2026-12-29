@@ -341,7 +341,7 @@ output, as its evidence.
   definitions in `src/<name>.cpp`, one file per header of the same
   name; every source file registered in
   `xcdl-package.jsonc`, and the top-level `CMakeLists.txt` and
-  `meson.build` matching the output of `npm run xcdl-export` (they are
+  `meson.build` matching the output of `xpm run xcdl-export` (they are
   never edited by hand).
 
 ### 4. Naming and consistency
