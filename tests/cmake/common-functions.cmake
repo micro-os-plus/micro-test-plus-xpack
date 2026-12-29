@@ -37,7 +37,7 @@ function (add_native_test_executable name)
   set_target_properties (${name} PROPERTIES OUTPUT_NAME "${name}")
 
   # https://cmake.org/cmake/help/v3.20/manual/cmake-generator-expressions.7.html
-  # The link options were defined in `micro-os-plus-platform-interface`.
+  # The other link options are defined by the common options and the platform.
   target_link_options (
     ${name} PRIVATE $<$<PLATFORM_ID:Linux,Windows>:-Wl,-Map,${name}-map.txt>
   )
