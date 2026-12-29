@@ -5,26 +5,22 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "test.unit-miscellaneous",
-      "display": "Miscellaneous Unit Test",
-      "description": "The source code for a unit test to exercise the miscellaneous features of the test framework",
+      "id": "test.unit-exceptions",
+      "display": "Unit Exceptions Test",
+      "description": "The source code for a unit test to exercise the exceptions features of the test framework",
       "sourceFiles": [
         "src/main.cpp"
       ],
       "cdlComponents": [
         {
           "id": "body",
-          "display": "Miscellaneous Unit Test Body",
-          "description": "The test code of the miscellaneous unit test, without main()",
+          "display": "Unit Exceptions Test Body",
+          "description": "The test code of the exceptions unit test, without main()",
           "publicIncludeFolders": [
             "include"
           ],
           "sourceFiles": [
-            "src/miscellaneous.cpp",
-            "src/runner-options.cpp",
-            "src/stopwatch.cpp",
-            "src/utility.cpp",
-            "src/allocations.cpp"
+            "src/exceptions.cpp"
           ],
           "dependencies": [
             "micro-os-plus.micro-test-plus.static-library",

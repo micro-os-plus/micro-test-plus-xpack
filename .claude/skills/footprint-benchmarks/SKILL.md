@@ -81,15 +81,13 @@ size of the µTest++ symbols).
 
    A new release may need new configuration macros, new POSIX stubs,
    or a different source list; see "Known Problems". When the
-   `xcdl-test.jsonc` of a program changes, regenerate its CMake and
-   meson files with `xpm run xcdl-export -C tests`; the exporter
-   writes the CMake files unformatted, so format those that changed:
+   `xcdl-library.jsonc` of a program changes, regenerate its CMake and
+   meson files; the exporter writes the CMake files unformatted, so
+   format them too. Run both actions in the top folder:
 
    ```sh
-   (cd tests && git diff --name-only -- sources | grep CMakeLists.txt |
-     sed 's|^tests/||' |
-     xargs -n1 "$(python3 -m site --user-base)/bin/cmake-format" \
-       --config-file ../maintenance/config/.cmake-format.py -i)
+   xpm run xcdl-export
+   xpm run cmake-format
    ```
 
 2. **Enable the programs**, temporarily:
@@ -387,7 +385,7 @@ on `suite-test`, whose "Check deeply nested test cases" runs
 ## Adding a Framework or a Platform
 
 - **A framework**: add the folder in `tests/sources/benchmarks/footprint`
-  (with `src/main.cpp` and `xcdl-test.jsonc`; the frameworks reached
+  (with `src/main.cpp` and `xcdl-library.jsonc`; the frameworks reached
   through `../../../../benchmarks-frameworks/...`, with `-w`, and with a
   dependency on `benchmark.footprint-common` if it needs the stubs),
   add its entry to `frameworks.jsonc` and, if needed, to the fetch

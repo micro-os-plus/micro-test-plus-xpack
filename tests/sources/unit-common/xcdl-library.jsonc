@@ -5,11 +5,14 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "benchmark.footprint-printf",
-      "display": "Footprint printf()",
-      "description": "A program with a single printf() call and no test framework",
+      "id": "test.unit-common",
+      "display": "Unit Common",
+      "description": "The support code shared by the unit tests of the test framework",
+      "publicIncludeFolders": [
+        "include"
+      ],
       "sourceFiles": [
-        "src/main.cpp"
+        "src/support.cpp"
       ]
     }
   ]

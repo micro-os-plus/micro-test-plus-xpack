@@ -7,7 +7,7 @@
   ],
   "xcdlExportPatterns": [
     "xcdl-package.jsonc",
-    "tests/sources/**/xcdl-test.jsonc"
+    "tests/sources/**/xcdl-library.jsonc"
   ],
   "githubActionsNodeVersions": [
     "24"

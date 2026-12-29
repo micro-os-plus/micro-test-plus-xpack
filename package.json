@@ -65,7 +65,7 @@
       "xpm-deep-clean": "del-cli xpacks",
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.jsonc\" \"tests/sources/**/xcdl-test.jsonc\"",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs \"xcdl-package.jsonc\" \"tests/sources/**/xcdl-library.jsonc\" --quiet",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
       "clang-format": "node maintenance/scripts/clang-format.mjs",
       "jsonc-format": "node maintenance/scripts/jsonc-format.mjs"

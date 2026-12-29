@@ -200,7 +200,7 @@ Tests live in the `tests/` folder, which is its own npm/xpm project (own
 `package.json`, `node_modules`) driven by `xpm` (the xPack project
 manager) and GitHub Actions matrices. Sample test programs live under
 `tests/sources/{empty,minimal,sample,suite,unit}/src`, each with its own
-`CMakeLists.txt`, `meson.build` and `xcdl-test.jsonc`, and are built and
+`CMakeLists.txt`, `meson.build` and `xcdl-library.jsonc`, and are built and
 executed for each platform/toolchain combination — not run through a
 single `ctest`/`meson test` command from the top level.
 

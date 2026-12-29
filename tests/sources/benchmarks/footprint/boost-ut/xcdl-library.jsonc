@@ -5,15 +5,14 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "benchmark.footprint-unity",
-      "display": "Footprint Unity",
-      "description": "The footprint benchmark program of Unity",
+      "id": "benchmark.footprint-boost-ut",
+      "display": "Footprint Boost UT",
+      "description": "The footprint benchmark program of Boost UT",
       "publicIncludeFolders": [
-        "../../../../benchmarks-frameworks/unity/src"
+        "../../../../benchmarks-frameworks/boost-ut/include"
       ],
       "sourceFiles": [
-        "src/main.c",
-        "../../../../benchmarks-frameworks/unity/src/unity.c"
+        "src/main.cpp"
       ],
       "publicCompilerOptions": {
         "warnings": [

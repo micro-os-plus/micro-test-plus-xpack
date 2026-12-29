@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
-# DO NOT EDIT! Automatically generated from template file:
-# tests/sources/benchmarks/footprint/catch2/xcdl-test.jsonc
+# DO NOT EDIT! Automatically generated from xcdl file:
+# tests/sources/benchmarks/footprint/catch2/xcdl-library.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
 # Copyright (c) 2021-2026 Liviu Ionescu. All rights reserved.

@@ -5,22 +5,24 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "test.unit-exceptions",
-      "display": "Unit Exceptions Test",
-      "description": "The source code for a unit test to exercise the exceptions features of the test framework",
+      "id": "test.unit-checks",
+      "display": "Checks Unit Test",
+      "description": "The source code for a unit test to exercise the framework checks",
       "sourceFiles": [
         "src/main.cpp"
       ],
       "cdlComponents": [
         {
           "id": "body",
-          "display": "Unit Exceptions Test Body",
-          "description": "The test code of the exceptions unit test, without main()",
+          "display": "Checks Unit Test Body",
+          "description": "The test code of the checks unit test, without main()",
           "publicIncludeFolders": [
             "include"
           ],
           "sourceFiles": [
-            "src/exceptions.cpp"
+            "src/comparisons.cpp",
+            "src/operands.cpp",
+            "src/checks.cpp"
           ],
           "dependencies": [
             "micro-os-plus.micro-test-plus.static-library",

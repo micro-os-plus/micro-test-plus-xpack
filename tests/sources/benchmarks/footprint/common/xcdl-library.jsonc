@@ -5,14 +5,11 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "benchmark.footprint-boost-ut",
-      "display": "Footprint Boost UT",
-      "description": "The footprint benchmark program of Boost UT",
-      "publicIncludeFolders": [
-        "../../../../benchmarks-frameworks/boost-ut/include"
-      ],
+      "id": "benchmark.footprint-common",
+      "display": "Footprint Common",
+      "description": "The POSIX stubs required by some of the frameworks of the footprint benchmark on bare metal",
       "sourceFiles": [
-        "src/main.cpp"
+        "src/posix-stubs.c"
       ],
       "publicCompilerOptions": {
         "warnings": [

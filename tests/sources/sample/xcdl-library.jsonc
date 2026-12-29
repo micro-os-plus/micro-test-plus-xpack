@@ -5,9 +5,9 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "test.empty",
-      "display": "Empty Test",
-      "description": "The source code for a test to exercise empty suites",
+      "id": "test.sample",
+      "display": "Sample Test",
+      "description": "The source code for a sample test",
       "publicIncludeFolders": [],
       "sourceFiles": [
         "src/main.cpp"

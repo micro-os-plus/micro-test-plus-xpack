@@ -5,15 +5,12 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "test.suite",
-      "display": "Suite Test",
-      "description": "The source code for a test to exercise separate suites",
-      "publicIncludeFolders": [
-        "include"
-      ],
+      "id": "test.empty",
+      "display": "Empty Test",
+      "description": "The source code for a test to exercise empty suites",
+      "publicIncludeFolders": [],
       "sourceFiles": [
-        "src/main.cpp",
-        "src/suite.cpp"
+        "src/main.cpp"
       ],
       "dependencies": [
         "micro-os-plus.micro-test-plus.static-library"

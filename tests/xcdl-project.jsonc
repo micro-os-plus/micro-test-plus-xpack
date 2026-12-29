@@ -20,11 +20,11 @@
       // The top package CDL file, with utils-lists.
       "../xcdl-package.jsonc",
       // The test sources.
-      "sources/empty/xcdl-test.jsonc", //
-      "sources/minimal/xcdl-test.jsonc", //
-      "sources/sample/xcdl-test.jsonc", //
-      "sources/suite/xcdl-test.jsonc", //
-      "sources/unit/xcdl-test.jsonc",
+      "sources/empty/xcdl-library.jsonc", //
+      "sources/minimal/xcdl-library.jsonc", //
+      "sources/sample/xcdl-library.jsonc", //
+      "sources/suite/xcdl-library.jsonc", //
+      "sources/unit/xcdl-library.jsonc",
       // Project wide dependencies.
       "xpacks/@micro-os-plus/diag-trace/xcdl-package.jsonc"
     ],

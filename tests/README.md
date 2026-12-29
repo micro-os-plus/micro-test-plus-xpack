@@ -15,7 +15,7 @@ changes.
 
 Each test lives in its own `sources/<name>` folder, with the source
 files in `src/`, the headers, if any, in `include/`, and its own
-`CMakeLists.txt`, `meson.build`, and `xcdl-test.jsonc`. The resulting
+`CMakeLists.txt`, `meson.build`, and `xcdl-library.jsonc`. The resulting
 executables are named `<name>-test`.
 
 The output of each program is compared with the reference files in
