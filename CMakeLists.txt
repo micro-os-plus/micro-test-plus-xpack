@@ -3,7 +3,7 @@
 # xcdl-package.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
-# Copyright (c) 2021-2026 Liviu Ionescu. All rights reserved.
+# Copyright (c) 2021-2027 Liviu Ionescu. All rights reserved.
 #
 # Permission to use, copy, modify, and/or distribute this software for any
 # purpose is hereby granted, under the terms of the MIT license.
@@ -126,7 +126,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -137,12 +137,22 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  micro-os-plus::micro-test-plus-public ALIAS
+  micro-os-plus-micro-test-plus-public-interface
+)
+message (
+  VERBOSE
+  "a> micro-os-plus::micro-test-plus-public -> micro-os-plus-micro-test-plus-public-interface"
+)
+
 add_library (
   micro-os-plus::micro-test-plus ALIAS micro-os-plus-micro-test-plus-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::micro-test-plus -> micro-os-plus-micro-test-plus-interface"
+  "a> micro-os-plus::micro-test-plus -> micro-os-plus-micro-test-plus-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -153,12 +163,11 @@ message (
 # compiling them again for each one.
 #
 # The public part is linked PUBLIC, so that the consumers get the public
-# definitions and the public parts of the dependencies. The private part is
-# linked PRIVATE: its sources are compiled into this library, and its
-# definitions apply only to them, after any options prepended by the
-# consumer. The dependencies are not linked, only their public parts: the
-# consumer links each of them, either as an objects library, or as an
-# interface library.
+# definitions and the public parts of the dependencies. The full interface
+# library is linked PRIVATE: its sources, and those of its dependencies, if
+# any, are compiled into this library, and the private definitions apply only
+# to them, after any options prepended by the consumer. The consumer must not
+# link the dependencies again, since their sources are already here.
 add_library (
   micro-os-plus-micro-test-plus-objects-library OBJECT EXCLUDE_FROM_ALL
 )
@@ -166,7 +175,7 @@ add_library (
 target_link_libraries (
   micro-os-plus-micro-test-plus-objects-library
   PUBLIC micro-os-plus-micro-test-plus-public-interface
-  PRIVATE micro-os-plus-micro-test-plus-private-interface
+  PRIVATE "micro-os-plus::micro-test-plus"
 )
 
 # Propagate the object files to the consumers via INTERFACE_SOURCES, so that
@@ -192,7 +201,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::micro-test-plus-objects-library -> micro-os-plus-micro-test-plus-objects-library"
+  "a> micro-os-plus::micro-test-plus-objects-library -> micro-os-plus-micro-test-plus-objects-library"
 )
 
 # -----------------------------------------------------------------------------
@@ -205,8 +214,8 @@ message (
 # objects library for the code that has weak symbols.
 #
 # The public part is linked PUBLIC, so that the consumers get the public
-# definitions and the public parts of the dependencies. The dependencies are
-# not linked, only their public parts: the consumer links each of them.
+# definitions and the public parts of the dependencies. The consumer must not
+# link the dependencies again, since their sources are already here.
 add_library (
   micro-os-plus-micro-test-plus-static-library STATIC EXCLUDE_FROM_ALL
 )
@@ -216,15 +225,16 @@ set_target_properties (
                                                           micro-test-plus
 )
 
-# The private part is linked PRIVATE: its sources are compiled into this
-# library, and its definitions apply only to them, after any options
-# prepended by the consumer. The sources are compiled here even when the
-# objects library also exists, so that each library is configured by the
-# consumer on its own target, independently of the other.
+# The full interface library is linked PRIVATE: its sources, and those of its
+# dependencies, if any, are compiled into this library, and the private
+# definitions apply only to them, after any options prepended by the
+# consumer. The sources are compiled here even when the objects library also
+# exists, so that each library is configured by the consumer on its own
+# target, independently of the other.
 target_link_libraries (
   micro-os-plus-micro-test-plus-static-library
   PUBLIC micro-os-plus-micro-test-plus-public-interface
-  PRIVATE micro-os-plus-micro-test-plus-private-interface
+  PRIVATE "micro-os-plus::micro-test-plus"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -241,7 +251,7 @@ add_library (
 )
 message (
   VERBOSE
-  "> micro-os-plus::micro-test-plus-static-library -> micro-os-plus-micro-test-plus-static-library"
+  "a> micro-os-plus::micro-test-plus-static-library -> micro-os-plus-micro-test-plus-static-library"
 )
 
 # -----------------------------------------------------------------------------
